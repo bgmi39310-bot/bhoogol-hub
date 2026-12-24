@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 10: भारत की जलवायु और मानसून — भारत का भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 52%, #7c2d12 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .orig-map-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 10 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
+  <h1>भारत की जलवायु और मानसून (Climate &amp; Monsoon)</h1>
+  <p>IMD की 4 ऋतुएँ, दक्षिण-पश्चिम व लौटता मानसून, पश्चिमी विक्षोभ, अल नीनो–ला नीना, कोपेन वर्गीकरण व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="clm-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="clm-tab" id="t2" class="tab-radio">
+  <input type="radio" name="clm-tab" id="t3" class="tab-radio">
+  <input type="radio" name="clm-tab" id="t4" class="tab-radio">
+  <input type="radio" name="clm-tab" id="t5" class="tab-radio">
+  <input type="radio" name="clm-tab" id="t6" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. IMD की 4 ऋतुएँ व स्थानीय पवनें</label>
+    <label for="t2" class="tab-label">2. दक्षिण-पश्चिम मानसून (2 शाखाएँ)</label>
+    <label for="t3" class="tab-label">3. लौटता मानसून व पश्चिमी विक्षोभ</label>
+    <label for="t4" class="tab-label">4. अल नीनो बनाम ला नीना</label>
+    <label for="t5" class="tab-label">5. कोपेन का जलवायु वर्गीकरण</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: 4 Seasons & Local Winds -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">1. भारत की 4 प्रमुख ऋतुएँ (IMD के अनुसार) व स्थानीय पवनें</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">जलवायु प्रकार: उष्णकटिबंधीय मानसूनी | 'मानसून' शब्द की उत्पत्ति: अरबी शब्द 'मौसिम' (हवाओं की दिशा में परिवर्तन)</text>
+
+        <!-- 4 ऋतु चक्र बॉक्स -->
+        <rect x="45" y="85" width="235" height="205" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="162" y="118" text-anchor="middle" class="svg-label">1. शीत ऋतु</text>
+        <text x="162" y="142" text-anchor="middle" class="svg-note">मध्य दिसंबर – फरवरी</text>
+        <text x="162" y="178" text-anchor="middle" class="svg-sub">कम तापमान, साफ आसमान</text>
+        <text x="162" y="206" text-anchor="middle" class="svg-sub">पश्चिमी विक्षोभ से उत्तर</text>
+        <text x="162" y="228" text-anchor="middle" class="svg-sub">भारत में हल्की वर्षा (मावठ)</text>
+        <text x="162" y="262" text-anchor="middle" class="svg-note">रबी (गेहूँ) हेतु लाभकारी</text>
+
+        <rect x="302" y="85" width="235" height="205" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="419" y="118" text-anchor="middle" class="svg-label">2. ग्रीष्म ऋतु</text>
+        <text x="419" y="142" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="11.5">मार्च – मई</text>
+        <text x="419" y="178" text-anchor="middle" class="svg-sub">तीव्र गर्मी, निम्न दाब क्षेत्र</text>
+        <text x="419" y="206" text-anchor="middle" class="svg-sub">लू (उत्तर भारत)</text>
+        <text x="419" y="228" text-anchor="middle" class="svg-sub">कालवैसाखी (प. बंगाल)</text>
+        <text x="419" y="262" text-anchor="middle" class="svg-note">आम्र वर्षा व चेरी ब्लॉसम</text>
+
+        <rect x="560" y="85" width="235" height="205" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="677" y="118" text-anchor="middle" class="svg-label">3. वर्षा ऋतु</text>
+        <text x="677" y="142" text-anchor="middle" fill="#15803d" font-weight="700" font-size="11.5">जून – सितंबर</text>
+        <text x="677" y="178" text-anchor="middle" class="svg-sub">दक्षिण-पश्चिम मानसून</text>
+        <text x="677" y="206" text-anchor="middle" class="svg-sub">भारत की 80% से अधिक</text>
+        <text x="677" y="228" text-anchor="middle" class="svg-sub">वर्षा इसी काल में</text>
+        <text x="677" y="262" text-anchor="middle" class="svg-note">1 जून: केरल (प्रस्फोट)</text>
+
+        <rect x="818" y="85" width="235" height="205" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="935" y="118" text-anchor="middle" class="svg-label">4. शरद ऋतु</text>
+        <text x="935" y="142" text-anchor="middle" fill="#a16207" font-weight="700" font-size="11.5">अक्टूबर – नवंबर</text>
+        <text x="935" y="178" text-anchor="middle" class="svg-sub">लौटता हुआ मानसून</text>
+        <text x="935" y="206" text-anchor="middle" class="svg-sub">दिशा: उत्तर-पूर्व की ओर</text>
+        <text x="935" y="228" text-anchor="middle" class="svg-sub">तापमान + आर्द्रता में वृद्धि</text>
+        <text x="935" y="262" text-anchor="middle" class="svg-note">'अक्टूबर हीट' (October Heat)</text>
+
+        <!-- नीचे: प्रभावित करने वाले 4 कारक -->
+        <rect x="45" y="318" width="1008" height="96" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <text x="549" y="350" text-anchor="middle" class="svg-label">जलवायु को प्रभावित करने वाले 4 मुख्य कारक</text>
+        <text x="549" y="384" text-anchor="middle" class="svg-sub">1. <tspan class="b">अक्षांशीय स्थिति</tspan> (कर्क रेखा)  |  2. <tspan class="b">हिमालय पर्वत</tspan> (बर्फीली हवाएँ रोकता है)  |  3. <tspan class="b">समुद्र से दूरी</tspan> (सम/विषम जलवायु)  |  4. <tspan class="b">जेट स्ट्रीम व उच्चावच</tspan></text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Southwest Monsoon (2 Branches) -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">2. दक्षिण-पश्चिम मानसून (आने वाला मानसून) — 2 प्रमुख शाखाएँ</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">थार व गंगा मैदान में निम्न दाब (Low Pressure) और हिंद महासागर में उच्च दाब (High Pressure) के कारण आगमन</text>
+
+        <!-- अरब सागर शाखा -->
+        <rect x="45" y="82" width="490" height="322" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="114" text-anchor="middle" class="svg-label">1. अरब सागर शाखा (Arabian Sea Branch)</text>
+        <text x="290" y="148" text-anchor="middle" class="svg-note">• आगमन: 1 जून के आसपास केरल (मालाबार तट)</text>
+        <text x="290" y="182" text-anchor="middle" class="svg-sub">• <tspan class="b">पश्चिमी घाट (सह्याद्रि)</tspan> से टकराकर पश्चिमी ढाल पर भारी वर्षा</text>
+        <text x="290" y="216" text-anchor="middle" class="svg-sub">• पूर्वी ढाल (<tspan class="b">पुणे, दक्कन पठार</tspan>) → वृष्टि छाया क्षेत्र (शुष्क)</text>
+        <text x="290" y="250" text-anchor="middle" class="svg-sub">• <tspan class="b">अरावली पर्वत</tspan> के समानांतर गुजर जाती है</text>
+        <text x="290" y="280" text-anchor="middle" class="svg-note">→ इसी कारण राजस्थान (थार मरुस्थल) में कम वर्षा होती है!</text>
+        <rect x="90" y="314" width="400" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="290" y="340" text-anchor="middle" class="svg-label">मानसून प्रस्फोट (Burst of Monsoon)</text>
+        <text x="290" y="362" text-anchor="middle" class="svg-sub">अचानक तेज़ गर्जन व बिजली के साथ भारी वर्षा की शुरुआत</text>
+
+        <!-- बंगाल की खाड़ी शाखा -->
+        <rect x="565" y="82" width="490" height="322" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="114" text-anchor="middle" class="svg-label">2. बंगाल की खाड़ी शाखा (Bay of Bengal Branch)</text>
+        <text x="810" y="148" text-anchor="middle" class="svg-note">• अंडमान-निकोबार आगमन: 20–25 मई तक (मुख्य भूमि से पहले)</text>
+        <text x="810" y="182" text-anchor="middle" class="svg-sub">• उत्तर-पूर्व में <tspan class="b">गारो, खासी, जयंतिया पहाड़ियों</tspan> में फँस जाती है</text>
+        <text x="810" y="212" text-anchor="middle" class="svg-note">→ मासिनराम (मेघालय): विश्व की सर्वाधिक वर्षा (1,100+ सेमी) ★</text>
+        <text x="810" y="250" text-anchor="middle" class="svg-sub">• दूसरी उप-शाखा: गंगा मैदान में <tspan class="b">पूर्व से पश्चिम</tspan> की ओर वर्षा</text>
+        <text x="810" y="280" text-anchor="middle" class="svg-sub">(कोलकाता में अधिक → दिल्ली तक पहुँचते-पहुँचते कम)</text>
+        <rect x="610" y="314" width="400" height="60" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="810" y="340" text-anchor="middle" class="svg-label">सबसे कम वर्षा वाला स्थान: लेह (लद्दाख)</text>
+        <text x="810" y="362" text-anchor="middle" class="svg-sub">यह भारत का प्रमुख शीत मरुस्थल है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Retreating Monsoon & Western Disturbance -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">3. लौटता मानसून (उत्तर-पूर्वी) और पश्चिमी विक्षोभ (Western Disturbance)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">शीतकाल में तमिलनाडु (लौटते मानसून से) और उत्तर-पश्चिम भारत (पश्चिमी विक्षोभ से) में वर्षा होती है</text>
+
+        <!-- लौटता मानसून -->
+        <rect x="45" y="82" width="490" height="320" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="290" y="114" text-anchor="middle" class="svg-label">लौटता मानसून (उत्तर-पूर्वी मानसून)</text>
+        <text x="290" y="152" text-anchor="middle" class="svg-sub">• समय: अक्टूबर – दिसंबर (सूर्य दक्षिणायन होने लगता है)</text>
+        <text x="290" y="188" text-anchor="middle" class="svg-sub">• हवा की दिशा: <tspan class="b">स्थल से समुद्र की ओर</tspan> (NE → SW)</text>
+        <text x="290" y="224" text-anchor="middle" class="svg-sub">• बंगाल की खाड़ी के ऊपर से गुजरकर नमी ग्रहण करती हैं</text>
+        <text x="290" y="260" text-anchor="middle" class="svg-note">• तमिलनाडु (कोरोमंडल तट / चेन्नई) में भारी शीतकालीन वर्षा ★</text>
+        <text x="290" y="298" text-anchor="middle" class="svg-sub">• इसी समय बंगाल की खाड़ी में चक्रवात आते हैं</text>
+        <text x="290" y="324" text-anchor="middle" class="svg-sub">(ओडिशा व आंध्र प्रदेश तट प्रभावित)</text>
+        <text x="290" y="368" text-anchor="middle" class="svg-label">शीतकाल में सर्वाधिक वर्षा वाला राज्य: तमिलनाडु</text>
+
+        <!-- पश्चिमी विक्षोभ -->
+        <rect x="565" y="82" width="490" height="320" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="810" y="114" text-anchor="middle" class="svg-label">पश्चिमी विक्षोभ (Western Disturbances)</text>
+        <text x="810" y="152" text-anchor="middle" class="svg-note">• उत्पत्ति: भूमध्य सागर (Mediterranean Sea) में शीतोष्ण चक्रवात</text>
+        <text x="810" y="188" text-anchor="middle" class="svg-sub">• मार्ग: पश्चिमी जेट स्ट्रीम के सहारे ईरान–अफ़ग़ानिस्तान–पाक</text>
+        <text x="810" y="224" text-anchor="middle" class="svg-sub">• प्रभावित क्षेत्र: पंजाब, हरियाणा, पश्चिमी UP, दिल्ली</text>
+        <text x="810" y="260" text-anchor="middle" class="svg-sub">• पहाड़ों (HP, UK, J&amp;K) में: <tspan class="b">बर्फबारी</tspan></text>
+        <text x="810" y="298" text-anchor="middle" class="svg-sub">• मैदानों में हल्की बारिश: <tspan class="b">'मावठ' (Mawath)</tspan></text>
+        <text x="810" y="368" text-anchor="middle" class="svg-label">रबी की फसल (विशेषकर गेहूँ) के लिए अत्यंत लाभदायक ★</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: El Nino vs La Nina -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">4. अल नीनो (El Niño) बनाम ला नीना (La Niña)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">दोनों घटनाएँ पूर्वी प्रशांत महासागर (पेरू तट) के जल तापमान से जुड़ी हैं और भारतीय मानसून को सीधे प्रभावित करती हैं</text>
+
+        <!-- अल नीनो -->
+        <rect x="45" y="88" width="485" height="310" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+        <text x="287" y="124" text-anchor="middle" fill="#b91c1c" font-weight="900" font-size="18">अल नीनो (El Niño)</text>
+        <text x="287" y="162" text-anchor="middle" class="svg-label">अर्थ: स्पैनिश में 'छोटा बालक'</text>
+        <text x="287" y="198" text-anchor="middle" class="svg-note">प्रकृति: गर्म समुद्री जलधारा</text>
+        <text x="287" y="242" text-anchor="middle" class="svg-sub">पूर्वी प्रशांत महासागर (पेरू तट) का जल</text>
+        <text x="287" y="266" text-anchor="middle" class="svg-label">असामान्य रूप से गर्म हो जाता है।</text>
+        <rect x="85" y="298" width="405" height="72" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="287" y="328" text-anchor="middle" fill="#991b1b" font-weight="800" font-size="14">भारत पर प्रभाव:</text>
+        <text x="287" y="352" text-anchor="middle" class="svg-sub">मानसून कमज़ोर • कम वर्षा या सूखे की स्थिति</text>
+
+        <!-- ला नीना -->
+        <rect x="570" y="88" width="485" height="310" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+        <text x="812" y="124" text-anchor="middle" fill="#15803d" font-weight="900" font-size="18">ला नीना (La Niña)</text>
+        <text x="812" y="162" text-anchor="middle" class="svg-label">अर्थ: स्पैनिश में 'छोटी बच्ची'</text>
+        <text x="812" y="198" text-anchor="middle" class="svg-note">प्रकृति: ठंडी समुद्री जलधारा</text>
+        <text x="812" y="242" text-anchor="middle" class="svg-sub">पूर्वी प्रशांत महासागर (पेरू तट) का जल</text>
+        <text x="812" y="266" text-anchor="middle" class="svg-label">असामान्य रूप से ठंडा हो जाता है।</text>
+        <rect x="610" y="298" width="405" height="72" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="812" y="328" text-anchor="middle" fill="#166534" font-weight="800" font-size="14">भारत पर प्रभाव:</text>
+        <text x="812" y="352" text-anchor="middle" class="svg-sub">मानसून मज़बूत • अच्छी या अधिक वर्षा होती है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Koppen Climate Classification -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">5. कोपेन का जलवायु वर्गीकरण (Koppen Climate Codes — भारत)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">व्लादिमीर कोपेन द्वारा तापमान और वर्षा के आधार पर दिए गए 8 मुख्य जलवायु कोड</text>
+
+        <g font-size="12.5" font-weight="700">
+          <rect x="45" y="80" width="240" height="145" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="165" y="110" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="900">Amw</text>
+          <text x="165" y="138" text-anchor="middle" class="svg-sub">लघु शुष्क ऋतु मानसूनी</text>
+          <text x="165" y="172" text-anchor="middle" class="svg-note">गोवा के दक्षिण में</text>
+          <text x="165" y="194" text-anchor="middle" class="svg-note">मालाबार तट (केरल)</text>
+
+          <rect x="302" y="80" width="240" height="145" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <text x="422" y="110" text-anchor="middle" fill="#14532d" font-size="18" font-weight="900">As</text>
+          <text x="422" y="138" text-anchor="middle" class="svg-sub">शुष्क ग्रीष्म ऋतु मानसूनी</text>
+          <text x="422" y="172" text-anchor="middle" class="svg-note">तमिलनाडु का</text>
+          <text x="422" y="194" text-anchor="middle" class="svg-note">कोरोमंडल तट</text>
+
+          <rect x="558" y="80" width="240" height="145" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="678" y="110" text-anchor="middle" fill="#92400e" font-size="18" font-weight="900">Aw</text>
+          <text x="678" y="138" text-anchor="middle" class="svg-sub">उष्णकटिबंधीय सवाना</text>
+          <text x="678" y="172" text-anchor="middle" class="svg-note">अधिकांश प्रायद्वीपीय भारत</text>
+          <text x="678" y="194" text-anchor="middle" class="svg-note">(MP, MH, तेलंगाना)</text>
+
+          <rect x="815" y="80" width="240" height="145" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="935" y="110" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="900">BShw</text>
+          <text x="935" y="138" text-anchor="middle" class="svg-sub">अर्ध-शुष्क स्टेपी जलवायु</text>
+          <text x="935" y="172" text-anchor="middle" class="svg-note">NW गुजरात, पं–हरियाणा</text>
+          <text x="935" y="194" text-anchor="middle" class="svg-note">व पश्चिमी राजस्थान किनारा</text>
+
+          <rect x="45" y="250" width="240" height="145" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="165" y="280" text-anchor="middle" fill="#9a3412" font-size="18" font-weight="900">BWhw</text>
+          <text x="165" y="308" text-anchor="middle" class="svg-sub">उष्ण मरुस्थलीय जलवायु</text>
+          <text x="165" y="342" text-anchor="middle" class="svg-note">पश्चिमी राजस्थान</text>
+          <text x="165" y="364" text-anchor="middle" class="svg-note">(थार मरुस्थल)</text>
+
+          <rect x="302" y="250" width="240" height="145" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="422" y="280" text-anchor="middle" fill="#075985" font-size="18" font-weight="900">Cwg</text>
+          <text x="422" y="308" text-anchor="middle" class="svg-sub">शुष्क शीत ऋतु मानसूनी</text>
+          <text x="422" y="342" text-anchor="middle" class="svg-note">गंगा का विशाल मैदान,</text>
+          <text x="422" y="364" text-anchor="middle" class="svg-note">उत्तरी MP, असम</text>
+
+          <rect x="558" y="250" width="240" height="145" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+          <text x="678" y="280" text-anchor="middle" fill="#581c87" font-size="18" font-weight="900">Dfc</text>
+          <text x="678" y="308" text-anchor="middle" class="svg-sub">लघु ग्रीष्म, ठंडी आर्द्र शीत</text>
+          <text x="678" y="342" text-anchor="middle" class="svg-note">अरुणाचल प्रदेश</text>
+
+          <rect x="815" y="250" width="240" height="145" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <text x="935" y="280" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">E</text>
+          <text x="935" y="308" text-anchor="middle" class="svg-sub">ध्रुवीय (टुंड्रा) प्रकार</text>
+          <text x="935" y="342" text-anchor="middle" class="svg-note">J&amp;K, लद्दाख, हिमाचल</text>
+          <text x="935" y="364" text-anchor="middle" class="svg-note">व उत्तराखंड ऊँचे पर्वत</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW 6: Original Atlas Map & PDF Tab -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">भारत की जलवायु और मानसून — Original Atlas Map &amp; PDF</h3>
+        <img src="maps/india-climate-map.webp" alt="भारत की जलवायु और मानसून का असली एटलस मैप">
+        <div style="margin-top:14px;">
+          <a href="pdfs/india-climate.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
+            📄 जलवायु और मानसून PDF खोलें / डाउनलोड करें
+          </a>
+        </div>
+        <div class="orig-map-hint">
+          <strong>निर्देश:</strong> ऊपर <code>maps/india-climate-map.webp</code> और <code>pdfs/india-climate.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. भारत की जलवायु व IMD की 4 ऋतुएँ</h2>
+      <p>भारत की जलवायु <strong>उष्णकटिबंधीय मानसूनी जलवायु</strong> है। 'मानसून' शब्द अरबी भाषा के <strong>'मौसिम'</strong> से बना है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. दक्षिण-पश्चिम मानसून (आने वाला मानसून)</h2>
+      <p>भारत की <strong>80% से अधिक वर्षा</strong> जून से सितंबर के दौरान दक्षिण-पश्चिम मानसून की दोनों शाखाओं से होती है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. लौटता मानसून व पश्चिमी विक्षोभ</h2>
+      <p>तमिलनाडु (कोरोमंडल तट) में शीतकालीन वर्षा <strong>लौटते मानसून</strong> से और उत्तर भारत में <strong>पश्चिमी विक्षोभ</strong> (मावठ) से होती है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. अल नीनो और ला नीना</h2>
+      <p><strong>अल नीनो</strong> (गर्म जलधारा) मानसून को कमज़ोर करता है, जबकि <strong>ला नीना</strong> (ठंडी जलधारा) अच्छी वर्षा लाता है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. कोपेन का जलवायु वर्गीकरण</h2>
+      <p>गंगा का मैदान <strong>Cwg</strong>, थार मरुस्थल <strong>BWhw</strong>, मालाबार तट <strong>Amw</strong> और तमिलनाडु का कोरोमंडल तट <strong>As</strong> कोड में आता है।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आप अपनी अपलोड की हुई जलवायु/मानसून वाली मैप फोटो और PDF को सीधे खोलकर देख सकते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETE DETAILED NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1 -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>भारत की जलवायु: सामान्य परिचय व प्रभावित करने वाले कारक</h2></div>
+  <div class="deep-box">
+    <ul>
+      <li>भारत की जलवायु <strong>उष्णकटिबंधीय मानसूनी जलवायु (Tropical Monsoon Climate)</strong> है।</li>
+      <li><strong>'मानसून'</strong> शब्द की उत्पत्ति अरबी भाषा के शब्द <strong>'मौसिम' (Mausim)</strong> से हुई है, जिसका अर्थ है हवाओं की दिशा में मौसमी परिवर्तन।</li>
+      <li><strong>1. अक्षांशीय स्थिति:</strong> कर्क रेखा भारत के मध्य से गुजरती है (दक्षिणी भाग उष्णकटिबंधीय और उत्तरी भाग उपोष्णकटिबंधीय क्षेत्र में आता है)।</li>
+      <li><strong>2. हिमालय पर्वत:</strong> उत्तर से आने वाली बर्फीली हवाओं को रोकता है और मानसूनी हवाओं को रोककर उत्तर भारत में वर्षा कराता है।</li>
+      <li><strong>3. समुद्र से दूरी:</strong> तटीय क्षेत्रों में सम जलवायु (न अधिक गर्मी, न अधिक ठंड) और आंतरिक भागों में विषम जलवायु पाई जाती है।</li>
+      <li><strong>4. जेट स्ट्रीम और उच्चावच (Relief):</strong> पश्चिमी घाट और मेघालय की पहाड़ियाँ वर्षा की मात्रा को नियंत्रित करती हैं।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>भारत की प्रमुख ऋतुएँ (भारतीय मौसम विज्ञान विभाग — IMD के अनुसार)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ऋतु</th><th>समय अवधि</th><th>प्रमुख विशेषताएँ और स्थानीय पवनें</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>शीत ऋतु</strong></td><td>मध्य दिसंबर से फरवरी</td><td>कम तापमान, साफ आसमान, पश्चिमी विक्षोभ से उत्तर भारत में वर्षा।</td></tr>
+        <tr><td><strong>ग्रीष्म ऋतु</strong></td><td>मार्च से मई</td><td>तापमान में तीव्र वृद्धि, निम्न दाब का क्षेत्र बनता है। स्थानीय पवनें: <strong>लू</strong> (उत्तर भारत में गर्म व शुष्क हवा), <strong>कालवैसाखी</strong> (पश्चिम बंगाल में तूफानी बारिश), <strong>आम्र वर्षा</strong> (केरल व कर्नाटक — आम पकने में सहायक), <strong>चेरी ब्लॉसम / फूलों की बौछार</strong> (कर्नाटक — कॉफी की फसल के लिए लाभकारी)।</td></tr>
+        <tr><td><strong>वर्षा ऋतु (दक्षिण-पश्चिम मानसून)</strong></td><td>जून से सितंबर</td><td>भारत की लगभग <strong>80% से अधिक वर्षा</strong> इसी दौरान होती है।</td></tr>
+        <tr><td><strong>शरद ऋतु (लौटता मानसून)</strong></td><td>अक्टूबर से नवंबर</td><td>हवाओं की दिशा उत्तर-पूर्व की ओर हो जाती है; तापमान व आर्द्रता में वृद्धि को <strong>'अक्टूबर हीट'</strong> कहते हैं।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>दक्षिण-पश्चिम मानसून, लौटता मानसून और पश्चिमी विक्षोभ</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">1 जून — केरल</span>
+      <h3>1. अरब सागर शाखा</h3>
+      <p>पश्चिमी घाट (सह्याद्रि) से टकराकर पश्चिमी ढाल पर भारी वर्षा कराती है, जबकि पूर्वी ढाल (पुणे, दक्कन का पठार) <strong>वृष्टि छाया क्षेत्र</strong> में रहने से शुष्क रहता है। अरावली के समानांतर गुजरने से राजस्थान (थार मरुस्थल) में बहुत कम वर्षा होती है।</p>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">20–25 मई — अंडमान-निकोबार</span>
+      <h3>2. बंगाल की खाड़ी शाखा</h3>
+      <p>गारो, खासी और जयंतिया पहाड़ियों (मेघालय) की कीपनुमा आकृति में फँसकर <strong>मासिनराम</strong> में विश्व की सर्वाधिक वर्षा कराती है। इसकी दूसरी उप-शाखा गंगा के मैदान में पूर्व से पश्चिम की ओर बढ़ते हुए वर्षा कराती है।</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">अक्टूबर – दिसंबर</span>
+      <h3>3. लौटता मानसून (उत्तर-पूर्वी)</h3>
+      <p>स्थल से आने वाली ये हवाएँ बंगाल की खाड़ी से नमी ग्रहण करके <strong>तमिलनाडु के कोरोमंडल तट (चेन्नई)</strong> पर शीतकाल में भारी वर्षा कराती हैं। इसी दौरान ओडिशा और आंध्र प्रदेश में उष्णकटिबंधीय चक्रवात आते हैं।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">भूमध्य सागर</span>
+      <h3>4. पश्चिमी विक्षोभ</h3>
+      <p>पश्चिमी जेट स्ट्रीम के सहारे ईरान, अफ़ग़ानिस्तान और पाकिस्तान होते हुए शीतकाल में उत्तर-पश्चिम भारत (पंजाब, हरियाणा, प. UP, दिल्ली) में प्रवेश। पहाड़ों में बर्फबारी और मैदानों में हल्की बारिश (<strong>मावठ</strong>) — गेहूँ के लिए अत्यंत लाभदायक।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>अल नीनो और ला नीना (El Niño &amp; La Niña)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>विशेषता</th><th>अल नीनो (El Niño)</th><th>ला नीना (La Niña)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>अर्थ</strong></td><td>स्पैनिश में 'छोटा बालक' (गर्म जलधारा)</td><td>स्पैनिश में 'छोटी बच्ची' (ठंडी जलधारा)</td></tr>
+        <tr><td><strong>महासागर की स्थिति</strong></td><td>पूर्वी प्रशांत महासागर (पेरू तट) का जल असामान्य रूप से गर्म हो जाता है।</td><td>पूर्वी प्रशांत महासागर का जल असामान्य रूप से ठंडा हो जाता है।</td></tr>
+        <tr><td><strong>भारत पर प्रभाव</strong></td><td>मानसून कमजोर पड़ जाता है; सूखे या कम वर्षा की स्थिति बनती है।</td><td>मानसून मजबूत हो जाता है; अच्छी या अधिक वर्षा होती है।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>कोपेन का जलवायु वर्गीकरण (भारत के संदर्भ में)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>कोपेन कोड</th><th>जलवायु का प्रकार</th><th>प्रमुख क्षेत्र (राज्य)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Amw</strong></td><td>लघु शुष्क ऋतु वाला मानसूनी प्रकार</td><td>गोवा के दक्षिण में पश्चिमी तट (मालाबार तट, केरल)।</td></tr>
+        <tr><td><strong>As</strong></td><td>शुष्क ग्रीष्म ऋतु वाला मानसूनी प्रकार</td><td>तमिलनाडु का कोरोमंडल तट (यहाँ वर्षा सर्दियों में होती है)।</td></tr>
+        <tr><td><strong>Aw</strong></td><td>उष्णकटिबंधीय सवाना प्रकार</td><td>अधिकांश प्रायद्वीपीय भारत (मध्य प्रदेश, महाराष्ट्र, तेलंगाना आदि)।</td></tr>
+        <tr><td><strong>BShw</strong></td><td>अर्ध-शुष्क स्टेपी जलवायु</td><td>उत्तर-पश्चिमी गुजरात, पश्चिमी राजस्थान का कुछ भाग, पंजाब व हरियाणा के किनारे।</td></tr>
+        <tr><td><strong>BWhw</strong></td><td>उष्ण मरुस्थलीय जलवायु</td><td>पश्चिमी राजस्थान (थार मरुस्थल)।</td></tr>
+        <tr><td><strong>Cwg</strong></td><td>शुष्क शीत ऋतु वाला मानसूनी प्रकार</td><td>गंगा का विशाल मैदान, पूर्वी राजस्थान, उत्तरी मध्य प्रदेश, असम।</td></tr>
+        <tr><td><strong>Dfc</strong></td><td>लघु ग्रीष्म और ठंडी आर्द्र शीत ऋतु</td><td>अरुणाचल प्रदेश।</td></tr>
+        <tr><td><strong>E</strong></td><td>ध्रुवीय (टुंड्रा) प्रकार</td><td>जम्मू-कश्मीर, लद्दाख, हिमाचल प्रदेश और उत्तराखंड के ऊँचे पर्वतीय क्षेत्र।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 6: ONE LINERS -->
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा के लिए त्वरित तथ्य (High-Yield One-Liners):</span>
+    <ul>
+      <li><strong>भारत में सर्वाधिक वर्षा वाला स्थान:</strong> मासिनराम (मेघालय — लगभग 1,100 सेमी से अधिक)।</li>
+      <li><strong>भारत में सबसे कम वर्षा वाला स्थान:</strong> लेह (लद्दाख) — यह एक शीत मरुस्थल है।</li>
+      <li><strong>शीतकाल में सर्वाधिक वर्षा वाला राज्य:</strong> तमिलनाडु।</li>
+      <li><strong>अंडमान-निकोबार में मानसून का आगमन:</strong> मुख्य भूमि से पहले, लगभग 20–25 मई तक।</li>
+      <li><strong>वृष्टि छाया क्षेत्र का प्रमुख उदाहरण:</strong> पश्चिमी घाट का पूर्वी हिस्सा (जैसे — पुणे, शोलापुर, बेंगलुरु का कुछ भाग)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7: QUIZ -->
+  <div class="sec-head"><span class="sec-num">06</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: 'मानसून' शब्द की उत्पत्ति किस भाषा के शब्द से हुई है और इसका अर्थ क्या है?</summary><div class="quiz-ans">अरबी भाषा के शब्द <strong>'मौसिम' (Mausim)</strong> से, जिसका अर्थ है हवाओं की दिशा में मौसमी परिवर्तन।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: भारत की मुख्य भूमि पर दक्षिण-पश्चिम मानसून सबसे पहले कब और कहाँ पहुँचता है?</summary><div class="quiz-ans">लगभग <strong>1 जून</strong> के आसपास <strong>केरल के मालाबार तट</strong> पर (मानसून प्रस्फोट)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: अंडमान-निकोबार में मानसून का आगमन कब होता है?</summary><div class="quiz-ans">मुख्य भूमि से पहले, लगभग <strong>20–25 मई</strong> तक।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: भारत की लगभग कितनी प्रतिशत वर्षा दक्षिण-पश्चिम मानसून (जून–सितंबर) से होती है?</summary><div class="quiz-ans"><strong>80% से अधिक</strong> वर्षा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: भारत में सर्वाधिक वर्षा और सबसे कम वर्षा वाले स्थान कौन-से हैं?</summary><div class="quiz-ans">सर्वाधिक: <strong>मासिनराम (मेघालय — 1,100+ सेमी)</strong> | सबसे कम: <strong>लेह (लद्दाख)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: राजस्थान (थार मरुस्थल) में अरब सागर शाखा से बहुत कम वर्षा क्यों होती है?</summary><div class="quiz-ans">क्योंकि यह शाखा <strong>अरावली पर्वत के समानांतर</strong> गुजर जाती है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: वृष्टि छाया क्षेत्र (Rain Shadow Area) का प्रमुख भारतीय उदाहरण कौन-सा है?</summary><div class="quiz-ans">पश्चिमी घाट का पूर्वी हिस्सा — जैसे <strong>पुणे, शोलापुर</strong> और बेंगलुरु का कुछ भाग।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: शीतकाल में भारत के किस राज्य में सर्वाधिक वर्षा होती है और किस कारण से?</summary><div class="quiz-ans"><strong>तमिलनाडु (कोरोमंडल तट)</strong> में — <strong>लौटते हुए उत्तर-पूर्वी मानसून</strong> के कारण।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: पश्चिमी विक्षोभ (Western Disturbance) की उत्पत्ति कहाँ से होती है?</summary><div class="quiz-ans"><strong>भूमध्य सागर (Mediterranean Sea)</strong> में शीतोष्ण चक्रवात के रूप में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: उत्तर भारत के मैदानों में शीतकाल में होने वाली हल्की वर्षा को क्या कहते हैं और यह किस फसल के लिए लाभकारी है?</summary><div class="quiz-ans">इसे <strong>'मावठ'</strong> कहते हैं और यह <strong>रबी की फसल (विशेषकर गेहूँ)</strong> के लिए अत्यंत लाभदायक है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: 'चेरी ब्लॉसम' या 'फूलों की बौछार' किस राज्य में और किस फसल के लिए लाभकारी है?</summary><div class="quiz-ans"><strong>कर्नाटक</strong> में — <strong>कॉफी</strong> की फसल के लिए।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: पश्चिम बंगाल में ग्रीष्म ऋतु में आने वाली तूफानी बारिश को क्या कहा जाता है?</summary><div class="quiz-ans"><strong>कालवैसाखी</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: 'अक्टूबर हीट' (October Heat) किस मौसम से संबंधित है?</summary><div class="quiz-ans"><strong>शरद ऋतु (लौटता मानसून)</strong> — अक्टूबर–नवंबर में तापमान व आर्द्रता में वृद्धि।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: अल नीनो (El Niño) का भारतीय मानसून पर क्या प्रभाव पड़ता है?</summary><div class="quiz-ans">यह एक गर्म जलधारा है जिससे <strong>मानसून कमजोर</strong> पड़ जाता है और सूखे या कम वर्षा की स्थिति बनती है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: ला नीना (La Niña) किस प्रकार की जलधारा है और इसका भारत पर क्या प्रभाव है?</summary><div class="quiz-ans"><strong>ठंडी जलधारा</strong> — इससे भारतीय मानसून <strong>मजबूत</strong> होता है और अच्छी वर्षा होती है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: कोपेन वर्गीकरण में गंगा के विशाल मैदान के लिए कौन-सा कोड उपयोग होता है?</summary><div class="quiz-ans"><strong>Cwg</strong> (शुष्क शीत ऋतु वाला मानसूनी प्रकार)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: कोपेन के अनुसार तमिलनाडु के कोरोमंडल तट का जलवायु कोड क्या है?</summary><div class="quiz-ans"><strong>As</strong> (शुष्क ग्रीष्म ऋतु वाला मानसूनी प्रकार)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: पश्चिमी राजस्थान (थार मरुस्थल) के लिए कोपेन का कोड कौन-सा है?</summary><div class="quiz-ans"><strong>BWhw</strong> (उष्ण मरुस्थलीय जलवायु)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: गोवा के दक्षिण में मालाबार तट (केरल) को कोपेन ने किस कोड में रखा है?</summary><div class="quiz-ans"><strong>Amw</strong> (लघु शुष्क ऋतु वाला मानसूनी प्रकार)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: अधिकांश प्रायद्वीपीय भारत (MP, महाराष्ट्र, तेलंगाना) किस कोपेन जलवायु कोड में आता है?</summary><div class="quiz-ans"><strong>Aw</strong> (उष्णकटिबंधीय सवाना प्रकार)।</div></details>
+</div>
+
+</body>
+</html>
