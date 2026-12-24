@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 13: भारत के खनिज, ऊर्जा संसाधन और प्रमुख उद्योग — भारत का भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #3b0764 0%, #0f172a 52%, #7c2d12 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .orig-map-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 13 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
+  <h1>भारत के खनिज, ऊर्जा संसाधन और प्रमुख उद्योग</h1>
+  <p>छोटा नागपुर पठार ('भारत का रूर'), प्रमुख खनिज व खदानें, परमाणु ऊर्जा संयंत्र, नवीकरणीय ऊर्जा, लौह-इस्पात व वस्त्र उद्योग व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="min-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="min-tab" id="t2" class="tab-radio">
+  <input type="radio" name="min-tab" id="t3" class="tab-radio">
+  <input type="radio" name="min-tab" id="t4" class="tab-radio">
+  <input type="radio" name="min-tab" id="t5" class="tab-radio">
+  <input type="radio" name="min-tab" id="t6" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. खनिज के 3 प्रकार व प्रमुख खदानें</label>
+    <label for="t2" class="tab-label">2. कोयला, पेट्रोलियम व परमाणु खनिज</label>
+    <label for="t3" class="tab-label">3. भारत के परमाणु ऊर्जा संयंत्र</label>
+    <label for="t4" class="tab-label">4. नवीकरणीय ऊर्जा स्रोत</label>
+    <label for="t5" class="tab-label">5. लौह-इस्पात व प्रमुख उद्योग</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Types of Minerals & Major Mines -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">1. भारत में खनिजों का वर्गीकरण व प्रमुख उत्पादक क्षेत्र</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">छोटा नागपुर का पठार (झारखंड, ओडिशा, प. बंगाल) खनिजों से सर्वाधिक समृद्ध → 'भारत का रूर' (Ruhr of India)</text>
+
+        <rect x="45" y="85" width="320" height="310" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="205" y="120" text-anchor="middle" class="svg-label">1. धात्विक खनिज</text>
+        <text x="205" y="156" text-anchor="middle" class="svg-sub">लौह अयस्क, मैंगनीज, ताँबा,</text>
+        <text x="205" y="182" text-anchor="middle" class="svg-sub">बॉक्साइट, सोना, चाँदी, जस्ता</text>
+        <text x="205" y="226" text-anchor="middle" class="svg-note">• लौह अयस्क: ओडिशा (सर्वाधिक)</text>
+        <text x="205" y="256" text-anchor="middle" class="svg-sub">• बॉक्साइट: ओडिशा (~आधा)</text>
+        <text x="205" y="286" text-anchor="middle" class="svg-sub">• ताँबा: MP (मलाजखंड), RJ (खेतड़ी)</text>
+        <text x="205" y="316" text-anchor="middle" class="svg-sub">• सोना: कर्नाटक (कोलार, हट्टी)</text>
+
+        <rect x="390" y="85" width="320" height="310" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="550" y="120" text-anchor="middle" class="svg-label">2. अधात्विक खनिज</text>
+        <text x="550" y="156" text-anchor="middle" class="svg-sub">अभ्रक (Mica), चूना पत्थर,</text>
+        <text x="550" y="182" text-anchor="middle" class="svg-sub">जिप्सम, डोलोमाइट, हीरा</text>
+        <text x="550" y="226" text-anchor="middle" class="svg-note">• अभ्रक: नेल्लोर (AP), कोडरमा</text>
+        <text x="550" y="256" text-anchor="middle" class="svg-sub">('अभ्रक की राजधानी' — झारखंड)</text>
+        <text x="550" y="286" text-anchor="middle" class="svg-sub">• भीलवाड़ा (राजस्थान)</text>
+        <text x="550" y="316" text-anchor="middle" class="svg-sub">• हीरा: पन्ना (मध्य प्रदेश)</text>
+
+        <rect x="735" y="85" width="320" height="310" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="895" y="120" text-anchor="middle" class="svg-label">3. ऊर्जा खनिज</text>
+        <text x="895" y="156" text-anchor="middle" class="svg-sub">कोयला, पेट्रोलियम, प्राकृतिक गैस,</text>
+        <text x="895" y="182" text-anchor="middle" class="svg-sub">यूरेनियम, थोरियम</text>
+        <text x="895" y="226" text-anchor="middle" class="svg-note">• कोयला: 98% गोंडवाना चट्टानों में</text>
+        <text x="895" y="256" text-anchor="middle" class="svg-sub">• तेल: डिगबोई, बॉम्बे हाई</text>
+        <text x="895" y="286" text-anchor="middle" class="svg-sub">• यूरेनियम: जादूगोड़ा (झारखंड)</text>
+        <text x="895" y="316" text-anchor="middle" class="svg-sub">• थोरियम: केरल (मोनाजाइट रेत)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Coal, Petroleum, Uranium & Thorium -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">2. कोयला, पेट्रोलियम और परमाणु खनिज (मुख्य तथ्य)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">भारत में विश्व का सबसे बड़ा थोरियम भंडार पाया जाता है</text>
+
+        <rect x="45" y="80" width="490" height="330" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">कोयला (Coal) — 4 प्रकार</text>
+        <text x="70" y="150" class="svg-sub">• <tspan class="b">1. एंथ्रेसाइट:</tspan> सर्वोत्तम कोटि का कोयला</text>
+        <text x="70" y="186" class="svg-sub">• <tspan class="b">2. बिटुमिनस:</tspan> भारत में सर्वाधिक पाया जाने वाला</text>
+        <text x="70" y="222" class="svg-sub">• <tspan class="b">3. लिग्नाइट:</tspan> भूरा कोयला (नेवेली, तमिलनाडु)</text>
+        <text x="70" y="258" class="svg-sub">• <tspan class="b">4. पीट:</tspan> निम्नतम गुणवत्ता का कोयला</text>
+        <text x="70" y="304" class="svg-note">प्रमुख खदानें: झरिया, बोकारो, गिरिडीह (JH),</text>
+        <text x="70" y="332" class="svg-note">तालचर (OD), रानीगंज (WB — सबसे पुरानी), कोरबा (CG)</text>
+
+        <rect x="565" y="80" width="490" height="330" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">पेट्रोलियम, यूरेनियम व थोरियम</text>
+        <text x="590" y="150" class="svg-sub">• <tspan class="b">डिगबोई (असम):</tspan> सबसे पुरानी तेल रिफाइनरी (1901)</text>
+        <text x="590" y="186" class="svg-sub">• <tspan class="b">बॉम्बे हाई (MH):</tspan> देश का सबसे बड़ा तेल उत्पादक क्षेत्र</text>
+        <text x="590" y="222" class="svg-sub">• <tspan class="b">गुजरात:</tspan> अंकलेश्वर, कलोल | <tspan class="b">राजस्थान:</tspan> बाड़मेर (मंगला)</text>
+        <text x="590" y="272" class="svg-note">• यूरेनियम (पिचब्लेंड): जादूगोड़ा (JH), तुममलापल्ली (AP)</text>
+        <text x="590" y="308" class="svg-note">• थोरियम (मोनाजाइट रेत): केरल (मालाबार तट), TN, OD</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Nuclear Power Plants -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">3. भारत के प्रमुख परमाणु ऊर्जा संयंत्र (Nuclear Power Plants)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">यूरेनियम और थोरियम के विखंडन से उत्पन्न बिजली — SSC व Railway में बार-बार पूछे जाने वाले स्थान</text>
+
+        <g font-size="12.5">
+          <rect x="45" y="80" width="320" height="145" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="205" y="114" text-anchor="middle" class="svg-label">1. तारापुर (महाराष्ट्र)</text>
+          <text x="205" y="148" text-anchor="middle" class="svg-note">भारत का पहला परमाणु संयंत्र</text>
+          <text x="205" y="176" text-anchor="middle" class="svg-sub">स्थापना: 1969 (अमेरिका के सहयोग से)</text>
+
+          <rect x="390" y="80" width="320" height="145" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="550" y="114" text-anchor="middle" class="svg-label">2. रावतभाटा (राजस्थान)</text>
+          <text x="550" y="148" text-anchor="middle" class="svg-note">कनाडा के सहयोग से स्थापित</text>
+
+          <rect x="735" y="80" width="320" height="145" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="895" y="114" text-anchor="middle" class="svg-label">3. कुडनकुलम व कलपक्कम (TN)</text>
+          <text x="895" y="148" text-anchor="middle" class="svg-note">कुडनकुलम: रूस के सहयोग से</text>
+
+          <rect x="45" y="255" width="320" height="145" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="205" y="289" text-anchor="middle" class="svg-label">4. नरौरा (उत्तर प्रदेश)</text>
+          <text x="205" y="323" text-anchor="middle" class="svg-sub">बुलंदशहर जिले में स्थित</text>
+
+          <rect x="390" y="255" width="320" height="145" rx="14" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+          <text x="550" y="289" text-anchor="middle" class="svg-label">5. काकरापार (गुजरात)</text>
+          <text x="550" y="323" text-anchor="middle" class="svg-sub">पश्चिमी भारत का प्रमुख संयंत्र</text>
+
+          <rect x="735" y="255" width="320" height="145" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="895" y="289" text-anchor="middle" class="svg-label">6. कैगा (कर्नाटक)</text>
+          <text x="895" y="323" text-anchor="middle" class="svg-sub">दक्षिण भारत का प्रमुख संयंत्र</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Renewable Energy -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">4. गैर-परंपरागत (नवीकरणीय) ऊर्जा स्रोत</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">पर्यावरण के अनुकूल, स्वच्छ और कभी न समाप्त होने वाले ऊर्जा संसाधन</text>
+
+        <rect x="45" y="85" width="192" height="310" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="141" y="120" text-anchor="middle" class="svg-label">1. सौर ऊर्जा</text>
+        <text x="141" y="158" text-anchor="middle" class="svg-sub">अग्रणी: राजस्थान,</text>
+        <text x="141" y="182" text-anchor="middle" class="svg-sub">गुजरात, कर्नाटक</text>
+        <text x="141" y="232" text-anchor="middle" class="svg-note">भाडला सोलर पार्क</text>
+        <text x="141" y="256" text-anchor="middle" class="svg-sub">(राजस्थान)</text>
+        <text x="141" y="310" text-anchor="middle" class="svg-label">ISA मुख्यालय:</text>
+        <text x="141" y="336" text-anchor="middle" class="svg-sub">गुरुग्राम (हरियाणा)</text>
+
+        <rect x="252" y="85" width="192" height="310" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="348" y="120" text-anchor="middle" class="svg-label">2. पवन ऊर्जा</text>
+        <text x="348" y="158" text-anchor="middle" class="svg-sub">अग्रणी: तमिलनाडु,</text>
+        <text x="348" y="182" text-anchor="middle" class="svg-sub">गुजरात, महाराष्ट्र,</text>
+        <text x="348" y="206" text-anchor="middle" class="svg-sub">कर्नाटक</text>
+        <text x="348" y="266" text-anchor="middle" class="svg-note">मुप्पंडल पवन फार्म</text>
+        <text x="348" y="290" text-anchor="middle" class="svg-sub">(तमिलनाडु)</text>
+
+        <rect x="458" y="85" width="192" height="310" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="554" y="120" text-anchor="middle" class="svg-label">3. जलविद्युत</text>
+        <text x="554" y="158" text-anchor="middle" class="svg-sub">बहते जल से बिजली</text>
+        <text x="554" y="182" text-anchor="middle" class="svg-sub">(स्वच्छ व नवीकरणीय)</text>
+        <text x="554" y="246" text-anchor="middle" class="svg-note">पहला संयंत्र:</text>
+        <text x="554" y="272" text-anchor="middle" class="svg-sub">सिद्रापोंग (दार्जिलिंग,</text>
+        <text x="554" y="296" text-anchor="middle" class="svg-sub">1897)</text>
+
+        <rect x="664" y="85" width="192" height="310" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="760" y="120" text-anchor="middle" class="svg-label">4. भूतापीय ऊर्जा</text>
+        <text x="760" y="158" text-anchor="middle" class="svg-sub">पृथ्वी के आंतरिक</text>
+        <text x="760" y="182" text-anchor="middle" class="svg-sub">ताप से ऊर्जा</text>
+        <text x="760" y="246" text-anchor="middle" class="svg-note">• पूगा घाटी (लद्दाख)</text>
+        <text x="760" y="276" text-anchor="middle" class="svg-note">• मणिकर्ण (हिमाचल)</text>
+
+        <rect x="870" y="85" width="185" height="310" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="962" y="120" text-anchor="middle" class="svg-label">5. ज्वारीय ऊर्जा</text>
+        <text x="962" y="158" text-anchor="middle" class="svg-sub">समुद्री ज्वार-भाटा से</text>
+        <text x="962" y="218" text-anchor="middle" class="svg-note">• कच्छ की खाड़ी (GJ)</text>
+        <text x="962" y="248" text-anchor="middle" class="svg-note">• खंभात की खाड़ी (GJ)</text>
+        <text x="962" y="278" text-anchor="middle" class="svg-note">• सुंदरवन (WB)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Steel & Major Industries -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">5. भारत के प्रमुख उद्योग — लौह-इस्पात, सूती वस्त्र, जूट व IT</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">लौह-इस्पात उद्योग को सभी उद्योगों का 'आधारभूत उद्योग' (Basic Industry) कहा जाता है</text>
+
+        <rect x="45" y="80" width="490" height="330" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">लौह-इस्पात संयंत्र (विदेशी सहयोग से)</text>
+        <text x="70" y="150" class="svg-sub">• <tspan class="b">TISCO (1907):</tspan> जमशेदपुर (स्वर्णरेखा नदी — जमशेदजी टाटा)</text>
+        <text x="70" y="190" class="svg-sub">• <tspan class="b">भिलाई (छत्तीसगढ़):</tspan> सोवियत संघ (रूस) के सहयोग से</text>
+        <text x="70" y="230" class="svg-sub">• <tspan class="b">राउरकेला (ओडिशा):</tspan> जर्मनी के सहयोग से</text>
+        <text x="70" y="270" class="svg-sub">• <tspan class="b">दुर्गापुर (प. बंगाल):</tspan> ब्रिटेन (UK) के सहयोग से</text>
+        <text x="70" y="310" class="svg-sub">• <tspan class="b">बोकारो (झारखंड, 1964):</tspan> सोवियत संघ (रूस — तीसरी योजना)</text>
+
+        <rect x="565" y="80" width="490" height="330" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">प्रमुख औद्योगिक उपनाम व पहले संयंत्र</text>
+        <text x="590" y="150" class="svg-sub">• <tspan class="b">सूती वस्त्र की राजधानी:</tspan> मुंबई (पहली मिल 1854)</text>
+        <text x="590" y="186" class="svg-sub">• <tspan class="b">भारत का मैनचेस्टर:</tspan> अहमदाबाद</text>
+        <text x="590" y="222" class="svg-sub">• <tspan class="b">उत्तर भारत का मैनचेस्टर:</tspan> कानपुर | <tspan class="b">दक्षिण:</tspan> कोयंबटूर</text>
+        <text x="590" y="258" class="svg-sub">• <tspan class="b">पहला जूट कारखाना:</tspan> रिशरा (प. बंगाल, 1855)</text>
+        <text x="590" y="294" class="svg-sub">• <tspan class="b">पहला उर्वरक संयंत्र:</tspan> सिंदरी (झारखंड, 1951)</text>
+        <text x="590" y="330" class="svg-note">• भारत की 'सिलिकॉन वैली' (IT): बेंगलुरु</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 6: Original Atlas Map & PDF Tab -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">खनिज, ऊर्जा संसाधन और प्रमुख उद्योग — Original Atlas Map &amp; PDF</h3>
+        <img src="maps/india-minerals-map.webp" alt="भारत के खनिज और ऊर्जा संसाधन का असली एटलस मैप">
+        <div style="margin-top:14px;">
+          <a href="pdfs/india-minerals.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
+            📄 खनिज, ऊर्जा और उद्योग PDF खोलें / डाउनलोड करें
+          </a>
+        </div>
+        <div class="orig-map-hint">
+          <strong>निर्देश:</strong> ऊपर <code>maps/india-minerals-map.webp</code> और <code>pdfs/india-minerals.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. भारत में खनिज संसाधन</h2>
+      <p><strong>छोटा नागपुर का पठार</strong> (झारखंड, ओडिशा, पश्चिम बंगाल) खनिज भंडार व विविधता में सबसे समृद्ध है, इसलिए इसे <strong>'भारत का रूर'</strong> कहते हैं।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. कोयला, पेट्रोलियम व परमाणु खनिज</h2>
+      <p>भारत का <strong>98% कोयला</strong> गोंडवाना क्रम की चट्टानों में पाया जाता है। <strong>डिगबोई (1901)</strong> सबसे पुरानी तेल रिफाइनरी है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. भारत के परमाणु ऊर्जा संयंत्र</h2>
+      <p><strong>तारापुर (महाराष्ट्र, 1969)</strong> भारत का पहला परमाणु ऊर्जा संयंत्र है, जिसे अमेरिका की सहायता से स्थापित किया गया था।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. गैर-परंपरागत (नवीकरणीय) ऊर्जा</h2>
+      <p>अंतर्राष्ट्रीय सौर गठबंधन (<strong>ISA</strong>) का मुख्यालय <strong>गुरुग्राम (हरियाणा)</strong> में है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. प्रमुख उद्योग</h2>
+      <p><strong>TISCO (1907)</strong> की स्थापना जमशेदजी टाटा द्वारा साकची (जमशेदपुर) में स्वर्णरेखा नदी के किनारे की गई थी।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आप अपनी अपलोड की हुई खनिज/ऊर्जा/उद्योग वाली मैप फोटो और PDF को सीधे खोलकर देख सकते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETE DETAILED NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1 -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>भारत में खनिज संसाधन: सामान्य परिचय व प्रमुख खदानें</h2></div>
+  <div class="deep-box">
+    <p>खनिजों के भंडार और विविधता की दृष्टि से <strong>छोटा नागपुर का पठार</strong> (झारखंड, ओडिशा, पश्चिम बंगाल) सबसे समृद्ध है, इसलिए इसे <strong>'भारत का रूर' (Ruhr of India)</strong> कहा जाता है।</p>
+    <ul>
+      <li><strong>धात्विक खनिज:</strong> लौह अयस्क, मैंगनीज, ताँबा, बॉक्साइट, सोना, चाँदी, जस्ता।</li>
+      <li><strong>अधात्विक खनिज:</strong> अभ्रक (Mica), चूना पत्थर, जिप्सम, डोलोमाइट, हीरा।</li>
+      <li><strong>ऊर्जा खनिज:</strong> कोयला, पेट्रोलियम, प्राकृतिक गैस, यूरेनियम, थोरियम।</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>खनिज</th><th>प्रकार / प्रमुख अयस्क</th><th>प्रमुख राज्य व खदानें (Exam Favorites)</th><th>विशेष तथ्य</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>लौह अयस्क (Iron Ore)</strong></td><td>हेमेटाइट (सर्वाधिक भंडार), मैग्नेटाइट (सर्वोत्तम), लिमोनाइट, सिडेराइट</td><td>ओडिशा (मयूरभंज, क्योंझर), छत्तीसगढ़ (बैलाडीला, दल्ली-राजहरा), कर्नाटक (कुद्रेमुख, बाबा बुदन की पहाड़ियाँ), झारखंड (सिंहभूम, नोआमुंडी)</td><td>ओडिशा भारत का सबसे बड़ा लौह अयस्क उत्पादक राज्य है।</td></tr>
+        <tr><td><strong>कोयला (Coal)</strong></td><td>एंथ्रेसाइट (सर्वोत्तम), बिटुमिनस (भारत में सर्वाधिक), लिग्नाइट (भूरा कोयला), पीट</td><td>झारखंड (झरिया, बोकारो, गिरिडीह), ओडिशा (तालचर), पश्चिम बंगाल (रानीगंज), छत्तीसगढ़ (कोरबा), तमिलनाडु (नेवेली — लिग्नाइट)</td><td>भारत का 98% कोयला गोंडवाना क्रम की चट्टानों में पाया जाता है। रानीगंज सबसे पुरानी कोयला खदान है।</td></tr>
+        <tr><td><strong>पेट्रोलियम (कच्चा तेल)</strong></td><td>अवसादी चट्टानों (Tertiary) में पाया जाता है</td><td>असम (डिगबोई, नहरकटिया), गुजरात (अंकलेश्वर, कलोल), महाराष्ट्र (बॉम्बे हाई — अपतटीय क्षेत्र), राजस्थान (बाड़मेर — मंगला तेल क्षेत्र)</td><td>डिगबोई (असम) भारत की सबसे पुरानी तेल रिफाइनरी (1901) है। बॉम्बे हाई देश का सबसे बड़ा तेल उत्पादक क्षेत्र है।</td></tr>
+        <tr><td><strong>यूरेनियम (Uranium)</strong></td><td>पिचब्लेंड (प्रमुख अयस्क)</td><td>झारखंड (जादूगोड़ा, नरवापहाड़), आंध्र प्रदेश (तुम्मलापल्ली — विशाल भंडार), मेघालय (डोमियासियाट), राजस्थान (रोहिल)</td><td>जादूगोड़ा (झारखंड) भारत की सबसे पहली और प्रसिद्ध यूरेनियम खदान है।</td></tr>
+        <tr><td><strong>थोरियम (Thorium)</strong></td><td>मोनाजाइट रेत</td><td>केरल का मालाबार तट (सर्वाधिक भंडार), तमिलनाडु और ओडिशा के तटीय क्षेत्र</td><td>भारत में विश्व का सबसे बड़ा थोरियम भंडार पाया जाता है।</td></tr>
+        <tr><td><strong>बॉक्साइट (एल्यूमीनियम)</strong></td><td>एल्यूमीनियम का अयस्क</td><td>ओडिशा (कोरापुट, कालाहांडी — अग्रणी), झारखंड (लोहरदगा), गुजरात, महाराष्ट्र</td><td>ओडिशा देश का लगभग आधा बॉक्साइट उत्पादित करता है।</td></tr>
+        <tr><td><strong>ताँबा (Copper)</strong></td><td>चाल्कोपायराइट</td><td>मध्य प्रदेश (मलाजखंड, बालाघाट — सर्वाधिक उत्पादन), राजस्थान (खेतड़ी-सिंघाना), झारखंड (घाटशिला)</td><td>खेतड़ी (झुंझुनू, राजस्थान) प्राचीन काल से ताँबे के लिए प्रसिद्ध है।</td></tr>
+        <tr><td><strong>अभ्रक (Mica)</strong></td><td>मस्कोवाइट, बायोटाइट</td><td>आंध्र प्रदेश (नेल्लोर), झारखंड (कोडरमा — 'अभ्रक की राजधानी'), राजस्थान (भीलवाड़ा)</td><td>भारत विश्व के अग्रणी अभ्रक उत्पादकों में से एक है।</td></tr>
+        <tr><td><strong>सोना और हीरा</strong></td><td>—</td><td>सोना: कर्नाटक (कोलार, हट्टी)। हीरा: मध्य प्रदेश (पन्ना की खदान)।</td><td>पन्ना (MP) भारत में हीरे का एकमात्र सक्रिय प्रमुख उत्पादक क्षेत्र है।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>भारत के ऊर्जा संसाधन (परंपरागत व गैर-परंपरागत)</h2></div>
+  <div class="card-grid">
+    <div class="f-card c-rose">
+      <span class="tag">अनवीकरणीय ऊर्जा</span>
+      <h3>अ. परंपरागत ऊर्जा स्रोत</h3>
+      <ul>
+        <li><strong>ताप विद्युत (Thermal Power):</strong> कोयला, पेट्रोलियम और प्राकृतिक गैस से। भारत की कुल विद्युत क्षमता में इसका योगदान सबसे अधिक है।</li>
+        <li><strong>परमाणु ऊर्जा (Nuclear Power):</strong> यूरेनियम व थोरियम के विखंडन से। प्रमुख संयंत्र: <strong>तारापुर</strong> (MH, 1969, USA), <strong>रावतभाटा</strong> (RJ, कनाडा), <strong>कुडनकुलम</strong> (TN, रूस), <strong>कलपक्कम</strong> (TN), <strong>नरौरा</strong> (UP, बुलंदशहर), <strong>काकरापार</strong> (GJ), <strong>कैगा</strong> (KA)।</li>
+      </ul>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">नवीकरणीय एवं स्वच्छ ऊर्जा</span>
+      <h3>ब. गैर-परंपरागत ऊर्जा स्रोत</h3>
+      <ul>
+        <li><strong>सौर ऊर्जा:</strong> राजस्थान, गुजरात, कर्नाटक अग्रणी। <strong>भाडला सोलर पार्क</strong> (RJ)। <strong>ISA मुख्यालय:</strong> गुरुग्राम (हरियाणा)।</li>
+        <li><strong>पवन ऊर्जा:</strong> तमिलनाडु (<strong>मुप्पंडल पवन फार्म</strong>), गुजरात, महाराष्ट्र, कर्नाटक।</li>
+        <li><strong>जलविद्युत:</strong> पहला संयंत्र <strong>सिद्रापोंग</strong> (दार्जिलिंग, 1897)।</li>
+        <li><strong>भूतापीय ऊर्जा:</strong> पूगा घाटी (लद्दाख), मणिकर्ण (हिमाचल)।</li>
+        <li><strong>ज्वारीय ऊर्जा:</strong> कच्छ व खंभात की खाड़ी (GJ), सुंदरवन (WB)।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>भारत के प्रमुख उद्योग (Major Industries)</h2></div>
+  <div class="deep-box">
+    <h3>अ. लौह-इस्पात उद्योग (आधारभूत उद्योग / Basic Industry):</h3>
+    <p>पहला सफल कारखाना: <strong>TISCO (टाटा आयरन एंड स्टील कंपनी)</strong> — स्थापना <strong>1907</strong> में जमशेदजी टाटा द्वारा साकची (जमशेदपुर, झारखंड) में <strong>स्वर्णरेखा नदी</strong> के किनारे।</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>इस्पात संयंत्र (दूसरी/तीसरी पंचवर्षीय योजना)</th><th>राज्य</th><th>किस देश के सहयोग से</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>भिलाई इस्पात संयंत्र</strong></td><td>छत्तीसगढ़</td><td>सोवियत संघ (रूस)</td></tr>
+        <tr><td><strong>राउरकेला इस्पात संयंत्र</strong></td><td>ओडिशा</td><td>जर्मनी</td></tr>
+        <tr><td><strong>दुर्गापुर इस्पात संयंत्र</strong></td><td>पश्चिम बंगाल</td><td>ब्रिटेन (UK)</td></tr>
+        <tr><td><strong>बोकारो इस्पात संयंत्र (तीसरी योजना में, 1964)</strong></td><td>झारखंड</td><td>सोवियत संघ (रूस)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="f-card c-amber">
+      <span class="tag">सबसे प्राचीन कृषि आधारित</span>
+      <h3>ब. सूती वस्त्र और जूट उद्योग</h3>
+      <ul>
+        <li><strong>सूती वस्त्र:</strong> पहली सफल मिल मुंबई (1854, कावसजी डाबर)।</li>
+        <li><strong>उपनाम:</strong> मुंबई (सूती वस्त्र की राजधानी), अहमदाबाद (भारत का मैनचेस्टर), कानपुर (उत्तर भारत का मैनचेस्टर), कोयंबटूर (दक्षिण भारत का मैनचेस्टर)।</li>
+        <li><strong>जूट (पटसन):</strong> पहला कारखाना <strong>रिशरा</strong> (प. बंगाल, 1855)। हुगली नदी के किनारे केंद्रित।</li>
+      </ul>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">आधुनिक उद्योग</span>
+      <h3>स. सीमेंट, चीनी, उर्वरक और IT</h3>
+      <ul>
+        <li><strong>सीमेंट:</strong> पहला कारखाना चेन्नई (1904); आधुनिक सफल कारखाना पोरबंदर (गुजरात)। कच्चा माल: चूना पत्थर।</li>
+        <li><strong>चीनी:</strong> महाराष्ट्र व उत्तर प्रदेश अग्रणी। <strong>राष्ट्रीय शर्करा संस्थान:</strong> कानपुर।</li>
+        <li><strong>उर्वरक:</strong> पहला सार्वजनिक क्षेत्र का संयंत्र <strong>सिंदरी</strong> (झारखंड, 1951)।</li>
+        <li><strong>IT उद्योग:</strong> <strong>बेंगलुरु</strong> को भारत की 'सिलिकॉन वैली' कहते हैं।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 4: QUIZ -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: 'भारत का रूर' (Ruhr of India) किस पठार को कहा जाता है?</summary><div class="quiz-ans"><strong>छोटा नागपुर का पठार</strong> (झारखंड, ओडिशा, पश्चिम बंगाल)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: लौह अयस्क का सर्वोत्तम प्रकार कौन-सा है और भारत का सबसे बड़ा उत्पादक राज्य कौन-सा है?</summary><div class="quiz-ans">सर्वोत्तम प्रकार: <strong>मैग्नेटाइट</strong> | सबसे बड़ा उत्पादक राज्य: <strong>ओडिशा</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: भारत में सर्वाधिक मात्रा में पाया जाने वाला कोयला कौन-सा है?</summary><div class="quiz-ans"><strong>बिटुमिनस</strong> (98% कोयला गोंडवाना क्रम की चट्टानों में पाया जाता है)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: भारत की सबसे पुरानी कोयला खदान और सबसे पुरानी तेल रिफाइनरी कौन-सी हैं?</summary><div class="quiz-ans">कोयला खदान: <strong>रानीगंज (पश्चिम बंगाल)</strong> | तेल रिफाइनरी: <strong>डिगबोई (असम, 1901)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: भारत की सबसे पहली और प्रसिद्ध यूरेनियम खदान कहाँ स्थित है?</summary><div class="quiz-ans"><strong>जादूगोड़ा (झारखंड)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: भारत में विश्व का सबसे बड़ा थोरियम भंडार किस रेत में और कहाँ पाया जाता है?</summary><div class="quiz-ans"><strong>मोनाजाइट रेत</strong> में — मुख्यतः <strong>केरल के मालाबार तट</strong> पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: 'अभ्रक की राजधानी' किसे कहा जाता है?</summary><div class="quiz-ans"><strong>कोडरमा (झारखंड)</strong> को।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: मध्य प्रदेश का मलाजखंड और राजस्थान का खेतड़ी किस खनिज के लिए प्रसिद्ध हैं?</summary><div class="quiz-ans"><strong>ताँबा (Copper)</strong> के लिए।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: भारत में हीरे का एकमात्र सक्रिय प्रमुख उत्पादक क्षेत्र कौन-सा है?</summary><div class="quiz-ans"><strong>पन्ना की खदान (मध्य प्रदेश)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: भारत का पहला परमाणु ऊर्जा संयंत्र (1969) कहाँ और किस देश के सहयोग से बना?</summary><div class="quiz-ans"><strong>तारापुर (महाराष्ट्र)</strong> — <strong>अमेरिका (USA)</strong> के सहयोग से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: रावतभाटा (राजस्थान) और कुडनकुलम (तमिलनाडु) परमाणु संयंत्र किन देशों के सहयोग से बने?</summary><div class="quiz-ans">रावतभाटा: <strong>कनाडा</strong> | कुडनकुलम: <strong>रूस</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: अंतर्राष्ट्रीय सौर गठबंधन (ISA) का मुख्यालय कहाँ स्थित है?</summary><div class="quiz-ans"><strong>गुरुग्राम (हरियाणा)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: भारत का पहला जलविद्युत संयंत्र (1897) कहाँ स्थापित किया गया था?</summary><div class="quiz-ans"><strong>सिद्रापोंग (दार्जिलिंग, पश्चिम बंगाल)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: भूतापीय ऊर्जा के लिए प्रसिद्ध 'पूगा घाटी' और 'मणिकर्ण' किन राज्यों/UT में हैं?</summary><div class="quiz-ans">पूगा घाटी: <strong>लद्दाख</strong> | मणिकर्ण: <strong>हिमाचल प्रदेश</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: TISCO (1907) की स्थापना कहाँ और किस नदी के किनारे की गई थी?</summary><div class="quiz-ans">साकची (<strong>जमशेदपुर, झारखंड</strong>) में — <strong>स्वर्णरेखा नदी</strong> के किनारे।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: राउरकेला (ओडिशा) और दुर्गापुर (प. बंगाल) इस्पात संयंत्र किन देशों के सहयोग से बने?</summary><div class="quiz-ans">राउरकेला: <strong>जर्मनी</strong> | दुर्गापुर: <strong>ब्रिटेन (UK)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: भिलाई और बोकारो इस्पात संयंत्र किस देश के सहयोग से स्थापित हुए?</summary><div class="quiz-ans"><strong>सोवियत संघ (रूस)</strong> के सहयोग से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: 'भारत का मैनचेस्टर', 'उत्तर भारत का मैनचेस्टर' और 'दक्षिण भारत का मैनचेस्टर' किसे कहते हैं?</summary><div class="quiz-ans">भारत का: <strong>अहमदाबाद</strong> | उत्तर भारत का: <strong>कानपुर</strong> | दक्षिण भारत का: <strong>कोयंबटूर</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: भारत का पहला जूट कारखाना (1855) और पहला उर्वरक संयंत्र (1951) कहाँ लगे?</summary><div class="quiz-ans">जूट: <strong>रिशरा (पश्चिम बंगाल)</strong> | उर्वरक: <strong>सिंदरी (झारखंड)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: राष्ट्रीय शर्करा संस्थान कहाँ स्थित है?</summary><div class="quiz-ans"><strong>कानपुर (उत्तर प्रदेश)</strong> में।</div></details>
+</div>
+
+</body>
+</html>
