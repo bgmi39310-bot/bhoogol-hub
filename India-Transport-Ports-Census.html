@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 14: भारत में परिवहन, बंदरगाह, जलमार्ग और जनगणना 2011 — भारत का भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 52%, #065f46 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .orig-map-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 14 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
+  <h1>भारत में परिवहन, बंदरगाह, जलमार्ग और जनगणना 2011</h1>
+  <p>राष्ट्रीय राजमार्ग (NH), 18 रेलवे ज़ोन, 13 प्रमुख बंदरगाह, 5 राष्ट्रीय जलमार्ग (NW) व जनगणना 2011 के संपूर्ण आँकड़े</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="trp-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="trp-tab" id="t2" class="tab-radio">
+  <input type="radio" name="trp-tab" id="t3" class="tab-radio">
+  <input type="radio" name="trp-tab" id="t4" class="tab-radio">
+  <input type="radio" name="trp-tab" id="t5" class="tab-radio">
+  <input type="radio" name="trp-tab" id="t6" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. सड़क परिवहन व स्वर्णिम चतुर्भुज</label>
+    <label for="t2" class="tab-label">2. भारतीय रेलवे व गेज</label>
+    <label for="t3" class="tab-label">3. भारत के 13 प्रमुख बंदरगाह</label>
+    <label for="t4" class="tab-label">4. 5 राष्ट्रीय जलमार्ग (NW)</label>
+    <label for="t5" class="tab-label">5. जनगणना 2011 के आँकड़े</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Road Transport & Golden Quadrilateral -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">1. भारत में सड़क परिवहन, स्वर्णिम चतुर्भुज और गलियारे</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">विश्व का दूसरा सबसे बड़ा सड़क नेटवर्क (अमेरिका के बाद) | BRO स्थापना: 1960 | PMGSY: 2000</text>
+
+        <!-- स्वर्णिम चतुर्भुज -->
+        <rect x="45" y="80" width="490" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="110" text-anchor="middle" class="svg-label">स्वर्णिम चतुर्भुज परियोजना (~5,846 किमी)</text>
+        <polygon points="290,145 145,250 290,355 435,250" fill="none" stroke="#d97706" stroke-width="5"/>
+        <circle cx="290" cy="145" r="9" fill="#dc2626"/><text x="290" y="132" text-anchor="middle" class="svg-label">दिल्ली</text>
+        <circle cx="145" cy="250" r="9" fill="#dc2626"/><text x="105" y="254" text-anchor="middle" class="svg-label">मुंबई</text>
+        <circle cx="290" cy="355" r="9" fill="#dc2626"/><text x="290" y="382" text-anchor="middle" class="svg-label">चेन्नई</text>
+        <circle cx="435" cy="250" r="9" fill="#dc2626"/><text x="480" y="254" text-anchor="middle" class="svg-label">कोलकाता</text>
+        <text x="290" y="254" text-anchor="middle" class="svg-note">4 / 6 लेन राजमार्ग नेटवर्क</text>
+
+        <!-- उत्तर-दक्षिण व पूर्व-पश्चिम गलियारा -->
+        <rect x="565" y="80" width="490" height="325" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="110" text-anchor="middle" class="svg-label">उत्तर-दक्षिण व पूर्व-पश्चिम गलियारा</text>
+        <line x1="810" y1="145" x2="810" y2="355" stroke="#2563eb" stroke-width="5"/>
+        <line x1="650" y1="250" x2="970" y2="250" stroke="#16a34a" stroke-width="5"/>
+        <circle cx="810" cy="250" r="10" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+        <text x="810" y="135" text-anchor="middle" class="svg-label">श्रीनगर (NH-44: ~3,745 km)</text>
+        <text x="810" y="378" text-anchor="middle" class="svg-label">कन्याकुमारी</text>
+        <text x="640" y="232" text-anchor="middle" class="svg-label">पोरबंदर (GJ)</text>
+        <text x="975" y="232" text-anchor="middle" class="svg-label">सिलचर (AS)</text>
+        <text x="810" y="280" text-anchor="middle" class="svg-note">झाँसी (UP) में काटते हैं ★</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Indian Railways & Gauges -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">2. भारतीय रेलवे का इतिहास, 3 प्रमुख गेज व कुल 18 ज़ोन</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">पहली ट्रेन: 16 अप्रैल 1853 (मुंबई बोरीबंदर से ठाणे, 34 किमी, लॉर्ड डलहौजी) | राष्ट्रीयकरण: 1950</text>
+
+        <rect x="45" y="85" width="490" height="315" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="290" y="118" text-anchor="middle" class="svg-label">प्रमुख रेलवे ऐतिहासिक मील के पत्थर</text>
+        <text x="70" y="158" class="svg-sub">• <tspan class="b">पहली ट्रेन:</tspan> 16 अप्रैल 1853 (मुंबई बोरीबंदर–ठाणे, 34 किमी)</text>
+        <text x="70" y="198" class="svg-sub">• <tspan class="b">पहली विद्युत ट्रेन:</tspan> 3 फरवरी 1925 (डेक्कन क्वीन, मुंबई–कल्याण/कुर्ला)</text>
+        <text x="70" y="238" class="svg-sub">• <tspan class="b">रेलवे का राष्ट्रीयकरण:</tspan> 1950 में</text>
+        <text x="70" y="278" class="svg-sub">• <tspan class="b">भारत की पहली मेट्रो:</tspan> कोलकाता मेट्रो (1984)</text>
+        <text x="70" y="318" class="svg-note">• <tspan class="b">कुल रेलवे ज़ोन:</tspan> 18 ज़ोन (नवीनतम: दक्षिण तटीय — विशाखापत्तनम)</text>
+
+        <rect x="565" y="85" width="490" height="315" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="810" y="118" text-anchor="middle" class="svg-label">प्रमुख गेज (पटरियों की चौड़ाई)</text>
+        <rect x="615" y="150" width="390" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="810" y="176" text-anchor="middle" class="svg-label">1. ब्रॉड गेज (बड़ी लाइन)</text>
+        <text x="810" y="198" text-anchor="middle" class="svg-note">1.676 मीटर</text>
+
+        <rect x="615" y="230" width="390" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="810" y="256" text-anchor="middle" class="svg-label">2. मीटर गेज</text>
+        <text x="810" y="278" text-anchor="middle" class="svg-note">1.000 मीटर</text>
+
+        <rect x="615" y="310" width="390" height="60" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="810" y="336" text-anchor="middle" class="svg-label">3. नैरो गेज (छोटी लाइन)</text>
+        <text x="810" y="358" text-anchor="middle" class="svg-note">0.762 मी. या 0.610 मी.</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: 13 Major Ports -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">3. भारत के 13 प्रमुख बंदरगाह (6 पश्चिमी तट + 6 पूर्वी तट + 1 पोर्ट ब्लेयर)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">12 सरकारी और 1 कॉर्पोरेट बंदरगाह (एन्नोर / कामराजार) | लगभग 200 छोटे व मध्यम बंदरगाह</text>
+
+        <rect x="45" y="80" width="490" height="265" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="290" y="110" text-anchor="middle" class="svg-label">पश्चिमी तट (अरब सागर — 6 बंदरगाह)</text>
+        <text x="70" y="146" class="svg-sub">1. <tspan class="b">कांडला (दीनदयाल उपाध्याय, GJ):</tspan> ज्वारीय, मुक्त व्यापार क्षेत्र</text>
+        <text x="70" y="180" class="svg-sub">2. <tspan class="b">मुंबई (MH):</tspan> सबसे बड़ा व व्यस्त प्राकृतिक बंदरगाह</text>
+        <text x="70" y="214" class="svg-sub">3. <tspan class="b">न्हावा शेवा (JNPT, MH):</tspan> सबसे बड़ा कंटेनर बंदरगाह</text>
+        <text x="70" y="248" class="svg-sub">4. <tspan class="b">मोरमुगाओ (गोवा):</tspan> जुआरी मुहाने पर, लौह अयस्क निर्यात</text>
+        <text x="70" y="282" class="svg-sub">5. <tspan class="b">न्यू मंगलौर (KA):</tspan> कुद्रेमुख लौह अयस्क निर्यात</text>
+        <text x="70" y="316" class="svg-sub">6. <tspan class="b">कोच्चि (केरल):</tspan> वेम्बनाड झील पर ('अरब सागर की रानी')</text>
+
+        <rect x="565" y="80" width="490" height="265" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="110" text-anchor="middle" class="svg-label">पूर्वी तट (बंगाल की खाड़ी — 6 बंदरगाह)</text>
+        <text x="590" y="146" class="svg-sub">7. <tspan class="b">कोलकाता / हल्दिया (WB):</tspan> नदीय बंदरगाह ('पूर्व का लंदन')</text>
+        <text x="590" y="180" class="svg-sub">8. <tspan class="b">पारादीप (ओडिशा):</tspan> महानदी डेल्टा, लौह अयस्क/कोयला</text>
+        <text x="590" y="214" class="svg-sub">9. <tspan class="b">विशाखापत्तनम (AP):</tspan> सबसे गहरा बंदरगाह (डॉल्फिन नोज़)</text>
+        <text x="590" y="248" class="svg-sub">10. <tspan class="b">एन्नोर / कामराजार (TN):</tspan> पहला कॉर्पोरेट बंदरगाह</text>
+        <text x="590" y="282" class="svg-sub">11. <tspan class="b">चेन्नई (TN):</tspan> सबसे पुराना कृत्रिम बंदरगाह</text>
+        <text x="590" y="316" class="svg-sub">12. <tspan class="b">तूतीकोरिन (TN):</tspan> सबसे दक्षिणी प्रमुख बंदरगाह (मन्नार खाड़ी)</text>
+
+        <rect x="200" y="362" width="700" height="58" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="550" y="398" text-anchor="middle" class="svg-label">13वाँ प्रमुख बंदरगाह: पोर्ट ब्लेयर — अंडमान और निकोबार द्वीप समूह</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: 5 National Waterways -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">4. भारत के 5 प्रमुख राष्ट्रीय जलमार्ग (National Waterways)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">भारतीय अंतर्देशीय जलमार्ग प्राधिकरण (IWAI): स्थापना 1986, मुख्यालय नोएडा (उत्तर प्रदेश)</text>
+
+        <g font-size="13">
+          <rect x="45" y="85" width="1010" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="75" y="118" class="svg-label">NW-1:</text>
+          <text x="165" y="118" class="svg-sub">प्रयागराज (इलाहाबाद) से हल्दिया  |  गंगा–भागीरथी–हुगली  |  <tspan class="b">1,620 किमी (सबसे लंबा ★)</tspan></text>
+
+          <rect x="45" y="152" width="1010" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="75" y="185" class="svg-label">NW-2:</text>
+          <text x="165" y="185" class="svg-sub">सादिया से धुबरी (असम)  |  ब्रह्मपुत्र नदी  |  <tspan class="b">891 किमी</tspan></text>
+
+          <rect x="45" y="219" width="1010" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="75" y="252" class="svg-label">NW-3:</text>
+          <text x="165" y="252" class="svg-sub">कोल्लम से कोट्टापुरम (केरल)  |  पश्चिमी तट नहर (उद्योगमंडल व चंपाकारा)  |  <tspan class="b">205 किमी</tspan></text>
+
+          <rect x="45" y="286" width="1010" height="54" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+          <text x="75" y="319" class="svg-label">NW-4:</text>
+          <text x="165" y="319" class="svg-sub">काकीनाडा से पुडुचेरी  |  गोदावरी व कृष्णा नदी  |  <tspan class="b">1,095 किमी</tspan></text>
+
+          <rect x="45" y="353" width="1010" height="54" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="75" y="386" class="svg-label">NW-5:</text>
+          <text x="165" y="386" class="svg-sub">तलचर से धमरा (ओडिशा)  |  ब्राह्मणी एवं महानदी डेल्टा  |  <tspan class="b">623 किमी</tspan></text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Census 2011 Summary -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">5. भारत की जनगणना 2011 — प्रमुख राष्ट्रीय आँकड़े व रिकॉर्ड</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">नारा: "हमारी जनगणना, हमारा भविष्य" | महाविभाजक वर्ष: 1921 | कुल 15वीं (स्वतंत्र भारत की 7वीं)</text>
+
+        <rect x="45" y="80" width="240" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="165" y="114" text-anchor="middle" class="svg-label">कुल जनसंख्या</text>
+        <text x="165" y="148" text-anchor="middle" fill="#1d4ed8" font-weight="900" font-size="20">121.08 करोड़</text>
+        <text x="165" y="182" text-anchor="middle" class="svg-sub">उच्च: UP (~19.98 Cr)</text>
+        <text x="165" y="206" text-anchor="middle" class="svg-sub">न्यून: सिक्किम (~6.10 L)</text>
+
+        <rect x="302" y="80" width="240" height="145" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="422" y="114" text-anchor="middle" class="svg-label">दशकीय वृद्धि दर</text>
+        <text x="422" y="148" text-anchor="middle" fill="#15803d" font-weight="900" font-size="20">17.7%</text>
+        <text x="422" y="182" text-anchor="middle" class="svg-sub">उच्च: मेघालय (+27.9%)</text>
+        <text x="422" y="206" text-anchor="middle" class="svg-sub">न्यून: नागालैंड (-0.6%)</text>
+
+        <rect x="558" y="80" width="240" height="145" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="678" y="114" text-anchor="middle" class="svg-label">जनसंख्या घनत्व</text>
+        <text x="678" y="148" text-anchor="middle" fill="#b45309" font-weight="900" font-size="20">382 / वर्ग किमी</text>
+        <text x="678" y="182" text-anchor="middle" class="svg-sub">उच्च: बिहार (1,106)</text>
+        <text x="678" y="206" text-anchor="middle" class="svg-sub">न्यून: अरुणाचल (17)</text>
+
+        <rect x="815" y="80" width="240" height="145" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="935" y="114" text-anchor="middle" class="svg-label">लिंगानुपात</text>
+        <text x="935" y="148" text-anchor="middle" fill="#b91c1c" font-weight="900" font-size="20">943 / 1000</text>
+        <text x="935" y="182" text-anchor="middle" class="svg-sub">उच्च: केरल (1,084)</text>
+        <text x="935" y="206" text-anchor="middle" class="svg-sub">न्यून: हरियाणा (879)</text>
+
+        <rect x="45" y="250" width="497" height="150" rx="12" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+        <text x="293" y="284" text-anchor="middle" class="svg-label">साक्षरता दर (कुल: 73.0% अंतिम / 74.04% अनंतिम*)</text>
+        <text x="293" y="318" text-anchor="middle" class="svg-sub">पुरुष: <tspan class="b">80.9%</tspan> (केरल 96.1% | बिहार 71.2%)</text>
+        <text x="293" y="348" text-anchor="middle" class="svg-sub">महिला: <tspan class="b">64.6%</tspan> (केरल 92.1% | बिहार 51.5%)</text>
+        <text x="293" y="378" text-anchor="middle" class="svg-note">कुल उच्च: केरल (94.0%) | कुल न्यून: बिहार (61.8%)</text>
+
+        <rect x="558" y="250" width="497" height="150" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="806" y="284" text-anchor="middle" class="svg-label">केंद्र शासित प्रदेश (UT) व शिशु लिंगानुपात</text>
+        <text x="806" y="318" text-anchor="middle" class="svg-sub">सर्वाधिक जनसंख्या/घनत्व UT: <tspan class="b">दिल्ली</tspan> (घनत्व: 11,320)</text>
+        <text x="806" y="348" text-anchor="middle" class="svg-sub">न्यून जनसंख्या UT: <tspan class="b">लक्षद्वीप</tspan> | साक्षर UT: लक्षद्वीप (91.8%)</text>
+        <text x="806" y="378" text-anchor="middle" class="svg-note">शिशु लिंगानुपात (0–6 वर्ष): भारत 919 (अरुणाचल 972 | हरियाणा 834)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 6: Original Atlas Map & PDF Tab -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">परिवहन, बंदरगाह और जनगणना 2011 — Original Atlas Map &amp; PDF</h3>
+        <img src="maps/india-transport-map.webp" alt="भारत के परिवहन और बंदरगाह का असली एटलस मैप">
+        <div style="margin-top:14px;">
+          <a href="pdfs/india-transport-census.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
+            📄 परिवहन, बंदरगाह और जनगणना PDF खोलें / डाउनलोड करें
+          </a>
+        </div>
+        <div class="orig-map-hint">
+          <strong>निर्देश:</strong> ऊपर <code>maps/india-transport-map.webp</code> और <code>pdfs/india-transport-census.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. भारत में सड़क परिवहन और राष्ट्रीय राजमार्ग</h2>
+      <p>भारत का सबसे लंबा राष्ट्रीय राजमार्ग <strong>NH-44</strong> (श्रीनगर से कन्याकुमारी, ~3,745 किमी) है। उत्तर-दक्षिण व पूर्व-पश्चिम गलियारे <strong>झाँसी (UP)</strong> में काटते हैं।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. भारतीय रेलवे और रेलवे ज़ोन</h2>
+      <p>भारतीय रेलवे में कुल <strong>18 ज़ोन</strong> हैं (नवीनतम: दक्षिण तटीय रेलवे — विशाखापत्तनम)।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. भारत के 13 प्रमुख बंदरगाह</h2>
+      <p>12 सरकारी और 1 कॉर्पोरेट (एन्नोर / कामराजार) बंदरगाह हैं। 13वाँ प्रमुख बंदरगाह <strong>पोर्ट ब्लेयर</strong> है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. भारत के राष्ट्रीय जलमार्ग (NW)</h2>
+      <p><strong>NW-1</strong> (प्रयागराज से हल्दिया, 1,620 किमी) भारत का सबसे लंबा राष्ट्रीय जलमार्ग है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. भारत की जनगणना 2011</h2>
+      <p>पहली जनगणना <strong>1872 (लॉर्ड मेयो)</strong> में और पहली नियमित दशकीय जनगणना <strong>1881 (लॉर्ड रिपन)</strong> में हुई थी।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आप अपनी अपलोड की हुई परिवहन/बंदरगाह वाली मैप फोटो और PDF को सीधे देख सकते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETE 100% VERBATIM DETAILED NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: ROADS -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>भारत में सड़क परिवहन और राष्ट्रीय राजमार्ग (NH)</h2></div>
+  <div class="deep-box">
+    <p>भारत का सड़क नेटवर्क विश्व के सबसे बड़े सड़क नेटवर्कों में से एक है (<strong>अमेरिका के बाद दूसरा सबसे बड़ा</strong>)।</p>
+    <h3>सड़कों का वर्गीकरण:</h3>
+    <ul>
+      <li><strong>1. राष्ट्रीय राजमार्ग (National Highways — NH):</strong> इनका निर्माण और रखरखाव केंद्र सरकार (<strong>NHAI — भारतीय राष्ट्रीय राजमार्ग प्राधिकरण</strong>) द्वारा किया जाता है।</li>
+      <li><strong>2. राज्य राजमार्ग (State Highways — SH):</strong> रखरखाव राज्य सरकार (<strong>PWD</strong>) द्वारा।</li>
+      <li><strong>3. जिला और ग्रामीण सड़कें:</strong> रखरखाव जिला परिषद एवं ग्राम पंचायत (<strong>प्रधानमंत्री ग्राम सड़क योजना — शुरुआत 2000</strong>)।</li>
+      <li><strong>4. सीमावर्ती सड़कें:</strong> इनका निर्माण और रखरखाव <strong>BRO (सीमा सड़क संगठन — स्थापना 1960)</strong> द्वारा किया जाता है।</li>
+    </ul>
+    <h3>प्रमुख राष्ट्रीय राजमार्ग और परियोजनाएँ (Exam Favorites):</h3>
+    <ul>
+      <li><strong>सबसे लंबा राष्ट्रीय राजमार्ग:</strong> <strong>NH-44</strong> (श्रीनगर से कन्याकुमारी तक, लगभग <strong>3,745 किमी</strong>)। (नोट: पहले NH-7 सबसे लंबा था)।</li>
+      <li><strong>सबसे छोटा राष्ट्रीय राजमार्ग:</strong> <strong>NH-47A (पुराना)</strong> / वर्तमान नए नंबरिंग के अनुसार <strong>NH-548 / NH-118</strong> प्रमुख छोटे राजमार्गों में से हैं।</li>
+      <li><strong>स्वर्णिम चतुर्भुज परियोजना (Golden Quadrilateral):</strong> देश के चार महानगरों — <strong>दिल्ली, मुंबई, चेन्नई और कोलकाता</strong> को जोड़ने वाला 4/6 लेन राजमार्ग नेटवर्क (कुल लंबाई लगभग <strong>5,846 किमी</strong>)।</li>
+      <li><strong>उत्तर-दक्षिण गलियारा:</strong> श्रीनगर से कन्याकुमारी।</li>
+      <li><strong>पूर्व-पश्चिम गलियारा:</strong> सिलचर (असम) से पोरबंदर (गुजरात)। (दोनों गलियारे एक-दूसरे को <strong>झाँसी, उत्तर प्रदेश</strong> में काटते हैं।)</li>
+      <li><strong>लेह-मनाली राजमार्ग:</strong> <strong>अटल सुरंग (रोहतांग)</strong> इसी पर स्थित है।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2: RAILWAYS -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>भारतीय रेलवे और रेलवे ज़ोन (Indian Railways — कुल 18 ज़ोन)</h2></div>
+  <div class="deep-box">
+    <ul>
+      <li><strong>पहली ट्रेन:</strong> <strong>16 अप्रैल 1853</strong> को लॉर्ड डलहौजी के समय <strong>मुंबई (बोरीबंदर) से ठाणे</strong> के बीच (<strong>34 किमी</strong>)।</li>
+      <li><strong>रेलवे का राष्ट्रीयकरण:</strong> <strong>1950</strong> में।</li>
+      <li><strong>पहली विद्युत ट्रेन (Electric):</strong> <strong>3 फरवरी 1925</strong> को <strong>डेक्कन क्वीन</strong> (मुंबई से कल्याण/कुर्ला)।</li>
+      <li><strong>भारत में पहली मेट्रो:</strong> <strong>कोलकाता मेट्रो (1984)</strong>।</li>
+      <li><strong>प्रमुख गेज (पटरियों की चौड़ाई):</strong> ब्रॉड गेज (बड़ी लाइन): <strong>1.676 मीटर</strong> | मीटर गेज: <strong>1.000 मीटर</strong> | नैरो गेज (छोटी लाइन): <strong>0.762 मी. या 0.610 मी.</strong>।</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>क्र.</th><th>रेलवे ज़ोन का नाम</th><th>मुख्यालय</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1.</td><td><strong>उत्तर रेलवे (NR)</strong></td><td>नई दिल्ली</td></tr>
+        <tr><td>2.</td><td><strong>दक्षिण रेलवे (SR)</strong></td><td>चेन्नई</td></tr>
+        <tr><td>3.</td><td><strong>मध्य रेलवे (CR)</strong></td><td>मुंबई (CSMT)</td></tr>
+        <tr><td>4.</td><td><strong>पश्चिम रेलवे (WR)</strong></td><td>मुंबई (चर्चगेट)</td></tr>
+        <tr><td>5.</td><td><strong>पूर्व रेलवे (ER)</strong></td><td>कोलकाता</td></tr>
+        <tr><td>6.</td><td><strong>उत्तर-मध्य रेलवे (NCR)</strong></td><td>प्रयागराज (इलाहाबाद)</td></tr>
+        <tr><td>7.</td><td><strong>उत्तर-पूर्व रेलवे (NER)</strong></td><td>गोरखपुर</td></tr>
+        <tr><td>8.</td><td><strong>उत्तर-पश्चिम रेलवे (NWR)</strong></td><td>जयपुर</td></tr>
+        <tr><td>9.</td><td><strong>उत्तर-पूर्व सीमांत रेलवे (NFR)</strong></td><td>मालीगाँव (गुवाहाटी)</td></tr>
+        <tr><td>10.</td><td><strong>पूर्व-मध्य रेलवे (ECR)</strong></td><td>हाजीपुर</td></tr>
+        <tr><td>11.</td><td><strong>पूर्व-तटीय रेलवे (ECoR)</strong></td><td>भुवनेश्वर</td></tr>
+        <tr><td>12.</td><td><strong>दक्षिण-मध्य रेलवे (SCR)</strong></td><td>सिकंदराबाद</td></tr>
+        <tr><td>13.</td><td><strong>दक्षिण-पूर्व रेलवे (SER)</strong></td><td>कोलकाता</td></tr>
+        <tr><td>14.</td><td><strong>दक्षिण-पूर्व मध्य रेलवे (SECR)</strong></td><td>बिलासपुर</td></tr>
+        <tr><td>15.</td><td><strong>दक्षिण-पश्चिम रेलवे (SWR)</strong></td><td>हुबली</td></tr>
+        <tr><td>16.</td><td><strong>पश्चिम-मध्य रेलवे (WCR)</strong></td><td>जबलपुर</td></tr>
+        <tr><td>17.</td><td><strong>कोलकाता मेट्रो (KM)</strong></td><td>कोलकाता</td></tr>
+        <tr><td>18.</td><td><strong>दक्षिण तटीय रेलवे (SCoR — नवीनतम)</strong></td><td>विशाखापत्तनम</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 3: PORTS -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>भारत के प्रमुख बंदरगाह (Major Ports — कुल 13)</h2></div>
+  <div class="deep-box">
+    भारत में कुल <strong>13 प्रमुख बंदरगाह</strong> हैं (<strong>12 सरकारी और 1 कॉर्पोरेट — एन्नोर/कामराजार</strong>) तथा लगभग <strong>200 छोटे व मध्यम बंदरगाह</strong> हैं।
+  </div>
+
+  <h3 style="color:#fca5a5; margin:12px 0 8px;">अ. पश्चिमी तट के प्रमुख बंदरगाह (अरब सागर)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>बंदरगाह</th><th>राज्य</th><th>विशेष तथ्य (Exam Point)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>कांडला (दीनदयाल उपाध्याय)</strong></td><td>गुजरात</td><td>एकमात्र प्रमुख ज्वारीय बंदरगाह; मुक्त व्यापार क्षेत्र (Free Trade Zone)।</td></tr>
+        <tr><td><strong>मुंबई बंदरगाह</strong></td><td>महाराष्ट्र</td><td>भारत का सबसे बड़ा और व्यस्त प्राकृतिक बंदरगाह।</td></tr>
+        <tr><td><strong>न्हावा शेवा (जवाहरलाल नेहरू — JNPT)</strong></td><td>महाराष्ट्र</td><td>भारत का सबसे बड़ा कंटेनर बंदरगाह; मुंबई का भार कम करने हेतु निर्मित।</td></tr>
+        <tr><td><strong>मोरमुगाओ</strong></td><td>गोवा</td><td>जुआरी नदी के मुहाने पर; लौह अयस्क निर्यात हेतु प्रसिद्ध।</td></tr>
+        <tr><td><strong>न्यू मंगलौर</strong></td><td>कर्नाटक</td><td>कुद्रेमुख से प्राप्त लौह अयस्क के निर्यात का प्रमुख केंद्र।</td></tr>
+        <tr><td><strong>कोच्चि (कोचीन)</strong></td><td>केरल</td><td>वेम्बनाड झील (लैगून) पर स्थित; इसे 'अरब सागर की रानी' कहते हैं।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="color:#4ade80; margin:18px 0 8px;">ब. पूर्वी तट के प्रमुख बंदरगाह (बंगाल की खाड़ी)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>बंदरगाह</th><th>राज्य</th><th>विशेष तथ्य (Exam Point)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>कोलकाता / हल्दिया</strong></td><td>पश्चिम बंगाल</td><td>नदीय बंदरगाह (हुगली नदी पर); 'पूर्व का लंदन' उपनाम।</td></tr>
+        <tr><td><strong>पारादीप</strong></td><td>ओडिशा</td><td>महानदी डेल्टा के पास; लौह अयस्क व कोयले का निर्यात।</td></tr>
+        <tr><td><strong>विशाखापत्तनम</strong></td><td>आंध्र प्रदेश</td><td>भारत का सबसे गहरा बंदरगाह (डॉल्फिन नोज़ चट्टान द्वारा सुरक्षित)।</td></tr>
+        <tr><td><strong>एन्नोर (कामराजार)</strong></td><td>तमिलनाडु</td><td>भारत का पहला कॉर्पोरेट (कंपनी आधारित) बंदरगाह।</td></tr>
+        <tr><td><strong>चेन्नई बंदरगाह</strong></td><td>तमिलनाडु</td><td>भारत का सबसे पुराना कृत्रिम बंदरगाह।</td></tr>
+        <tr><td><strong>तूतीकोरिन (वी.ओ. चिदंबरनार)</strong></td><td>तमिलनाडु</td><td>सबसे दक्षिणी प्रमुख बंदरगाह; मन्नार की खाड़ी में स्थित।</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deep-box">
+    <strong>13वाँ प्रमुख बंदरगाह:</strong> <strong>पोर्ट ब्लेयर</strong> — अंडमान और निकोबार द्वीप समूह।
+  </div>
+
+  <!-- SECTION 4: NATIONAL WATERWAYS -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>भारत के प्रमुख राष्ट्रीय जलमार्ग (National Waterways)</h2></div>
+  <div class="deep-box">
+    <strong>जलमार्ग प्राधिकरण (IWAI):</strong> स्थापना <strong>1986</strong>, मुख्यालय <strong>नोएडा (उत्तर प्रदेश)</strong>।
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>जलमार्ग संख्या</th><th>मार्ग (कहाँ से कहाँ तक)</th><th>नदी / नहर</th><th>लंबाई (लगभग)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>NW-1</strong></td><td>प्रयागराज (इलाहाबाद) से हल्दिया</td><td>गंगा-भागीरथी-हुगली</td><td>1,620 किमी (सबसे लंबा)</td></tr>
+        <tr><td><strong>NW-2</strong></td><td>सादिया से धुबरी (असम)</td><td>ब्रह्मपुत्र नदी</td><td>891 किमी</td></tr>
+        <tr><td><strong>NW-3</strong></td><td>कोल्लम से कोट्टापुरम (केरल)</td><td>पश्चिमी तट नहर (उद्योगमंडल व चंपाकारा)</td><td>205 किमी</td></tr>
+        <tr><td><strong>NW-4</strong></td><td>काकीनाडा से पुडुचेरी</td><td>गोदावरी व कृष्णा नदी</td><td>1,095 किमी</td></tr>
+        <tr><td><strong>NW-5</strong></td><td>तलचर से धमरा (ओडिशा)</td><td>ब्राह्मणी एवं महानदी डेल्टा</td><td>623 किमी</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 5: CENSUS 2011 -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>भारत की जनगणना (Census of India — 2011 के आँकड़े)</h2></div>
+  <div class="deep-box">
+    <h3>इतिहास:</h3>
+    <ul>
+      <li><strong>भारत में पहली जनगणना:</strong> <strong>1872</strong> (लॉर्ड मेयो के कार्यकाल में)।</li>
+      <li><strong>भारत में पहली नियमित (दशकीय) जनगणना:</strong> <strong>1881</strong> (लॉर्ड रिपन के कार्यकाल में)।</li>
+      <li><strong>स्वतंत्र भारत की पहली जनगणना:</strong> <strong>1951</strong> (जनगणना 2011 स्वतंत्रता के बाद की <strong>7वीं</strong> और कुल <strong>15वीं</strong> जनगणना थी)।</li>
+      <li><strong>जनगणना 2011 का नारा (Motto):</strong> <em>"हमारी जनगणना, हमारा भविष्य"</em>।</li>
+      <li><strong>महाविभाजक वर्ष (Great Divide Year):</strong> <strong>1921</strong> (इस दशक में जनसंख्या वृद्धि दर नकारात्मक रही थी)।</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>संकेतक (Indicator)</th><th>राष्ट्रीय मान (2011)</th><th>सर्वाधिक (उच्चतम राज्य)</th><th>न्यूनतम (निम्नतम राज्य)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>कुल जनसंख्या</strong></td><td>121.08 करोड़</td><td>उत्तर प्रदेश (~19.98 करोड़)</td><td>सिक्किम (~6.10 लाख)</td></tr>
+        <tr><td><strong>दशकीय वृद्धि दर</strong></td><td>17.7%</td><td>मेघालय (+27.9%)</td><td>नागालैंड (-0.6% नकारात्मक)</td></tr>
+        <tr><td><strong>जनसंख्या घनत्व</strong></td><td>382 व्यक्ति/वर्ग किमी</td><td>बिहार (1,106)</td><td>अरुणाचल प्रदेश (17)</td></tr>
+        <tr><td><strong>लिंगानुपात (प्रति 1,000 पुरुष)</strong></td><td>943 महिलाएँ</td><td>केरल (1,084)</td><td>हरियाणा (879)</td></tr>
+        <tr><td><strong>साक्षरता दर (कुल)</strong></td><td>73.0% (लगभग 74.04%*)</td><td>केरल (94.0%)</td><td>बिहार (61.8%)</td></tr>
+        <tr><td><strong>पुरुष साक्षरता</strong></td><td>80.9%</td><td>केरल (96.1%)</td><td>बिहार (71.2%)</td></tr>
+        <tr><td><strong>महिला साक्षरता</strong></td><td>64.6%</td><td>केरल (92.1%)</td><td>बिहार (51.5%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deep-box">
+    <em>(नोट: 2011 के अनंतिम आँकड़ों में कुल साक्षरता 74.04% और अंतिम आँकड़ों में 73.0% दर्ज की गई थी।)</em>
+  </div>
+
+  <div class="trap-banner">
+    <span class="b-title">जनगणना के अतिरिक्त महत्वपूर्ण तथ्य (One-Liners):</span>
+    <ul>
+      <li><strong>सर्वाधिक जनसंख्या वाला केंद्र शासित प्रदेश:</strong> दिल्ली।</li>
+      <li><strong>न्यूनतम जनसंख्या वाला केंद्र शासित प्रदेश:</strong> लक्षद्वीप।</li>
+      <li><strong>सर्वाधिक जनसंख्या घनत्व वाला UT:</strong> दिल्ली (11,320 व्यक्ति/वर्ग किमी)।</li>
+      <li><strong>सर्वाधिक साक्षरता वाला UT:</strong> लक्षद्वीप (91.8%)।</li>
+      <li><strong>शिशु लिंगानुपात (0–6 वर्ष):</strong> भारत का औसत <strong>919</strong> (सर्वाधिक: <strong>अरुणाचल प्रदेश — 972</strong>; न्यूनतम: <strong>हरियाणा — 834</strong>)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: QUIZ -->
+  <div class="sec-head"><span class="sec-num">06</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: भारत का सबसे लंबा राष्ट्रीय राजमार्ग कौन-सा है और कहाँ से कहाँ तक है?</summary><div class="quiz-ans"><strong>NH-44</strong> — श्रीनगर से कन्याकुमारी (लगभग <strong>3,745 किमी</strong>)। (पहले NH-7 था)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: उत्तर-दक्षिण और पूर्व-पश्चिम गलियारे एक-दूसरे को किस स्थान पर काटते हैं?</summary><div class="quiz-ans"><strong>झाँसी (उत्तर प्रदेश)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: सीमा सड़क संगठन (BRO) की स्थापना और प्रधानमंत्री ग्राम सड़क योजना की शुरुआत कब हुई थी?</summary><div class="quiz-ans">BRO: <strong>1960</strong> | प्रधानमंत्री ग्राम सड़क योजना: <strong>2000</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: भारत में पहली ट्रेन कब, कहाँ से कहाँ तक और किसके समय चली थी?</summary><div class="quiz-ans"><strong>16 अप्रैल 1853</strong> को <strong>मुंबई (बोरीबंदर) से ठाणे (34 किमी)</strong> — लॉर्ड डलहौजी के समय।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: भारत में पहली विद्युत ट्रेन (डेक्कन क्वीन) कब चली और रेलवे का राष्ट्रीयकरण कब हुआ?</summary><div class="quiz-ans">पहली विद्युत ट्रेन: <strong>3 फरवरी 1925</strong> | राष्ट्रीयकरण: <strong>1950</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: भारतीय रेलवे का नवीनतम (18वाँ) ज़ोन कौन-सा है और इसका मुख्यालय कहाँ है?</summary><div class="quiz-ans"><strong>दक्षिण तटीय रेलवे (SCoR)</strong> — मुख्यालय: <strong>विशाखापत्तनम</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: ब्रॉड गेज, मीटर गेज और नैरो गेज की चौड़ाई कितनी होती है?</summary><div class="quiz-ans">ब्रॉड गेज: <strong>1.676 मी.</strong> | मीटर गेज: <strong>1.000 मी.</strong> | नैरो गेज: <strong>0.762 मी. या 0.610 मी.</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: पश्चिम-मध्य रेलवे (WCR) और उत्तर-मध्य रेलवे (NCR) के मुख्यालय कहाँ हैं?</summary><div class="quiz-ans">WCR: <strong>जबलपुर</strong> | NCR: <strong>प्रयागराज (इलाहाबाद)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: भारत का एकमात्र प्रमुख ज्वारीय बंदरगाह (मुक्त व्यापार क्षेत्र) कौन-सा है?</summary><div class="quiz-ans"><strong>कांडला (दीनदयाल उपाध्याय बंदरगाह, गुजरात)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: भारत का सबसे बड़ा कंटेनर बंदरगाह और सबसे गहरा बंदरगाह कौन-से हैं?</summary><div class="quiz-ans">सबसे बड़ा कंटेनर: <strong>न्हावा शेवा (JNPT, महाराष्ट्र)</strong> | सबसे गहरा: <strong>विशाखापत्तनम (आंध्र प्रदेश)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: भारत का पहला कॉर्पोरेट बंदरगाह और सबसे पुराना कृत्रिम बंदरगाह कौन-से हैं?</summary><div class="quiz-ans">पहला कॉर्पोरेट: <strong>एन्नोर (कामराजार, TN)</strong> | सबसे पुराना कृत्रिम: <strong>चेन्नई (TN)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: किस बंदरगाह को 'अरब सागर की रानी' और किसे 'पूर्व का लंदन' कहते हैं?</summary><div class="quiz-ans">अरब सागर की रानी: <strong>कोच्चि (केरल)</strong> | पूर्व का लंदन: <strong>कोलकाता / हल्दिया</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: भारत का सबसे लंबा राष्ट्रीय जलमार्ग कौन-सा है?</summary><div class="quiz-ans"><strong>NW-1</strong> (प्रयागराज से हल्दिया, गंगा-भागीरथी-हुगली — <strong>1,620 किमी</strong>)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: भारतीय अंतर्देशीय जलमार्ग प्राधिकरण (IWAI) की स्थापना कब और मुख्यालय कहाँ है?</summary><div class="quiz-ans">स्थापना: <strong>1986</strong> | मुख्यालय: <strong>नोएडा (उत्तर प्रदेश)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: भारत में पहली जनगणना और पहली नियमित दशकीय जनगणना कब हुई थी?</summary><div class="quiz-ans">पहली: <strong>1872 (लॉर्ड मेयो)</strong> | पहली नियमित: <strong>1881 (लॉर्ड रिपन)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: जनगणना का 'महाविभाजक वर्ष' (Great Divide Year) किसे कहा जाता है?</summary><div class="quiz-ans"><strong>1921</strong> (इस दशक में जनसंख्या वृद्धि दर नकारात्मक रही थी)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: जनगणना 2011 के अनुसार किस राज्य की दशकीय वृद्धि दर नकारात्मक रही?</summary><div class="quiz-ans"><strong>नागालैंड (-0.6%)</strong>। (सर्वाधिक: मेघालय +27.9%)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: 2011 में भारत का जनसंख्या घनत्व और लिंगानुपात कितना था?</summary><div class="quiz-ans">घनत्व: <strong>382 व्यक्ति/वर्ग किमी</strong> (बिहार 1,106 | अरुणाचल 17) | लिंगानुपात: <strong>943</strong> (केरल 1,084 | हरियाणा 879)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: भारत में सर्वाधिक जनसंख्या घनत्व और सर्वाधिक साक्षरता वाले केंद्र शासित प्रदेश (UT) कौन-से हैं?</summary><div class="quiz-ans">घनत्व: <strong>दिल्ली (11,320)</strong> | साक्षरता: <strong>लक्षद्वीप (91.8%)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: 2011 में भारत का शिशु लिंगानुपात (0–6 वर्ष) कितना था?</summary><div class="quiz-ans"><strong>919</strong> (सर्वाधिक: <strong>अरुणाचल प्रदेश 972</strong> | न्यूनतम: <strong>हरियाणा 834</strong>)।</div></details>
+</div>
+
+</body>
+</html>
