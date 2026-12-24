@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 8: भारत के पर्वत, दर्रे, पठार और द्वीप — भारत का भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 52%, #064e3b 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .orig-map-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 8 • 5 SVG + ORIGINAL MAP TAB</span>
+  <h1>भारत के पर्वत, दर्रे, प्रायद्वीपीय पठार, घाट और द्वीप समूह</h1>
+  <p>हिमालय का विभाजन, सभी प्रमुख दर्रे, अरावली-सतपुड़ा-दक्कन पठार, पश्चिमी-पूर्वी घाट, अंडमान-लक्षद्वीप व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="mtn-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="mtn-tab" id="t2" class="tab-radio">
+  <input type="radio" name="mtn-tab" id="t3" class="tab-radio">
+  <input type="radio" name="mtn-tab" id="t4" class="tab-radio">
+  <input type="radio" name="mtn-tab" id="t5" class="tab-radio">
+  <input type="radio" name="mtn-tab" id="t6" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. हिमालय के 4 भाग व चोटियाँ</label>
+    <label for="t2" class="tab-label">2. भारत के प्रमुख दर्रे (मैप)</label>
+    <label for="t3" class="tab-label">3. प्रायद्वीपीय पठार व पहाड़ियाँ</label>
+    <label for="t4" class="tab-label">4. पश्चिमी बनाम पूर्वी घाट</label>
+    <label for="t5" class="tab-label">5. अंडमान-निकोबार व लक्षद्वीप</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Atlas Map</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: 4 Parallel Ranges of Himalaya & Regional Division -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">1. हिमालय का उत्तर से दक्षिण विभाजन (4 श्रेणियाँ) व प्रादेशिक विभाजन</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">नवीन वलित पर्वत — टेथिस सागर के स्थान पर भारतीय प्लेट व यूरेशियन प्लेट के टकराने से निर्मित</text>
+
+        <!-- 4 पर्वत श्रेणियों का क्रॉस-सेक्शन -->
+        <polygon points="60,260 155,105 250,260" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>
+        <text x="155" y="95" text-anchor="middle" class="svg-label">1. ट्रांस हिमालय</text>
+        <text x="155" y="210" text-anchor="middle" fill="#fff" font-weight="800" font-size="11.5">K2 (8,611 m)</text>
+        <text x="155" y="232" text-anchor="middle" fill="#f8fafc" font-size="11">सियाचिन ग्लेशियर</text>
+
+        <polygon points="215,260 360,82 505,260" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/>
+        <polygon points="330,118 360,82 390,118" fill="#ffffff"/>
+        <text x="360" y="72" text-anchor="middle" class="svg-label">2. बृहद हिमालय (हिमाद्री)</text>
+        <text x="360" y="185" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">एवरेस्ट (8,848.86 m)</text>
+        <text x="360" y="208" text-anchor="middle" fill="#fef08a" font-weight="700" font-size="11.5">कंचनजंगा (8,586 m)</text>
+        <text x="360" y="232" text-anchor="middle" fill="#dbeafe" font-size="11">औसत ऊँचाई ~6,100 m</text>
+
+        <polygon points="465,260 580,145 695,260" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+        <text x="580" y="135" text-anchor="middle" class="svg-label">3. लघु हिमालय (हिमाचल)</text>
+        <text x="580" y="205" text-anchor="middle" fill="#fff" font-weight="800" font-size="11.5">पीर पंजाल, धौलाधार</text>
+        <text x="580" y="228" text-anchor="middle" fill="#dcfce7" font-size="11">मर्ग (J&amp;K) व बुग्याल (UK)</text>
+
+        <polygon points="655,260 755,195 855,260" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>
+        <text x="755" y="185" text-anchor="middle" class="svg-label">4. शिवालिक (बाह्य)</text>
+        <text x="755" y="242" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">सबसे नवीन श्रेणी</text>
+
+        <!-- दून / द्वार घाटी -->
+        <text x="675" y="280" text-anchor="middle" class="svg-note">मध्य घाटी: दून (देहरादून) व द्वार (हरिद्वार)</text>
+
+        <!-- उत्तर-दक्षिण तीर -->
+        <rect x="890" y="95" width="175" height="165" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="977" y="122" text-anchor="middle" class="svg-label">क्रम (उत्तर → दक्षिण)</text>
+        <text x="977" y="150" text-anchor="middle" class="svg-sub">1. काराकोरम</text>
+        <text x="977" y="174" text-anchor="middle" class="svg-sub">2. लद्दाख</text>
+        <text x="977" y="198" text-anchor="middle" class="svg-sub">3. जास्कर</text>
+        <text x="977" y="222" text-anchor="middle" class="svg-sub">4. पीर पंजाल</text>
+        <text x="977" y="246" text-anchor="middle" class="svg-note">5. शिवालिक</text>
+
+        <!-- नीचे: नदियों के आधार पर प्रादेशिक विभाजन (सिडनी बुरार्ड) -->
+        <rect x="45" y="305" width="1010" height="130" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="550" y="332" text-anchor="middle" class="svg-label">नदियों के आधार पर हिमालय का प्रादेशिक विभाजन (सिडनी बुरार्ड द्वारा)</text>
+        <rect x="65" y="348" width="225" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="177" y="372" text-anchor="middle" class="svg-label">1. पंजाब / कश्मीर हिमालय</text>
+        <text x="177" y="396" text-anchor="middle" class="svg-sub">सिंधु नदी ↔ सतलज नदी</text>
+
+        <rect x="312" y="348" width="225" height="70" rx="8" fill="#dcfce7" stroke="#15803d"/>
+        <text x="424" y="372" text-anchor="middle" class="svg-label">2. कुमायूँ हिमालय (UK)</text>
+        <text x="424" y="396" text-anchor="middle" class="svg-sub">सतलज नदी ↔ काली नदी</text>
+
+        <rect x="560" y="348" width="225" height="70" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="672" y="372" text-anchor="middle" class="svg-label">3. नेपाल हिमालय (सबसे ऊँचा)</text>
+        <text x="672" y="396" text-anchor="middle" class="svg-sub">काली नदी ↔ तीस्ता नदी</text>
+
+        <rect x="808" y="348" width="225" height="70" rx="8" fill="#f3e8ff" stroke="#7e22ce"/>
+        <text x="920" y="372" text-anchor="middle" class="svg-label">4. असम हिमालय</text>
+        <text x="920" y="396" text-anchor="middle" class="svg-sub">तीस्ता नदी ↔ दिहांग (ब्रह्मपुत्र)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Major Mountain Passes Map -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="1100" height="460" fill="#e0f2fe"/>
+        <rect x="0" y="0" width="1100" height="60" fill="#f8fafc"/>
+        <text x="550" y="28" text-anchor="middle" class="svg-title">2. भारत के प्रमुख दर्रे (Mountain Passes) — राज्यवार विज़ुअल मैप</text>
+        <text x="550" y="48" text-anchor="middle" class="svg-sub">दो पहाड़ियों के बीच से गुजरने वाले प्राकृतिक मार्ग को दर्रा (Pass) कहते हैं</text>
+
+        <!-- भारत सिल्हूट -->
+        <path d="M230,74 L268,82 L290,104 L278,128 L302,148 L332,174 L372,192 L418,200 L438,186 L458,194 L486,184 L528,162 L558,174 L544,198 L522,208 L525,238 L508,258 L492,248 L488,225 L465,225 L455,205 L435,220 L426,248 L392,265 L356,304 L324,335 L312,374 L285,408 L266,412 L252,384 L232,338 L212,292 L202,262 L172,272 L142,258 L135,240 L158,228 L148,214 L174,196 L198,168 L206,136 L196,108 L214,86 Z"
+              fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+
+        <!-- दर्रों के पिन -->
+        <circle cx="255" cy="92" r="6" fill="#dc2626"/><text x="125" y="96" class="svg-label">काराकोरम (लद्दाख)</text>
+        <circle cx="235" cy="116" r="6" fill="#dc2626"/><text x="80" y="122" class="svg-label">जोजीला, बनिहाल, बुर्जिल</text>
+        <circle cx="258" cy="144" r="6" fill="#2563eb"/><text x="65" y="152" class="svg-note">शिपकी ला, रोहतांग, बड़ा लाचा (HP)</text>
+        <circle cx="295" cy="168" r="6" fill="#16a34a"/><text x="320" y="160" class="svg-note">माना, नीति, लिपुलेख (UK)</text>
+        <circle cx="448" cy="192" r="6" fill="#7c3aed"/><text x="415" y="178" class="svg-label">नाथू ला, जेलेप ला (SK)</text>
+        <circle cx="535" cy="176" r="6" fill="#dc2626"/><text x="530" y="154" text-anchor="middle" class="svg-label">बोमडिला, यांग्याप, दिफू (AR)</text>
+        <circle cx="525" cy="236" r="6" fill="#ca8a04"/><text x="538" y="242" class="svg-note">तुजू (मणिपुर)</text>
+        <circle cx="215" cy="300" r="6" fill="#dc2626"/><text x="90" y="304" class="svg-label">थाल घाट व भोर घाट (MH)</text>
+        <circle cx="258" cy="382" r="6" fill="#16a34a"/><text x="92" y="388" class="svg-label">पाल घाट व सैनकोटा (केरल)</text>
+
+        <!-- दायाँ बॉक्स: प्रमुख तथ्य -->
+        <rect x="625" y="76" width="445" height="364" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="847" y="106" text-anchor="middle" class="svg-label">परीक्षा में सबसे ज़्यादा पूछे जाने वाले दर्रे</text>
+        <text x="648" y="138" class="svg-sub">• <tspan class="b">काराकोरम:</tspan> भारत का सबसे ऊँचा दर्रा (लद्दाख–चीन)</text>
+        <text x="648" y="168" class="svg-sub">• <tspan class="b">बनिहाल (J&amp;K):</tspan> जम्मू–श्रीनगर (<tspan class="b">जवाहर सुरंग</tspan> इसी में)</text>
+        <text x="648" y="198" class="svg-sub">• <tspan class="b">रोहतांग (HP):</tspan> कुल्लू–लाहौल स्पीति (<tspan class="b">अटल सुरंग</tspan> यहीं)</text>
+        <text x="648" y="228" class="svg-sub">• <tspan class="b">शिपकी ला (HP):</tspan> सतलज नदी यहीं से भारत में प्रवेश</text>
+        <text x="648" y="258" class="svg-sub">• <tspan class="b">लिपुलेख (UK):</tspan> कैलाश मानसरोवर यात्रा का प्रमुख मार्ग</text>
+        <text x="648" y="288" class="svg-sub">• <tspan class="b">नाथू ला (सिक्किम):</tspan> भारत-चीन प्रमुख व्यापारिक मार्ग</text>
+        <text x="648" y="318" class="svg-sub">• <tspan class="b">यांग्याप (AR):</tspan> ब्रह्मपुत्र नदी यहीं से भारत में प्रवेश</text>
+        <text x="648" y="348" class="svg-sub">• <tspan class="b">दिफू (AR):</tspan> भारत, चीन और म्यांमार का ट्राई-जंक्शन</text>
+        <text x="648" y="378" class="svg-sub">• <tspan class="b">थाल घाट:</tspan> मुंबई–नासिक | <tspan class="b">भोर घाट:</tspan> मुंबई–पुणे</text>
+        <text x="648" y="408" class="svg-sub">• <tspan class="b">पाल घाट:</tspan> कोयंबटूर–कोच्चि (नीलगिरि व अन्नामलाई के बीच)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Peninsular Plateau & Hills -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">3. प्रायद्वीपीय पठार (गोंडवाना लैंड) और प्रमुख पहाड़ियाँ</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">भारत का सबसे प्राचीन व त्रिभुजाकार भू-भाग — लावा निर्मित काली मिट्टी व खनिजों का भंडार</text>
+
+        <!-- अरावली -->
+        <rect x="45" y="78" width="320" height="108" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="205" y="104" text-anchor="middle" class="svg-label">1. अरावली पर्वत (RJ–GJ–HR–DL)</text>
+        <text x="205" y="130" text-anchor="middle" class="svg-sub">विश्व के सबसे प्राचीन अवशिष्ट पर्वतों में से एक</text>
+        <text x="205" y="154" text-anchor="middle" class="svg-note">सर्वोच्च चोटी: गुरु शिखर (1,722 m, माउंट आबू)</text>
+        <text x="205" y="174" text-anchor="middle" class="svg-sub">(दिलवाड़ा का प्रसिद्ध जैन मंदिर यहीं है)</text>
+
+        <!-- मालवा व विंध्याचल -->
+        <rect x="390" y="78" width="320" height="108" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="550" y="104" text-anchor="middle" class="svg-label">2. मालवा पठार व विंध्याचल श्रेणी</text>
+        <text x="550" y="130" text-anchor="middle" class="svg-sub">मालवा (MP–RJ): काली मिट्टी, चंबल के बीहड़</text>
+        <text x="550" y="154" text-anchor="middle" class="svg-note">विंध्याचल: उत्तर भारत को दक्षिण भारत से</text>
+        <text x="550" y="174" text-anchor="middle" class="svg-note">अलग करने वाली प्राकृतिक सीमा</text>
+
+        <!-- सतपुड़ा -->
+        <rect x="735" y="78" width="320" height="108" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="895" y="104" text-anchor="middle" class="svg-label">3. सतपुड़ा श्रेणी (ब्लॉक पर्वत)</text>
+        <text x="895" y="130" text-anchor="middle" class="svg-sub">नर्मदा व ताप्ती नदियों के बीच स्थित</text>
+        <text x="895" y="154" text-anchor="middle" class="svg-note">सर्वोच्च चोटी: धूपगढ़ (1,350 m, पचमढ़ी MP)</text>
+        <text x="895" y="174" text-anchor="middle" class="svg-sub">मैकाल चोटी अमरकंटक → नर्मदा व सोन का उद्गम</text>
+
+        <!-- छोटा नागपुर -->
+        <rect x="45" y="210" width="320" height="115" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="205" y="236" text-anchor="middle" class="svg-label">4. छोटा नागपुर का पठार (झारखंड)</text>
+        <text x="205" y="264" text-anchor="middle" class="svg-note">खनिज बहुलता → 'भारत का रूर (Ruhr of India)'</text>
+        <text x="205" y="292" text-anchor="middle" class="svg-sub">सबसे ऊँची चोटी: पारसनाथ (1,365 m)</text>
+
+        <!-- दक्कन पठार -->
+        <rect x="390" y="210" width="320" height="115" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+        <text x="550" y="236" text-anchor="middle" class="svg-label">5. दक्कन का पठार (सबसे बड़ा पठार)</text>
+        <text x="550" y="264" text-anchor="middle" class="svg-sub">विस्तार: महाराष्ट्र, कर्नाटक, तेलंगाना</text>
+        <text x="550" y="292" text-anchor="middle" class="svg-note">बेसाल्ट लावा निर्मित काली मिट्टी (कपास हेतु)</text>
+
+        <!-- मेघालय पठार -->
+        <rect x="735" y="210" width="320" height="115" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+        <text x="895" y="236" text-anchor="middle" class="svg-label">6. मेघालय / शिलांग का पठार</text>
+        <text x="895" y="264" text-anchor="middle" class="svg-sub">पहाड़ियाँ: गारो, खासी और जयंतिया</text>
+        <text x="895" y="292" text-anchor="middle" class="svg-note">विश्व सर्वाधिक वर्षा: मासिनराम (खासी पहाड़ी)</text>
+
+        <!-- निचली पट्टी -->
+        <rect x="45" y="348" width="1010" height="82" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <text x="550" y="380" text-anchor="middle" class="svg-label">उत्तर से दक्षिण प्रायद्वीपीय पर्वत क्रम (Exam Favorite):</text>
+        <text x="550" y="408" text-anchor="middle" class="svg-note">अरावली → विंध्याचल → नर्मदा घाटी → सतपुड़ा → ताप्ती घाटी → नीलगिरि → अन्नामलाई → इलायची (कार्डामम — सबसे दक्षिणी)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Western Ghats vs Eastern Ghats & Nilgiri -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">4. पश्चिमी घाट (सह्याद्रि) बनाम पूर्वी घाट व नीलगिरि मिलन बिंदु</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">दोनों घाट 'नीलगिरि की पहाड़ियों' पर मिलते हैं | दक्षिण भारत की सबसे ऊँची चोटी: अनाईमुडी (2,695 मी.)</text>
+
+        <!-- पश्चिमी घाट -->
+        <rect x="45" y="80" width="465" height="250" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+        <text x="277" y="110" text-anchor="middle" class="svg-label">पश्चिमी घाट (सह्याद्रि — Western Ghats)</text>
+        <text x="277" y="140" text-anchor="middle" class="svg-note">प्रकृति: सतत एवं ऊँचा पर्वत क्रम (ताप्ती मुहाने से कन्याकुमारी)</text>
+        <text x="277" y="170" text-anchor="middle" class="svg-sub">• औसत ऊँचाई: 900 – 1,600 मीटर (पूर्वी घाट से अधिक ऊँचा)</text>
+        <text x="277" y="200" text-anchor="middle" class="svg-sub">• सर्वोच्च चोटी: <tspan class="b">अनाईमुडी (2,695 मी., अन्नामलाई, केरल)</tspan></text>
+        <text x="277" y="230" text-anchor="middle" class="svg-sub">• अन्य चोटियाँ: कलसुबाई (महाराष्ट्र), कुद्रेमुख (कर्नाटक)</text>
+        <text x="277" y="260" text-anchor="middle" class="svg-sub">• सबसे दक्षिणी पहाड़ियाँ: <tspan class="b">इलायची (कार्डामम) पहाड़ियाँ</tspan></text>
+        <text x="277" y="295" text-anchor="middle" class="svg-note">प्रमुख जैव-विविधता हॉटस्पॉट (UNESCO विश्व धरोहर)</text>
+
+        <!-- पूर्वी घाट -->
+        <rect x="590" y="80" width="465" height="250" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="3"/>
+        <text x="822" y="110" text-anchor="middle" class="svg-label">पूर्वी घाट (Eastern Ghats)</text>
+        <text x="822" y="140" text-anchor="middle" class="svg-note">प्रकृति: असतत (कटा-फटा) — नदियों द्वारा विभाजित</text>
+        <text x="822" y="170" text-anchor="middle" class="svg-sub">• नदियाँ: गोदावरी, कृष्णा, कावेरी, महानदी इसे काटती हैं</text>
+        <text x="822" y="200" text-anchor="middle" class="svg-sub">• औसत ऊँचाई: लगभग 600 मीटर (कम ऊँचा)</text>
+        <text x="822" y="230" text-anchor="middle" class="svg-sub">• सर्वोच्च चोटी: <tspan class="b">जिंदगड़ा (1,690 मी., आंध्र प्रदेश)</tspan></text>
+        <text x="822" y="260" text-anchor="middle" class="svg-sub">• दूसरी प्रमुख चोटी: <tspan class="b">महेंद्रगिरि (1,501 मी., ओडिशा)</tspan></text>
+        <text x="822" y="295" text-anchor="middle" class="svg-note">कोरोमंडल तट के समानांतर विस्तार</text>
+
+        <!-- मिलन बिंदु: नीलगिरि -->
+        <rect x="210" y="352" width="680" height="84" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+        <text x="550" y="384" text-anchor="middle" class="svg-label">मिलन बिंदु (Meeting Point): नीलगिरि की पहाड़ियाँ (ब्लू माउंटेन)</text>
+        <text x="550" y="414" text-anchor="middle" class="svg-note">नीलगिरि की सर्वोच्च चोटी: दोदाबेट्टा (2,637 मी.) — दक्षिण भारत की दूसरी सबसे ऊँची चोटी!</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Andaman-Nicobar & Lakshadweep -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">5. भारत के द्वीप समूह — अंडमान-निकोबार (572) व लक्षद्वीप (36)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">अंडमान-निकोबार हिमालय (अराकान योमा) का डूबा भाग है; लक्षद्वीप प्रवाल भित्ति (Coral Reef) से निर्मित है</text>
+
+        <!-- अंडमान-निकोबार -->
+        <rect x="45" y="78" width="490" height="255" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="108" text-anchor="middle" class="svg-label">अंडमान और निकोबार (बंगाल की खाड़ी — 572 द्वीप)</text>
+        <text x="290" y="140" text-anchor="middle" class="svg-sub">• राजधानी: <tspan class="b">पोर्ट ब्लेयर</tspan> (दक्षिणी अंडमान पर स्थित)</text>
+        <text x="290" y="170" text-anchor="middle" class="svg-sub">• सबसे ऊँची चोटी: <tspan class="b">सैडल पीक (732 मी., उत्तरी अंडमान)</tspan></text>
+        <text x="290" y="200" text-anchor="middle" class="svg-note">• ज्वालामुखी: बैरन द्वीप (एकमात्र सक्रिय) व नारकोण्डम (सुषुप्त)</text>
+        <text x="290" y="230" text-anchor="middle" class="svg-sub">• विभाजन: 10° चैनल (छोटा अंडमान ↔ कार निकोबार)</text>
+        <text x="290" y="260" text-anchor="middle" class="svg-sub">• डंकन पास: दक्षिणी अंडमान ↔ छोटा अंडमान</text>
+        <text x="290" y="295" text-anchor="middle" class="svg-label">दक्षिणतम बिंदु: इंदिरा पॉइंट (ग्रेट निकोबार)</text>
+
+        <!-- लक्षद्वीप -->
+        <rect x="565" y="78" width="490" height="255" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="108" text-anchor="middle" class="svg-label">लक्षद्वीप समूह (अरब सागर — 36 द्वीप)</text>
+        <text x="810" y="140" text-anchor="middle" class="svg-note">• निर्माण: प्रवाल भित्ति (Coral Reef / मूंगा चट्टान) से</text>
+        <text x="810" y="170" text-anchor="middle" class="svg-sub">• राजधानी: <tspan class="b">कवरत्ती</tspan></text>
+        <text x="810" y="200" text-anchor="middle" class="svg-sub">• सबसे बड़ा द्वीप: <tspan class="b">एंड्रोट</tspan> (दूसरा सबसे बड़ा: मिनीकॉय)</text>
+        <text x="810" y="230" text-anchor="middle" class="svg-sub">• 8° चैनल: मालदीव ↔ मिनीकॉय</text>
+        <text x="810" y="260" text-anchor="middle" class="svg-sub">• 9° चैनल: मिनीकॉय ↔ लक्षद्वीप</text>
+        <text x="810" y="295" text-anchor="middle" class="svg-label">क्षेत्रफल में भारत का सबसे छोटा केंद्र शासित प्रदेश</text>
+
+        <!-- 3 अन्य प्रसिद्ध द्वीप -->
+        <rect x="45" y="352" width="1010" height="84" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="550" y="382" text-anchor="middle" class="svg-label">3 अन्य अति-महत्वपूर्ण द्वीप (100% Exam Direct):</text>
+        <text x="550" y="412" text-anchor="middle" class="svg-sub">1. <tspan class="b">माजुली (असम):</tspan> विश्व का सबसे बड़ा नदी द्वीप (ब्रह्मपुत्र) | 2. <tspan class="b">श्रीहरिकोटा (AP):</tspan> ISRO केंद्र | 3. <tspan class="b">व्हीलर/कलाम द्वीप (OD):</tspan> मिसाइल परीक्षण</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 6: Original Atlas Map Tab -->
+        <!-- VIEW 6: Original Atlas Map Tab -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">भारत के पर्वत, दर्रे और पठार — Original Atlas Map</h3>
+        <!-- यहाँ अपनी maps/ फोल्डर वाली exact इमेज फाइल का नाम लिखें -->
+        <img src="maps/india-mountains-map.jpg" alt="भारत के पर्वत व दर्रे का असली एटलस मैप">
+        <div style="margin-top:14px;">
+          <!-- यहाँ अपनी pdfs/ फोल्डर वाली exact PDF फाइल का नाम लिखें -->
+          <a href="pdfs/india-mountains.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
+            📄 पर्वत और दर्रे PDF खोलें / डाउनलोड करें
+          </a>
+        </div>
+        <div class="orig-map-hint">
+          <strong>निर्देश:</strong> ऊपर <code>maps/india-mountains-map.jpg</code> और <code>pdfs/india-mountains.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
+        </div>
+      </div>
+    </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. हिमालय का विभाजन और प्रमुख चोटियाँ</h2>
+      <p>भारत की सबसे ऊँची चोटी <strong>K2 (8,611 मी., POK)</strong> है, जबकि भारत में (निर्विवाद रूप से) स्थित सबसे ऊँची चोटी <strong>कंचनजंगा (8,586 मी., सिक्किम)</strong> है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. भारत के प्रमुख दर्रे (Mountain Passes)</h2>
+      <p><strong>जवाहर सुरंग</strong> बनिहाल दर्रे (J&amp;K) में और <strong>अटल सुरंग</strong> रोहतांग दर्रे (हिमाचल प्रदेश) में स्थित है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. प्रायद्वीपीय पठार और प्रमुख पहाड़ियाँ</h2>
+      <p><strong>अरावली</strong> विश्व के सबसे प्राचीन अवशिष्ट पर्वतों में से एक है, जबकि <strong>सतपुड़ा</strong> एक ब्लॉक पर्वत (Block Mountain) है जो नर्मदा व ताप्ती के मध्य स्थित है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. पश्चिमी घाट और पूर्वी घाट</h2>
+      <p>पश्चिमी घाट को <strong>सह्याद्रि</strong> भी कहते हैं। दोनों घाट <strong>नीलगिरि की पहाड़ियों</strong> पर मिलते हैं।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. भारत के द्वीप समूह</h2>
+      <p><strong>बैरन द्वीप</strong> भारत का एकमात्र सक्रिय ज्वालामुखी है और <strong>माजुली (असम)</strong> विश्व का सबसे बड़ा नदी द्वीप है।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map (पर्वत, दर्रे व पठार)</h2>
+      <p>यहाँ आप अपनी असली एटलस मैप इमेज (<code>india-mountains-map.jpg</code>) को सीधे ज़ूम करके देख सकते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- MEGA DEEP-DIVE NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: HIMALAYA -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>हिमालय का विभाजन और प्रमुख चोटियाँ</h2></div>
+  <div class="deep-box">
+    <p>हिमालय एक <strong>नवीन वलित पर्वत (Young Fold Mountain)</strong> है, जिसका निर्माण टेथिस सागर के स्थान पर भारतीय प्लेट और यूरेशियन प्लेट के टकराने से हुआ है।</p>
+    <h3>अ. उत्तर से दक्षिण की ओर विभाजन (4 समानांतर श्रेणियाँ):</h3>
+    <ul>
+      <li><strong>1. ट्रांस हिमालय (Trans Himalaya):</strong> यह हिमालय से भी प्राचीन है। इसमें <strong>काराकोरम, लद्दाख और जास्कर</strong> श्रेणियाँ शामिल हैं। भारत की सबसे ऊँची चोटी <strong>K2 (गॉडविन ऑस्टिन — 8,611 मी.)</strong> काराकोरम श्रेणी (POK) में स्थित है। <strong>सियाचिन ग्लेशियर</strong> (भारत का सबसे बड़ा ग्लेशियर) काराकोरम श्रेणी में ही है।</li>
+      <li><strong>2. बृहद हिमालय / हिमाद्री (Greater Himalaya):</strong> सबसे ऊँची और सतत श्रेणी (औसत ऊँचाई ~6,100 मी.)। विश्व की सबसे ऊँची चोटियाँ इसी में हैं — <strong>माउंट एवरेस्ट</strong> (8,848.86 मी., नेपाल में 'सागरमाथा'), <strong>कंचनजंगा</strong> (8,586 मी., सिक्किम — भारत में स्थित सबसे ऊँची चोटी), मकालू, धौलागिरी, नंगा पर्वत, अन्नपूर्णा, नंदा देवी (उत्तराखंड)।</li>
+      <li><strong>3. लघु हिमालय / हिमाचल (Lesser Himalaya):</strong> प्रमुख श्रेणियाँ: <strong>पीर पंजाल (सबसे लंबी)</strong>, धौलाधार, नाग टिब्बा, महाभारत। प्रमुख पर्यटन स्थल: शिमला, मसूरी, नैनीताल, कुल्लू, मनाली, दार्जिलिंग। यहाँ के घास के मैदानों को कश्मीर में <strong>मर्ग</strong> (गुलमर्ग, सोनमर्ग) और उत्तराखंड में <strong>बुग्याल/पयार</strong> कहते हैं।</li>
+      <li><strong>4. शिवालिक / बाह्य हिमालय (Outer Himalaya):</strong> सबसे नवीन और सबसे दक्षिणी श्रेणी। लघु हिमालय और शिवालिक के बीच की समतल घाटियों को पश्चिम में <strong>दून (देहरादून)</strong> और पूर्व में <strong>द्वार (हरिद्वार)</strong> कहते हैं।</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>हिमालय का भाग (सिडनी बुरार्ड द्वारा)</th><th>किन नदियों के मध्य</th><th>विस्तार / प्रमुख क्षेत्र</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>पंजाब / कश्मीर हिमालय</strong></td><td>सिंधु से सतलज</td><td>जम्मू-कश्मीर, लद्दाख, हिमाचल प्रदेश</td></tr>
+      <tr><td><strong>कुमायूँ हिमालय</strong></td><td>सतलज से काली</td><td>उत्तराखंड (नंदा देवी, बद्रीनाथ, केदारनाथ)</td></tr>
+      <tr><td><strong>नेपाल हिमालय</strong></td><td>काली से तीस्ता</td><td>नेपाल (एवरेस्ट, कंचनजंगा — सबसे ऊँचा भाग)</td></tr>
+      <tr><td><strong>असम हिमालय</strong></td><td>तीस्ता से दिहांग (ब्रह्मपुत्र)</td><td>सिक्किम, असम, अरुणाचल प्रदेश</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2: PASSES -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>भारत के प्रमुख दर्रे (Mountain Passes — संपूर्ण मास्टर तालिका)</h2></div>
+  <table>
+    <thead>
+      <tr><th>राज्य / UT</th><th>प्रमुख दर्रे</th><th>किसे जोड़ते हैं / विशेष तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>लद्दाख</strong></td><td>काराकोरम</td><td>भारत का सबसे ऊँचा दर्रा; लद्दाख को चीन से जोड़ता है।</td></tr>
+      <tr><td><strong>जम्मू-कश्मीर</strong></td><td>जोजीला, बनिहाल, पीर पंजाल, बुर्जिल</td><td>जोजीला (श्रीनगर–लेह); बनिहाल (जम्मू–श्रीनगर, <strong>जवाहर सुरंग</strong>); बुर्जिल (श्रीनगर–गिलगित)।</td></tr>
+      <tr><td><strong>हिमाचल प्रदेश</strong></td><td>शिपकी ला, रोहतांग, बड़ा लाचा ला</td><td>शिपकी ला (शिमला–तिब्बत, सतलज का प्रवेश); रोहतांग (कुल्लू–लाहौल स्पीति, <strong>अटल सुरंग</strong>); बड़ा लाचा ला (मनाली–लेह)।</td></tr>
+      <tr><td><strong>उत्तराखंड</strong></td><td>माना, नीति, लिपुलेख</td><td>तीनों तिब्बत को जोड़ते हैं; <strong>लिपुलेख</strong> से मानसरोवर यात्रा होती है।</td></tr>
+      <tr><td><strong>सिक्किम</strong></td><td>नाथू ला, जेलेप ला</td><td>नाथू ला (भारत-चीन व्यापारिक मार्ग); जेलेप ला (सिक्किम–ल्हासा, तीस्ता नदी निर्मित)।</td></tr>
+      <tr><td><strong>अरुणाचल प्रदेश</strong></td><td>बोमडिला, यांग्याप, दिफू</td><td>बोमडिला (तिब्बत मार्ग); यांग्याप (ब्रह्मपुत्र का भारत प्रवेश); दिफू (भारत–चीन–म्यांमार ट्राई-जंक्शन)।</td></tr>
+      <tr><td><strong>मणिपुर</strong></td><td>तुजू दर्रा</td><td>मणिपुर (इंफाल) को म्यांमार से जोड़ता है।</td></tr>
+      <tr><td><strong>महाराष्ट्र</strong></td><td>थाल घाट, भोर घाट</td><td>थाल घाट (मुंबई–नासिक); भोर घाट (मुंबई–पुणे)।</td></tr>
+      <tr><td><strong>केरल</strong></td><td>पाल घाट, सैनकोटा</td><td>पाल घाट (नीलगिरि व अन्नामलाई के बीच, कोयंबटूर–कोच्चि); सैनकोटा (इलायची पहाड़ियों में, तिरुवनंतपुरम–मदुरै)।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3: PLATEAUS -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>प्रायद्वीपीय पठार और प्रमुख पहाड़ियाँ</h2></div>
+  <div class="card-grid">
+    <div class="f-card c-amber">
+      <span class="tag">सबसे प्राचीन अवशिष्ट पर्वत</span>
+      <h3>अरावली पर्वत</h3>
+      <p>विस्तार: राजस्थान, गुजरात, हरियाणा, दिल्ली। सर्वोच्च शिखर: <strong>गुरु शिखर (1,722 मी., माउंट आबू)</strong>। प्रसिद्ध <strong>दिलवाड़ा जैन मंदिर</strong> यहीं है।</p>
+    </div>
+    <div class="f-card">
+      <span class="tag">लावा काली मिट्टी</span>
+      <h3>मालवा पठार व विंध्याचल</h3>
+      <p>मालवा (MP–RJ) में चंबल नदी बीहड़ों का निर्माण करती है। <strong>विंध्याचल श्रेणी</strong> उत्तर भारत को दक्षिण भारत से अलग करने वाली प्राकृतिक सीमा है।</p>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">ब्लॉक पर्वत (नर्मदा–ताप्ती के बीच)</span>
+      <h3>सतपुड़ा व मैकाल श्रेणी</h3>
+      <p>सर्वोच्च चोटी: <strong>धूपगढ़ (1,350 मी., पचमढ़ी MP)</strong>। पूर्वी भाग मैकाल की सर्वोच्च चोटी <strong>अमरकंटक</strong> से नर्मदा और सोन नदियाँ निकलती हैं।</p>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">भारत का रूर (Ruhr of India)</span>
+      <h3>छोटा नागपुर व दक्कन पठार</h3>
+      <p>छोटा नागपुर (झारखंड) खनिजों से समृद्ध है—सर्वोच्च चोटी <strong>पारसनाथ</strong>। <strong>दक्कन का पठार</strong> भारत का सबसे बड़ा पठार है।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">शिलांग पठार</span>
+      <h3>मेघालय का पठार</h3>
+      <p>इसमें <strong>गारो, खासी और जयंतिया</strong> पहाड़ियाँ स्थित हैं। विश्व का सर्वाधिक वर्षा वाला स्थान <strong>मासिनराम</strong> खासी पहाड़ियों पर है।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: WESTERN VS EASTERN GHATS -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>पश्चिमी घाट (सह्याद्रि) बनाम पूर्वी घाट</h2></div>
+  <table>
+    <thead>
+      <tr><th>विशेषता</th><th>पश्चिमी घाट (सह्याद्रि)</th><th>पूर्वी घाट</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>प्रकृति</strong></td><td>सतत एवं ऊँचा पर्वत क्रम (ताप्ती मुहाने से कन्याकुमारी तक)</td><td>असतत (कटा-फटा), नदियों (गोदावरी, कृष्णा, कावेरी) द्वारा विभाजित</td></tr>
+      <tr><td><strong>औसत ऊँचाई</strong></td><td>900 – 1,600 मीटर (अधिक ऊँचा)</td><td>लगभग 600 मीटर (कम ऊँचा)</td></tr>
+      <tr><td><strong>प्रमुख चोटियाँ</strong></td><td><strong>अनाईमुडी (2,695 मी. — दक्षिण भारत की सर्वोच्च चोटी)</strong>, कलसुबाई (MH), कुद्रेमुख (KA)</td><td><strong>जिंदगड़ा (1,690 मी., आंध्र प्रदेश)</strong>, महेंद्रगिरि (1,501 मी., ओडिशा)</td></tr>
+      <tr><td><strong>मिलन बिंदु</strong></td><td colspan="2">दोनों घाट <strong>नीलगिरि की पहाड़ियों</strong> पर मिलते हैं। नीलगिरि की सर्वोच्च चोटी <strong>दोदाबेट्टा (2,637 मी.)</strong> है (दक्षिण भारत की दूसरी सबसे ऊँची चोटी)।</td></tr>
+      <tr><td><strong>प्रमुख तथ्य</strong></td><td><strong>इलायची (कार्डामम) की पहाड़ियाँ</strong> भारत की सबसे दक्षिणी पहाड़ियाँ हैं।</td><td>कोरोमंडल तट के समानांतर विस्तार।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5: ISLANDS -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>भारत के द्वीप समूह (अंडमान-निकोबार, लक्षद्वीप व अन्य)</h2></div>
+  <div class="deep-box">
+    <ul>
+      <li><strong>अंडमान-निकोबार (बंगाल की खाड़ी):</strong> कुल <strong>572 द्वीप</strong>। अराकान योमा का डूबा विस्तार। सर्वोच्च चोटी: <strong>सैडल पीक (732 मी., उत्तरी अंडमान)</strong>। ज्वालामुखी: <strong>बैरन द्वीप</strong> (एकमात्र सक्रिय) और <strong>नारकोण्डम</strong> (सुषुप्त)। राजधानी: <strong>पोर्ट ब्लेयर</strong> (दक्षिणी अंडमान)। 10° चैनल (छोटा अंडमान–कार निकोबार), डंकन पास (दक्षिणी–छोटा अंडमान), दक्षिणतम बिंदु: <strong>इंदिरा पॉइंट</strong> (ग्रेट निकोबार)।</li>
+      <li><strong>लक्षद्वीप (अरब सागर):</strong> कुल <strong>36 द्वीप</strong> — <strong>प्रवाल भित्ति (Coral Reef)</strong> से निर्मित। राजधानी: <strong>कवरत्ती</strong>। सबसे बड़ा द्वीप: <strong>एंड्रोट</strong> (दूसरा मिनीकॉय)। 8° चैनल (मालदीव–मिनीकॉय), 9° चैनल (मिनीकॉय–लक्षद्वीप)।</li>
+      <li><strong>अन्य प्रमुख द्वीप:</strong> <strong>माजुली द्वीप (असम)</strong> — ब्रह्मपुत्र नदी पर विश्व का सबसे बड़ा नदी द्वीप | <strong>श्रीहरिकोटा (आंध्र प्रदेश)</strong> — पुलिकट झील के पास ISRO का सतीश धवन अंतरिक्ष केंद्र | <strong>एपीजे अब्दुल कलाम / व्हीलर द्वीप (ओडिशा)</strong> — मिसाइल परीक्षण केंद्र।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: 20 INTERACTIVE QUIZ -->
+  <div class="sec-head"><span class="sec-num">06</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: भारत की सबसे ऊँची चोटी और भारत में स्थित सबसे ऊँची चोटी कौन-सी हैं?</summary><div class="quiz-ans">भारत की सबसे ऊँची: <strong>K2 / गॉडविन ऑस्टिन (8,611 मी., POK)</strong> | भारत में स्थित: <strong>कंचनजंगा (8,586 मी., सिक्किम)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: दक्षिण भारत की सबसे ऊँची चोटी कौन-सी है?</summary><div class="quiz-ans"><strong>अनाईमुडी (2,695 मी.)</strong> — अन्नामलाई पहाड़ियों (केरल) में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: पश्चिमी घाट और पूर्वी घाट एक-दूसरे से कहाँ मिलते हैं?</summary><div class="quiz-ans"><strong>नीलगिरि की पहाड़ियों</strong> पर (सर्वोच्च चोटी: दोदाबेट्टा — 2,637 मी.)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: सतलज और ब्रह्मपुत्र नदियाँ क्रमशः किन दर्रों से भारत में प्रवेश करती हैं?</summary><div class="quiz-ans">सतलज: <strong>शिपकी ला (हिमाचल प्रदेश)</strong> | ब्रह्मपुत्र: <strong>यांग्याप दर्रा (अरुणाचल प्रदेश)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: जवाहर सुरंग और अटल सुरंग किन दर्रों में स्थित हैं?</summary><div class="quiz-ans">जवाहर सुरंग: <strong>बनिहाल दर्रा (J&amp;K)</strong> | अटल सुरंग: <strong>रोहतांग दर्रा (हिमाचल प्रदेश)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: भारत का एकमात्र सक्रिय ज्वालामुखी कहाँ स्थित है?</summary><div class="quiz-ans"><strong>बैरन द्वीप</strong> (अंडमान-निकोबार द्वीप समूह)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: किस पठार को खनिजों की अधिकता के कारण 'भारत का रूर (Ruhr of India)' कहा जाता है?</summary><div class="quiz-ans"><strong>छोटा नागपुर का पठार (झारखंड)</strong> — सर्वोच्च चोटी पारसनाथ।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: कुमायूँ हिमालय किन दो नदियों के मध्य स्थित है?</summary><div class="quiz-ans"><strong>सतलज और काली नदियों</strong> के मध्य (उत्तराखंड)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: सतपुड़ा श्रेणी की सबसे ऊँची चोटी कौन-सी है और यह किन नदियों के बीच स्थित है?</summary><div class="quiz-ans"><strong>धूपगढ़ (1,350 मी., पचमढ़ी MP)</strong> — यह नर्मदा और ताप्ती नदियों के बीच स्थित ब्लॉक पर्वत है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: विश्व का सबसे बड़ा नदी द्वीप 'माजुली' किस राज्य और किस नदी पर स्थित है?</summary><div class="quiz-ans"><strong>असम</strong> राज्य में <strong>ब्रह्मपुत्र नदी</strong> पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: अंडमान-निकोबार द्वीप समूह की सबसे ऊँची चोटी कौन-सी है?</summary><div class="quiz-ans"><strong>सैडल पीक (732 मी.)</strong> — उत्तरी अंडमान में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: अरावली पर्वत की सर्वोच्च चोटी कौन-सी है?</summary><div class="quiz-ans"><strong>गुरु शिखर (1,722 मी.)</strong> — माउंट आबू, राजस्थान।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: लक्षद्वीप समूह का निर्माण किससे हुआ है और इसका सबसे बड़ा द्वीप कौन-सा है?</summary><div class="quiz-ans"><strong>प्रवाल भित्ति (Coral Reef)</strong> से | सबसे बड़ा द्वीप: <strong>एंड्रोट</strong> (कुल 36 द्वीप)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: भारत की सबसे दक्षिणी पहाड़ियाँ कौन-सी हैं?</summary><div class="quiz-ans"><strong>इलायची (कार्डामम / Cardamom) की पहाड़ियाँ</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: थाल घाट और भोर घाट दर्रे मुंबई को किन शहरों से जोड़ते हैं?</summary><div class="quiz-ans">थाल घाट: <strong>मुंबई–नासिक</strong> | भोर घाट: <strong>मुंबई–पुणे</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: विश्व का सर्वाधिक वर्षा वाला स्थान 'मासिनराम' किन पहाड़ियों पर स्थित है?</summary><div class="quiz-ans"><strong>खासी पहाड़ियों</strong> पर (मेघालय पठार)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: पूर्वी घाट की सबसे ऊँची चोटी कौन-सी है?</summary><div class="quiz-ans"><strong>जिंदगड़ा (1,690 मी., आंध्र प्रदेश)</strong> (महेंद्रगिरि 1,501 मी. ओडिशा में है)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: लघु हिमालय के घास के मैदानों को कश्मीर और उत्तराखंड में क्या कहा जाता है?</summary><div class="quiz-ans">कश्मीर में <strong>मर्ग (गुलमर्ग, सोनमर्ग)</strong> और उत्तराखंड में <strong>बुग्याल/पयार</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: श्रीहरिकोटा (ISRO केंद्र) और व्हीलर/कलाम द्वीप किन राज्यों में स्थित हैं?</summary><div class="quiz-ans">श्रीहरिकोटा: <strong>आंध्र प्रदेश</strong> | व्हीलर/कलाम द्वीप: <strong>ओडिशा</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: भारत, चीन और म्यांमार का ट्राई-जंक्शन किस दर्रे पर स्थित है?</summary><div class="quiz-ans"><strong>दिफू दर्रा (अरुणाचल प्रदेश)</strong>।</div></details>
+</div>
+
+</body>
+</html>
