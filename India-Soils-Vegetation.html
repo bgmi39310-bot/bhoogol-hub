@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 11: भारत की मिट्टियाँ और प्राकृतिक वनस्पति — भारत का भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #14532d 0%, #0f172a 52%, #78350f 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .orig-map-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 11 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
+  <h1>भारत की मिट्टियाँ और प्राकृतिक वनस्पति (Soils &amp; Vegetation)</h1>
+  <p>ICAR की 8 मिट्टियाँ, जलोढ़-काली-लाल-लैटेराइट तुलना, मृदा अपरदन व संरक्षण, 5 प्रमुख वन प्रकार व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="soil-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="soil-tab" id="t2" class="tab-radio">
+  <input type="radio" name="soil-tab" id="t3" class="tab-radio">
+  <input type="radio" name="soil-tab" id="t4" class="tab-radio">
+  <input type="radio" name="soil-tab" id="t5" class="tab-radio">
+  <input type="radio" name="soil-tab" id="t6" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. ICAR की 8 प्रमुख मिट्टियाँ</label>
+    <label for="t2" class="tab-label">2. जलोढ़ (खादर-बांगर) व काली</label>
+    <label for="t3" class="tab-label">3. मृदा अपरदन व संरक्षण</label>
+    <label for="t4" class="tab-label">4. भारत के 5 प्रकार के वन</label>
+    <label for="t5" class="tab-label">5. मैंग्रोव वन व मुख्य तथ्य</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: ICAR 8 Soils Classification -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">1. भारतीय कृषि अनुसंधान परिषद (ICAR) के अनुसार भारत की 8 मिट्टियाँ</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">मृदा के अध्ययन को पेडोलॉजी (Pedology) कहते हैं | भारतीय मिट्टियों में सामान्यतः नाइट्रोजन, फॉस्फोरस व ह्यूमस की कमी होती है</text>
+
+        <g font-size="12" font-weight="700">
+          <rect x="45" y="80" width="240" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="165" y="110" text-anchor="middle" class="svg-label">1. जलोढ़ मिट्टी (~43%)</text>
+          <text x="165" y="138" text-anchor="middle" class="svg-sub">भारत में सर्वाधिक क्षेत्रफल</text>
+          <text x="165" y="168" text-anchor="middle" class="svg-note">गंगा का मैदान, तटीय डेल्टा</text>
+          <text x="165" y="198" text-anchor="middle" class="svg-sub">फसल: धान, गेहूँ, गन्ना</text>
+
+          <rect x="302" y="80" width="240" height="150" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+          <text x="422" y="110" text-anchor="middle" class="svg-label">2. काली / रेगुर मिट्टी (~15%)</text>
+          <text x="422" y="138" text-anchor="middle" class="svg-sub">बेसाल्ट लावा से निर्मित</text>
+          <text x="422" y="168" text-anchor="middle" class="svg-note">दक्कन पठार (MH, MP, GJ)</text>
+          <text x="165" y="198" text-anchor="middle" class="svg-sub"></text>
+          <text x="422" y="198" text-anchor="middle" class="svg-sub">फसल: कपास (कपासी मिट्टी)</text>
+
+          <rect x="558" y="80" width="240" height="150" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="678" y="110" text-anchor="middle" class="svg-label">3. लाल व पीली मिट्टी (~18.5%)</text>
+          <text x="678" y="138" text-anchor="middle" class="svg-sub">लाल रंग: आयरन ऑक्साइड</text>
+          <text x="678" y="168" text-anchor="middle" class="svg-note">TN, कर्नाटक, ओडिशा, CG</text>
+          <text x="678" y="198" text-anchor="middle" class="svg-sub">फसल: मोटे अनाज, तंबाकू</text>
+
+          <rect x="815" y="80" width="240" height="150" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="935" y="110" text-anchor="middle" class="svg-label">4. लैटेराइट मिट्टी (~3.7%)</text>
+          <text x="935" y="138" text-anchor="middle" class="svg-sub">अधिक वर्षा व निक्षालन से</text>
+          <text x="935" y="168" text-anchor="middle" class="svg-note">केरल, कर्नाटक, मेघालय</text>
+          <text x="935" y="198" text-anchor="middle" class="svg-sub">फसल: चाय, कॉफी, काजू</text>
+
+          <rect x="45" y="255" width="240" height="150" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="165" y="285" text-anchor="middle" class="svg-label">5. मरुस्थलीय / शुष्क मिट्टी</text>
+          <text x="165" y="315" text-anchor="middle" class="svg-sub">बलुई व लवणीय प्रकृति</text>
+          <text x="165" y="345" text-anchor="middle" class="svg-note">पश्चिमी राजस्थान (थार)</text>
+          <text x="165" y="375" text-anchor="middle" class="svg-sub">फसल: बाजरा, ज्वार, जौ</text>
+
+          <rect x="302" y="255" width="240" height="150" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="422" y="285" text-anchor="middle" class="svg-label">6. पर्वतीय / वन मिट्टी</text>
+          <text x="422" y="315" text-anchor="middle" class="svg-sub">अम्लीय व ह्यूमस युक्त</text>
+          <text x="422" y="345" text-anchor="middle" class="svg-note">हिमालयी राज्य (J&amp;K, UK, HP)</text>
+          <text x="422" y="375" text-anchor="middle" class="svg-sub">फसल: सेब, चाय, मसाले</text>
+
+          <rect x="558" y="255" width="240" height="150" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+          <text x="678" y="285" text-anchor="middle" class="svg-label">7. लवणीय व क्षारीय मिट्टी</text>
+          <text x="678" y="315" text-anchor="middle" class="svg-sub">रेह, उसर या कल्लर नाम</text>
+          <text x="678" y="345" text-anchor="middle" class="svg-note">शुष्क UP, पंजाब, हरियाणा</text>
+          <text x="678" y="375" text-anchor="middle" class="svg-sub">उपचार: जिप्सम का प्रयोग</text>
+
+          <rect x="815" y="255" width="240" height="150" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="935" y="285" text-anchor="middle" class="svg-label">8. पीट व दलदली मिट्टी</text>
+          <text x="935" y="315" text-anchor="middle" class="svg-sub">अधिक नमी व जैविक पदार्थ</text>
+          <text x="935" y="345" text-anchor="middle" class="svg-note">केरल, सुंदरबन, तटीय क्षेत्र</text>
+          <text x="935" y="375" text-anchor="middle" class="svg-sub">मैंग्रोव वनस्पति हेतु उपयुक्त</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Alluvial vs Black Soil -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">2. जलोढ़ मिट्टी (खादर बनाम बांगर) और काली मिट्टी (रेगुर)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">भारत की कृषि के लिए दो सबसे अधिक महत्वपूर्ण मिट्टियाँ</text>
+
+        <rect x="45" y="80" width="490" height="325" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">जलोढ़ मिट्टी (Alluvial Soil — ~43%)</text>
+        <rect x="75" y="135" width="205" height="190" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="177" y="166" text-anchor="middle" class="svg-label">खादर (Khadar)</text>
+        <text x="177" y="198" text-anchor="middle" class="svg-note">नई जलोढ़ मिट्टी</text>
+        <text x="177" y="232" text-anchor="middle" class="svg-sub">हर साल बाढ़ द्वारा</text>
+        <text x="177" y="256" text-anchor="middle" class="svg-sub">नवीनीकृत होती है</text>
+        <text x="177" y="294" text-anchor="middle" class="svg-label">अधिक उपजाऊ ★</text>
+
+        <rect x="300" y="135" width="205" height="190" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="402" y="166" text-anchor="middle" class="svg-label">बांगर (Bangar)</text>
+        <text x="402" y="198" text-anchor="middle" fill="#b91c1c" font-weight="700" font-size="11.5">पुरानी जलोढ़ मिट्टी</text>
+        <text x="402" y="232" text-anchor="middle" class="svg-sub">बाढ़ का पानी नहीं पहुँचता</text>
+        <text x="402" y="256" text-anchor="middle" class="svg-sub">कंकड़-पत्थर अधिक</text>
+        <text x="402" y="294" text-anchor="middle" class="svg-sub">खादर से कम उपजाऊ</text>
+        <text x="290" y="368" text-anchor="middle" class="svg-note">पोटाश की अधिकता; नाइट्रोजन व ह्यूमस की कमी</text>
+
+        <rect x="565" y="80" width="490" height="325" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">काली मिट्टी (Black / Regur Soil — ~15%)</text>
+        <text x="810" y="152" text-anchor="middle" class="svg-sub">• अन्य नाम: <tspan class="b">रेगुर मिट्टी, काली कपास मिट्टी, लावा मिट्टी</tspan></text>
+        <text x="810" y="188" text-anchor="middle" class="svg-sub">• काला रंग: <tspan class="b">टिटेनीफेरस मैग्नेटाइट</tspan> व जीवांश के कारण</text>
+        <text x="810" y="224" text-anchor="middle" class="svg-note">• विशेष गुण: 'स्वतः जुताई वाली मिट्टी' (Self-Ploughing Soil)</text>
+        <text x="810" y="254" text-anchor="middle" class="svg-sub">(सूखने पर गहरी दरारें पड़ती हैं, गीली होने पर चिपचिपी)</text>
+        <text x="810" y="292" text-anchor="middle" class="svg-sub">• सर्वाधिक जल-धारण क्षमता (Water Retention Capacity)</text>
+        <text x="810" y="330" text-anchor="middle" class="svg-sub">• मुख्य क्षेत्र: महाराष्ट्र (सर्वाधिक), MP, गुजरात, कर्नाटक</text>
+        <text x="810" y="368" text-anchor="middle" class="svg-label">प्रमुख फसल: कपास (Cotton), सोयाबीन, गन्ना</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Soil Erosion & Conservation -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">3. मृदा अपरदन (Soil Erosion) के प्रकार और संरक्षण के उपाय</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">मिट्टी की ऊपरी उपजाऊ परत का जल, वायु या अन्य कारणों से बहकर/उड़कर नष्ट होना</text>
+
+        <rect x="45" y="85" width="490" height="315" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="290" y="118" text-anchor="middle" class="svg-label">मृदा अपरदन के प्रमुख प्रकार</text>
+        <text x="70" y="158" class="svg-sub">• <tspan class="b">1. परत अपरदन (Sheet Erosion):</tspan> वर्षा से ऊपरी परत का समान रूप</text>
+        <text x="85" y="182" class="svg-sub">से बह जाना (मैदानी क्षेत्रों में)।</text>
+        <text x="70" y="220" class="svg-sub">• <tspan class="b">2. अवनलिका अपरदन (Gully Erosion):</tspan> गहरी नालियाँ बन जाना —</text>
+        <text x="85" y="244" class="svg-note">चंबल घाटी के 'बीहड़' (Ravines) इसी का प्रसिद्ध उदाहरण हैं! ★</text>
+        <text x="70" y="282" class="svg-sub">• <tspan class="b">3. वायु अपरदन (Wind Erosion):</tspan> थार मरुस्थल (राजस्थान) में तेज़ हवाओं</text>
+        <text x="85" y="306" class="svg-sub">द्वारा रेत व मिट्टी का उड़ना।</text>
+        <text x="70" y="344" class="svg-sub">• <tspan class="b">4. मानवीय कारण:</tspan> वनों की कटाई, अतिचारण व झूम खेती।</text>
+
+        <rect x="565" y="85" width="490" height="315" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="118" text-anchor="middle" class="svg-label">मृदा संरक्षण के प्रमुख उपाय</text>
+        <text x="590" y="158" class="svg-sub">• <tspan class="b">1. सीढ़ीदार खेती (Terrace Farming):</tspan> पहाड़ी ढलानों पर (HP, UK)।</text>
+        <text x="590" y="198" class="svg-sub">• <tspan class="b">2. समोच्च रेखीय जुताई (Contour Ploughing):</tspan> ढलान के आड़े जुताई।</text>
+        <text x="590" y="238" class="svg-sub">• <tspan class="b">3. पट्टीदार खेती (Strip Cropping):</tspan> फसलों के बीच घास की पट्टियाँ।</text>
+        <text x="590" y="278" class="svg-sub">• <tspan class="b">4. रक्षक मेखला (Shelter Belts):</tspan> मरुस्थल में कतारों में पेड़ लगाना।</text>
+        <text x="590" y="318" class="svg-sub">• <tspan class="b">5. वृक्षारोपण व अतिचारण पर रोक</tspan>।</text>
+        <text x="590" y="358" class="svg-note">क्षारीय मिट्टी (उसर) को सुधारने हेतु जिप्सम का प्रयोग किया जाता है।</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: 5 Major Forest Types -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">4. भारत में प्राकृतिक वनस्पति (5 प्रमुख वनों के प्रकार)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">भारत की राष्ट्रीय वन नीति के अनुसार देश के कुल भौगोलिक क्षेत्रफल का 33% भाग वन होना चाहिए</text>
+
+        <rect x="45" y="85" width="192" height="310" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="141" y="116" text-anchor="middle" class="svg-label">1. सदाबहार वन</text>
+        <text x="141" y="144" text-anchor="middle" class="svg-note">वर्षा: 200 सेमी+</text>
+        <text x="141" y="182" text-anchor="middle" class="svg-sub">पश्चिमी घाट,</text>
+        <text x="141" y="204" text-anchor="middle" class="svg-sub">पूर्वोत्तर राज्य,</text>
+        <text x="141" y="226" text-anchor="middle" class="svg-sub">अंडमान-निकोबार</text>
+        <text x="141" y="274" text-anchor="middle" class="svg-label">प्रमुख वृक्ष:</text>
+        <text x="141" y="300" text-anchor="middle" class="svg-sub">महोगनी, एबोनी,</text>
+        <text x="141" y="322" text-anchor="middle" class="svg-sub">रोज़वुड, रबर, बाँस</text>
+        <text x="141" y="366" text-anchor="middle" class="svg-note">साल भर हरे-भरे</text>
+
+        <rect x="252" y="85" width="192" height="310" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="348" y="116" text-anchor="middle" class="svg-label">2. पर्णपाती वन</text>
+        <text x="348" y="144" text-anchor="middle" fill="#b45309" font-weight="700" font-size="11.5">वर्षा: 70–200 सेमी</text>
+        <text x="348" y="182" text-anchor="middle" class="svg-sub">भारत में सर्वाधिक</text>
+        <text x="348" y="204" text-anchor="middle" class="svg-sub">क्षेत्रफल में फैले</text>
+        <text x="348" y="226" text-anchor="middle" class="svg-sub">(मानसूनी वन)</text>
+        <text x="348" y="274" text-anchor="middle" class="svg-label">प्रमुख वृक्ष:</text>
+        <text x="348" y="300" text-anchor="middle" class="svg-sub">सागौन, साल, शीशम,</text>
+        <text x="348" y="322" text-anchor="middle" class="svg-sub">चंदन, आम, नीम</text>
+        <text x="348" y="366" text-anchor="middle" class="svg-note">गर्मी में पत्ते गिराते</text>
+
+        <rect x="458" y="85" width="192" height="310" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+        <text x="554" y="116" text-anchor="middle" class="svg-label">3. काँटेदार वन</text>
+        <text x="554" y="144" text-anchor="middle" fill="#c2410c" font-weight="700" font-size="11.5">वर्षा: 70 सेमी से कम</text>
+        <text x="554" y="182" text-anchor="middle" class="svg-sub">राजस्थान, गुजरात,</text>
+        <text x="554" y="204" text-anchor="middle" class="svg-sub">हरियाणा, दक्कन का</text>
+        <text x="554" y="226" text-anchor="middle" class="svg-sub">शुष्क आंतरिक भाग</text>
+        <text x="554" y="274" text-anchor="middle" class="svg-label">प्रमुख वृक्ष:</text>
+        <text x="554" y="300" text-anchor="middle" class="svg-sub">बबूल, खजूर, कीकर,</text>
+        <text x="554" y="322" text-anchor="middle" class="svg-sub">नागफनी (कैक्टस)</text>
+        <text x="554" y="366" text-anchor="middle" class="svg-note">गहरी जड़ें, काँटे</text>
+
+        <rect x="664" y="85" width="192" height="310" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="760" y="116" text-anchor="middle" class="svg-label">4. पर्वतीय वन</text>
+        <text x="760" y="144" text-anchor="middle" class="svg-note">ऊँचाई के अनुसार</text>
+        <text x="760" y="182" text-anchor="middle" class="svg-sub">हिमालय व दक्षिण</text>
+        <text x="760" y="204" text-anchor="middle" class="svg-sub">के ऊँचे पर्वत</text>
+        <text x="760" y="226" text-anchor="middle" class="svg-sub">(शंकुधारी / अल्पाइन)</text>
+        <text x="760" y="274" text-anchor="middle" class="svg-label">प्रमुख वृक्ष:</text>
+        <text x="760" y="300" text-anchor="middle" class="svg-sub">देवदार, चीड़, स्प्रूस,</text>
+        <text x="760" y="322" text-anchor="middle" class="svg-sub">ओक, फर, बुरांश</text>
+        <text x="760" y="366" text-anchor="middle" class="svg-note">शंकु आकार की पत्तियाँ</text>
+
+        <rect x="870" y="85" width="185" height="310" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="962" y="116" text-anchor="middle" class="svg-label">5. मैंग्रोव / ज्वारीय</text>
+        <text x="962" y="144" text-anchor="middle" class="svg-note">तटीय व डेल्टा क्षेत्र</text>
+        <text x="962" y="182" text-anchor="middle" class="svg-sub">सुंदरबन (WB),</text>
+        <text x="962" y="204" text-anchor="middle" class="svg-sub">महानदी, गोदावरी,</text>
+        <text x="962" y="226" text-anchor="middle" class="svg-sub">कृष्णा-कावेरी डेल्टा</text>
+        <text x="962" y="274" text-anchor="middle" class="svg-label">प्रमुख वृक्ष:</text>
+        <text x="962" y="300" text-anchor="middle" class="svg-sub">सुंदरी वृक्ष,</text>
+        <text x="962" y="322" text-anchor="middle" class="svg-sub">नारियल, ताड़, केवड़ा</text>
+        <text x="962" y="366" text-anchor="middle" class="svg-note">खारे जल में जीवित</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Mangrove & Key Forest Facts -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">5. मैंग्रोव वन, प्रमुख संस्थान व भारतीय वन स्थिति के रिकॉर्ड</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">पर्यावरण, वन और जलवायु परिवर्तन से जुड़े सबसे ज़्यादा पूछे जाने वाले तथ्य</text>
+
+        <rect x="45" y="85" width="490" height="315" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="290" y="118" text-anchor="middle" class="svg-label">वन क्षेत्रफल के प्रमुख रिकॉर्ड</text>
+        <text x="70" y="160" class="svg-sub">• <tspan class="b">सर्वाधिक वन क्षेत्रफल वाला राज्य:</tspan> मध्य प्रदेश (MP)</text>
+        <text x="70" y="200" class="svg-sub">• <tspan class="b">सर्वाधिक वन प्रतिशत (%) वाला राज्य:</tspan> मिज़ोरम</text>
+        <text x="70" y="240" class="svg-sub">• <tspan class="b">सर्वाधिक मैंग्रोव वन:</tspan> पश्चिम बंगाल (सुंदरबन डेल्टा)</text>
+        <text x="70" y="280" class="svg-sub">• <tspan class="b">सुंदरबन का नामकरण:</tspan> यहाँ पाए जाने वाले <tspan class="b">'सुंदरी' वृक्ष</tspan> के नाम पर</text>
+        <text x="70" y="320" class="svg-sub">• <tspan class="b">आर्द्रभूमि संरक्षण:</tspan> रामसर कन्वेंशन (2 फरवरी — आर्द्रभूमि दिवस)</text>
+        <text x="70" y="360" class="svg-note">चंदन के वन सर्वाधिक कर्नाटक राज्य में पाए जाते हैं।</text>
+
+        <rect x="565" y="85" width="490" height="315" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="810" y="118" text-anchor="middle" class="svg-label">प्रमुख अनुसंधान संस्थान व आंदोलन</text>
+        <text x="590" y="160" class="svg-sub">• <tspan class="b">भारतीय वन अनुसंधान संस्थान (FRI):</tspan> देहरादून (उत्तराखंड)</text>
+        <text x="590" y="200" class="svg-sub">• <tspan class="b">केंद्रीय शुष्क क्षेत्र अनुसंधान (CAZRI):</tspan> जोधपुर (राजस्थान)</text>
+        <text x="590" y="240" class="svg-sub">• <tspan class="b">केंद्रीय मृदा लवणता संस्थान:</tspan> करनाल (हरियाणा)</text>
+        <text x="590" y="280" class="svg-sub">• <tspan class="b">चिपको आंदोलन (1973):</tspan> सुंदरलाल बहुगुणा (उत्तराखंड)</text>
+        <text x="590" y="320" class="svg-sub">• <tspan class="b">अप्पिको आंदोलन (1983):</tspan> कर्नाटक</text>
+        <text x="590" y="360" class="svg-note">विश्व वानिकी दिवस: 21 मार्च | विश्व पर्यावरण दिवस: 5 जून</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 6: Original Atlas Map & PDF Tab -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">भारत की मिट्टियाँ और वनस्पति — Original Atlas Map &amp; PDF</h3>
+        <img src="maps/india-soils-map.webp" alt="भारत की मिट्टियों और वनों का असली एटलस मैप">
+        <div style="margin-top:14px;">
+          <a href="pdfs/india-soils.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
+            📄 मिट्टियाँ और प्राकृतिक वनस्पति PDF खोलें / डाउनलोड करें
+          </a>
+        </div>
+        <div class="orig-map-hint">
+          <strong>निर्देश:</strong> ऊपर <code>maps/india-soils-map.webp</code> और <code>pdfs/india-soils.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. ICAR की 8 प्रमुख मिट्टियाँ</h2>
+      <p>भारत में सबसे बड़े क्षेत्रफल पर <strong>जलोढ़ मिट्टी (~43%)</strong> पाई जाती है, इसके बाद लाल-पीली मिट्टी और काली मिट्टी आती है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. जलोढ़ (खादर-बांगर) व काली मिट्टी</h2>
+      <p><strong>खादर</strong> नई और अधिक उपजाऊ जलोढ़ मिट्टी है, जबकि <strong>बांगर</strong> पुरानी जलोढ़ मिट्टी है। काली मिट्टी को 'स्वतः जुताई वाली मिट्टी' भी कहते हैं।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. मृदा अपरदन व संरक्षण</h2>
+      <p>चंबल घाटी के प्रसिद्ध <strong>बीहड़ (Ravines)</strong> अवनलिका अपरदन (Gully Erosion) के कारण बने हैं।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. भारत के 5 प्रकार के वन</h2>
+      <p>भारत में सर्वाधिक क्षेत्रफल पर <strong>उष्णकटिबंधीय पर्णपाती (मानसूनी) वन</strong> पाए जाते हैं।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. मैंग्रोव वन व मुख्य तथ्य</h2>
+      <p>सर्वाधिक वन क्षेत्रफल वाला राज्य <strong>मध्य प्रदेश</strong> और सर्वाधिक वन प्रतिशत वाला राज्य <strong>मिज़ोरम</strong> है।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आप अपनी अपलोड की हुई मिट्टी/वन वाली असली मैप फोटो और PDF को सीधे देख सकते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETE DETAILED NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1 -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>ICAR के अनुसार भारत की 8 मिट्टियाँ (संपूर्ण तालिका)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>मिट्टी का प्रकार</th><th>प्रमुख क्षेत्र</th><th>प्रमुख विशेषता व फसलें</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. जलोढ़ मिट्टी (~43%)</strong></td><td>उत्तर भारत का विशाल मैदान, तटीय डेल्टा</td><td>सर्वाधिक उपजाऊ; पोटाश अधिक, नाइट्रोजन-ह्यूमस कम। <strong>खादर</strong> (नई) व <strong>बांगर</strong> (पुरानी)। फसल: धान, गेहूँ, गन्ना।</td></tr>
+        <tr><td><strong>2. लाल व पीली मिट्टी (~18.5%)</strong></td><td>तमिलनाडु, कर्नाटक, ओडिशा, छत्तीसगढ़, झारखंड</td><td>लाल रंग <strong>आयरन ऑक्साइड (Fe₂O₃)</strong> के कारण। जल मिलने पर पीली दिखती है। फसल: मोटे अनाज, तंबाकू, दालें।</td></tr>
+        <tr><td><strong>3. काली / रेगुर मिट्टी (~15%)</strong></td><td>महाराष्ट्र, मध्य प्रदेश, गुजरात, कर्नाटक (दक्कन पठार)</td><td>बेसाल्ट लावा से निर्मित; सर्वाधिक जल-धारण क्षमता; 'स्वतः जुताई वाली मिट्टी'। फसल: <strong>कपास</strong>, सोयाबीन।</td></tr>
+        <tr><td><strong>4. लैटेराइट मिट्टी (~3.7%)</strong></td><td>केरल, कर्नाटक, तमिलनाडु, मेघालय, असम</td><td>अधिक वर्षा व निक्षालन (Leaching) से निर्मित; ईंट बनाने में उपयोगी। फसल: चाय, कॉफी, काजू, रबर।</td></tr>
+        <tr><td><strong>5. मरुस्थलीय / शुष्क मिट्टी</strong></td><td>पश्चिमी राजस्थान (थार मरुस्थल), गुजरात</td><td>बलुई व लवणीय; ह्यूमस की भारी कमी। फसल: बाजरा, ज्वार, जौ (सिंचाई से गेहूँ)।</td></tr>
+        <tr><td><strong>6. पर्वतीय / वन मिट्टी</strong></td><td>हिमालयी क्षेत्र (J&amp;K, HP, उत्तराखंड, अरुणाचल)</td><td>अम्लीय व जीवांश युक्त। फसल: सेब, नाशपाती, चाय, मसाले।</td></tr>
+        <tr><td><strong>7. लवणीय व क्षारीय मिट्टी</strong></td><td>UP, पंजाब, हरियाणा के शुष्क भाग</td><td>रेह, उसर, कल्लर नाम। उपचार: <strong>जिप्सम</strong> और हरी खाद का प्रयोग।</td></tr>
+        <tr><td><strong>8. पीट व दलदली मिट्टी</strong></td><td>केरल, सुंदरबन (प. बंगाल), तटीय ओडिशा</td><td>अत्यधिक नमी व जैविक पदार्थ। मैंग्रोव वनस्पति हेतु उपयुक्त।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>प्राकृतिक वनस्पति (5 मुख्य प्रकार)</h2></div>
+  <div class="card-grid">
+    <div class="f-card c-green">
+      <span class="tag">वर्षा: 200 सेमी से अधिक</span>
+      <h3>1. उष्णकटिबंधीय सदाबहार वन</h3>
+      <p><strong>क्षेत्र:</strong> पश्चिमी घाट, पूर्वोत्तर भारत, अंडमान-निकोबार।<br><strong>वृक्ष:</strong> महोगनी, एबोनी, रोज़वुड, रबर, सिनकोना।</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">वर्षा: 70 – 200 सेमी</span>
+      <h3>2. उष्णकटिबंधीय पर्णपाती (मानसूनी) वन</h3>
+      <p>भारत में <strong>सर्वाधिक क्षेत्रफल</strong> पर फैले।<br><strong>वृक्ष:</strong> सागौन, साल, शीशम, चंदन, आम, पीपल, नीम।</p>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">वर्षा: 70 सेमी से कम</span>
+      <h3>3. उष्णकटिबंधीय काँटेदार वन व झाड़ियाँ</h3>
+      <p><strong>क्षेत्र:</strong> राजस्थान, गुजरात, हरियाणा, दक्कन पठार।<br><strong>वृक्ष:</strong> बबूल, कीकर, खजूर, नागफनी (कैक्टस)।</p>
+    </div>
+    <div class="f-card">
+      <span class="tag">ऊँचाई के अनुसार वर्गीकरण</span>
+      <h3>4. पर्वतीय वन</h3>
+      <p><strong>क्षेत्र:</strong> हिमालय व दक्षिण के ऊँचे पर्वत।<br><strong>वृक्ष:</strong> देवदार, चीड़ (पाइन), स्प्रूस, फर, ओक, बुरांश।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">डेल्टा व खारा जल</span>
+      <h3>5. मैंग्रोव (ज्वारीय) वन</h3>
+      <p><strong>क्षेत्र:</strong> सुंदरबन (प. बंगाल), महानदी, गोदावरी, कृष्णा-कावेरी डेल्टा।<br><strong>वृक्ष:</strong> सुंदरी, नारियल, ताड़, केवड़ा।</p>
+    </div>
+  </div>
+
+  <!-- EXAM TRAPS -->
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>अम्लीय vs क्षारीय मिट्टी का सुधार:</strong> अम्लीय मिट्टी को सुधारने के लिए <strong>चूना (Lime)</strong> का प्रयोग किया जाता है; जबकि क्षारीय (उसर/लवणीय) मिट्टी को सुधारने के लिए <strong>जिप्सम (Gypsum)</strong> का प्रयोग होता है।</li>
+      <li><strong>सर्वाधिक वन क्षेत्रफल vs सर्वाधिक वन प्रतिशत:</strong> क्षेत्रफल में प्रथम = <strong>मध्य प्रदेश</strong> | प्रतिशत (%) में प्रथम = <strong>मिज़ोरम</strong>।</li>
+      <li><strong>काली मिट्टी का रंग:</strong> लोहे की अधिकता से नहीं, बल्कि <strong>टिटेनीफेरस मैग्नेटाइट</strong> और जीवांश के कारण काला होता है।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3: QUIZ -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: मृदा (मिट्टी) के अध्ययन को क्या कहा जाता है?</summary><div class="quiz-ans"><strong>पेडोलॉजी (Pedology)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: ICAR ने भारत की मिट्टियों को कितने मुख्य भागों में बाँटा है?</summary><div class="quiz-ans"><strong>8 मुख्य भागों</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: भारत के सर्वाधिक क्षेत्रफल पर कौन-सी मिट्टी पाई जाती है?</summary><div class="quiz-ans"><strong>जलोढ़ मिट्टी (लगभग 43%)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: नई जलोढ़ मिट्टी और पुरानी जलोढ़ मिट्टी को क्रमशः क्या कहते हैं?</summary><div class="quiz-ans">नई: <strong>खादर</strong> | पुरानी: <strong>बांगर</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: किस मिट्टी को 'रेगुर मिट्टी' और 'स्वतः जुताई वाली मिट्टी' कहा जाता है?</summary><div class="quiz-ans"><strong>काली मिट्टी (Black Soil)</strong> को — यह कपास के लिए सर्वोत्तम है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: लाल मिट्टी का लाल रंग किस कारण होता है?</summary><div class="quiz-ans"><strong>आयरन ऑक्साइड (Fe₂O₃)</strong> की उपस्थिति के कारण।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: काली मिट्टी का काला रंग किस तत्व के कारण होता है?</summary><div class="quiz-ans"><strong>टिटेनीफेरस मैग्नेटाइट</strong> और जीवांश के कारण।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: चाय, कॉफी और काजू की खेती के लिए कौन-सी मिट्टी सबसे उपयुक्त मानी जाती है?</summary><div class="quiz-ans"><strong>लैटेराइट मिट्टी</strong> (अधिक वर्षा व निक्षालन से निर्मित)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: चंबल घाटी के प्रसिद्ध 'बीहड़' किस प्रकार के मृदा अपरदन का परिणाम हैं?</summary><div class="quiz-ans"><strong>अवनलिका अपरदन (Gully Erosion)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: क्षारीय / उसर मिट्टी को सुधारने के लिए किसका प्रयोग किया जाता है?</summary><div class="quiz-ans"><strong>जिप्सम (Gypsum)</strong> का (और अम्लीय मिट्टी के लिए चूना)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: राष्ट्रीय वन नीति के अनुसार देश के कुल क्षेत्रफल का कितने प्रतिशत भाग वन होना चाहिए?</summary><div class="quiz-ans"><strong>33% (एक-तिहाई)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: भारत में सर्वाधिक क्षेत्रफल पर किस प्रकार के वन पाए जाते हैं?</summary><div class="quiz-ans"><strong>उष्णकटिबंधीय पर्णपाती (मानसूनी) वन</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: सुंदरबन डेल्टा का नाम किस वृक्ष के नाम पर पड़ा है?</summary><div class="quiz-ans"><strong>सुंदरी वृक्ष</strong> (मैंग्रोव / ज्वारीय वन)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: भारत में सर्वाधिक वन क्षेत्रफल और सर्वाधिक वन प्रतिशत वाले राज्य कौन-से हैं?</summary><div class="quiz-ans">क्षेत्रफल में प्रथम: <strong>मध्य प्रदेश</strong> | प्रतिशत में प्रथम: <strong>मिज़ोरम</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: भारतीय वन अनुसंधान संस्थान (FRI) कहाँ स्थित है?</summary><div class="quiz-ans"><strong>देहरादून (उत्तराखंड)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: केंद्रीय शुष्क क्षेत्र अनुसंधान संस्थान (CAZRI) कहाँ स्थित है?</summary><div class="quiz-ans"><strong>जोधपुर (राजस्थान)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: चिपको आंदोलन (1973) के प्रमुख नेता कौन थे?</summary><div class="quiz-ans"><strong>सुंदरलाल बहुगुणा</strong> (उत्तराखंड)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: सागौन, साल, शीशम और चंदन किस प्रकार के वनों के प्रमुख वृक्ष हैं?</summary><div class="quiz-ans"><strong>उष्णकटिबंधीय पर्णपाती (मानसूनी) वन</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: केंद्रीय मृदा लवणता अनुसंधान संस्थान कहाँ स्थित है?</summary><div class="quiz-ans"><strong>करनाल (हरियाणा)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: विश्व वानिकी दिवस और विश्व पर्यावरण दिवस कब मनाए जाते हैं?</summary><div class="quiz-ans">वानिकी दिवस: <strong>21 मार्च</strong> | पर्यावरण दिवस: <strong>5 जून</strong>।</div></details>
+</div>
+
+</body>
+</html>
