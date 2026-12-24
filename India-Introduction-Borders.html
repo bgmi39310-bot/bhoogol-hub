@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 7: भारत का सामान्य परिचय और सीमाएँ (Atlas Map Edition) — भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #064e3b 0%, #0f172a 52%, #7c2d12 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.2px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #dbeafe;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .sea-txt { font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 800; fill: #0369a1; letter-spacing: 1.5px; opacity: 0.75; }
+  .nbr-txt { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 800; fill: #475569; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trick-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #818cf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trick-banner .b-title { color: #fde047; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: block; }
+  .trick-banner p, .trick-banner li { font-size: 14.2px; color: #e0e7ff; line-height: 1.8; }
+  .trick-banner ul { padding-left: 20px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">ATLAS MAP EDITION • भाग 2: भारत का भूगोल • अध्याय 7</span>
+  <h1>भारत का सामान्य परिचय, अक्षांशीय विस्तार और अंतर्राष्ट्रीय सीमाएँ</h1>
+  <p>असली भारत के एटलस मैप (SVG) + संपूर्ण 360° परीक्षा नोट्स (क्षेत्रफल, कर्क-IST, 7 पड़ोसी देश, सीमा रेखाएँ, चैनल व 20 प्रश्न)</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="geo-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="geo-tab" id="t2" class="tab-radio">
+  <input type="radio" name="geo-tab" id="t3" class="tab-radio">
+  <input type="radio" name="geo-tab" id="t4" class="tab-radio">
+  <input type="radio" name="geo-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. भारत का एटलस मैप व 4 अंतिम बिंदु</label>
+    <label for="t2" class="tab-label">2. मैप पर कर्क रेखा व IST</label>
+    <label for="t3" class="tab-label">3. मैप पर 7 पड़ोसी देश व सीमाएँ</label>
+    <label for="t4" class="tab-label">4. तटीय सीमा व समुद्री चैनल मैप</label>
+    <label for="t5" class="tab-label">5. UNCLOS समुद्री क्षेत्र</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Real India Atlas Map + 4 Extreme Points -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="1100" height="470" fill="#bae6fd"/>
+        <rect x="0" y="0" width="1100" height="62" fill="#f8fafc"/>
+        <text x="550" y="28" text-anchor="middle" class="svg-title">1. भारत का राजनीतिक एटलस मैप — विस्तार (3,214 × 2,933 किमी) व 4 अंतिम बिंदु</text>
+        <text x="550" y="48" text-anchor="middle" class="svg-sub">उत्तरी-पूर्वी गोलार्ध • चतुष्कोणीय आकृति • क्षेत्रफल: 32,87,263 वर्ग किमी (विश्व का 2.42%, 7वाँ स्थान)</text>
+
+        <!-- आसपास के भूभाग -->
+        <path d="M0,62 L235,62 L225,115 L175,180 L135,235 L95,230 L0,230 Z" fill="#e2e8f0" stroke="#94a3b8"/>
+        <path d="M235,62 L630,62 L630,270 L535,260 L495,220 L435,215 L360,185 L295,125 Z" fill="#e2e8f0" stroke="#94a3b8"/>
+
+        <!-- भारत का मैप -->
+        <path d="M250,74 L288,82 L310,104 L298,128 L322,148 L352,174 L392,192 L438,200 L458,186 L478,194 L506,184 L548,162 L578,174 L564,198 L542,208 L545,238 L528,258 L512,248 L508,225 L485,225 L475,205 L455,220 L446,248 L412,265 L376,304 L344,335 L332,374 L305,408 L286,412 L272,384 L252,338 L232,292 L222,262 L192,272 L162,258 L155,240 L178,228 L168,214 L194,196 L218,168 L226,136 L216,108 L234,86 Z"
+              fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+
+        <!-- श्रीलंका -->
+        <path d="M320,406 Q336,414 334,434 Q320,442 312,424 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+        <text x="342" y="432" class="nbr-txt" font-size="10.5">श्रीलंका</text>
+
+        <!-- लक्षद्वीप -->
+        <g fill="#16a34a"><circle cx="215" cy="368" r="3"/><circle cx="222" cy="378" r="3"/><circle cx="218" cy="390" r="3"/></g>
+        <text x="155" y="384" class="svg-note">लक्षद्वीप</text>
+
+        <!-- अंडमान-निकोबार -->
+        <g fill="#16a34a">
+          <ellipse cx="516" cy="340" rx="4" ry="12"/><ellipse cx="518" cy="364" rx="4" ry="10"/>
+          <circle cx="523" cy="392" r="4"/><circle cx="528" cy="414" r="5"/>
+        </g>
+        <text x="536" y="362" class="svg-note">अंडमान-निकोबार</text>
+
+        <!-- सागरों के नाम -->
+        <text x="85" y="335" class="sea-txt">अरब सागर</text>
+        <text x="415" y="335" class="sea-txt">बंगाल की खाड़ी</text>
+
+        <!-- उत्तर-दक्षिण व पूर्व-पश्चिम रेखाएँ -->
+        <line x1="286" y1="78" x2="286" y2="410" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <rect x="242" y="152" width="88" height="22" rx="5" fill="#dc2626"/>
+        <text x="286" y="167" text-anchor="middle" fill="#fff" font-weight="800" font-size="11.5">3,214 किमी</text>
+
+        <line x1="158" y1="238" x2="574" y2="176" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <rect x="335" y="198" width="88" height="22" rx="5" fill="#1d4ed8"/>
+        <text x="379" y="213" text-anchor="middle" fill="#fff" font-weight="800" font-size="11.5">2,933 किमी</text>
+
+        <!-- 4 अंतिम बिंदु पिन (फिक्स पोज़िशन) -->
+        <circle cx="268" cy="76" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+        <text x="355" y="84" class="svg-label">उत्तरतम: इंदिरा कॉल (लद्दाख) 37°6' N</text>
+
+        <circle cx="288" cy="410" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+        <text x="16" y="438" class="svg-label">मुख्य भूमि दक्षिणतम: कन्याकुमारी (8°4' N)</text>
+
+        <circle cx="158" cy="242" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
+        <text x="14" y="264" class="svg-label">गुहार मोती (68°7' E)</text>
+
+        <circle cx="576" cy="175" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
+        <text x="572" y="154" text-anchor="middle" class="svg-label">किबिथू (97°25' E)</text>
+
+        <circle cx="528" cy="418" r="6" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+        <text x="505" y="448" text-anchor="middle" fill="#15803d" font-weight="800" font-size="12">इंदिरा पॉइंट (ग्रेट निकोबार) 6°45' N ★</text>
+
+        <!-- दायाँ इन्फो कार्ड (Fixed: tspan instead of strong) -->
+        <rect x="650" y="78" width="428" height="372" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="864" y="108" text-anchor="middle" class="svg-label">विश्व के 7 सबसे बड़े देश (ट्रिक: रुक चीन अब आ भारत)</text>
+        <text x="672" y="138" class="svg-sub">1. <tspan class="b">रूस</tspan>  →  2. <tspan class="b">कनाडा</tspan>  →  3. <tspan class="b">चीन</tspan>  →  4. <tspan class="b">अमेरिका (USA)</tspan></text>
+        <text x="672" y="164" class="svg-sub">5. <tspan class="b">ब्राज़ील</tspan>  →  6. <tspan class="b">ऑस्ट्रेलिया</tspan>  →  <tspan class="b">7. भारत (2.42%)</tspan></text>
+        <line x1="670" y1="182" x2="1058" y2="182" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="864" y="208" text-anchor="middle" class="svg-label">भारत की प्रशासनिक संरचना (वर्तमान)</text>
+        <text x="672" y="236" class="svg-sub">• कुल राज्य व UT: <tspan class="b">28 राज्य + 8 केंद्र शासित प्रदेश</tspan></text>
+        <text x="672" y="264" class="svg-sub">• सबसे बड़ा राज्य: <tspan class="b">राजस्थान</tspan> (फिर MP, महाराष्ट्र, UP)</text>
+        <text x="672" y="292" class="svg-sub">• सबसे छोटा राज्य: <tspan class="b">गोवा</tspan></text>
+        <text x="672" y="320" class="svg-sub">• सबसे बड़ा UT: <tspan class="b">लद्दाख</tspan> | सबसे छोटा UT: <tspan class="b">लक्षद्वीप</tspan></text>
+        <rect x="672" y="344" width="384" height="86" rx="10" fill="#fef3c7" stroke="#d97706"/>
+        <text x="864" y="370" text-anchor="middle" class="svg-label">भारत की कुल सीमा = 22,716.6 किमी</text>
+        <text x="864" y="394" text-anchor="middle" class="svg-sub">स्थलीय सीमा: 15,200 किमी + तटीय सीमा: 7,516.6 किमी</text>
+        <text x="864" y="416" text-anchor="middle" class="svg-note">(मुख्य भूमि तट: 6,100 किमी)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Tropic of Cancer & IST on India Map -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="1100" height="470" fill="#bae6fd"/>
+        <rect x="0" y="0" width="1100" height="62" fill="#f8fafc"/>
+        <text x="550" y="28" text-anchor="middle" class="svg-title">2. भारत के मैप पर कर्क रेखा (23°30' N) और भारतीय मानक समय रेखा IST (82°30' E)</text>
+        <text x="550" y="48" text-anchor="middle" class="svg-sub">दोनों रेखाएँ एक-दूसरे को 'छत्तीसगढ़' में काटती हैं | IST (प्रयागराज/नैनी) GMT से +5 घंटे 30 मिनट आगे है</text>
+
+        <path d="M250,74 L288,82 L310,104 L298,128 L322,148 L352,174 L392,192 L438,200 L458,186 L478,194 L506,184 L548,162 L578,174 L564,198 L542,208 L545,238 L528,258 L512,248 L508,225 L485,225 L475,205 L455,220 L446,248 L412,265 L376,304 L344,335 L332,374 L305,408 L286,412 L272,384 L252,338 L232,292 L222,262 L192,272 L162,258 L155,240 L178,228 L168,214 L194,196 L218,168 L226,136 L216,108 L234,86 Z"
+              fill="#fef9c3" stroke="#b45309" stroke-width="2.5"/>
+
+        <line x1="90" y1="238" x2="610" y2="238" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 5"/>
+        <text x="95" y="226" fill="#dc2626" font-weight="900" font-size="12.5">कर्क रेखा (23°30' N)</text>
+
+        <line x1="376" y1="74" x2="376" y2="445" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="10 5"/>
+        <text x="384" y="438" fill="#1d4ed8" font-weight="900" font-size="12.5">IST (82°30' E)</text>
+
+        <circle cx="376" cy="238" r="10" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+        <text x="458" y="256" fill="#0f172a" font-weight="900" font-size="12">कटान बिंदु: छत्तीसगढ़ ★</text>
+
+        <circle cx="422" cy="236" r="5" fill="#dc2626"/><text x="422" y="226" text-anchor="middle" class="svg-note">राँची</text>
+        <circle cx="376" cy="196" r="5" fill="#1d4ed8"/><text x="322" y="192" text-anchor="middle" class="svg-note">प्रयागराज (नैनी)</text>
+
+        <rect x="645" y="80" width="430" height="368" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="860" y="110" text-anchor="middle" class="svg-label">कर्क रेखा के 8 राज्य (ट्रिक: मित्र पर गमछा झार)</text>
+        <text x="668" y="138" class="svg-sub">पश्चिम → पूर्व: <tspan class="b">गुजरात, राजस्थान, मध्य प्रदेश, छत्तीसगढ़,</tspan></text>
+        <text x="668" y="160" class="svg-sub"><tspan class="b">झारखंड, पश्चिम बंगाल, त्रिपुरा, मिज़ोरम</tspan>।</text>
+        <text x="668" y="188" class="svg-note">• माही नदी कर्क रेखा को दो बार काटती है!</text>
+        <text x="668" y="212" class="svg-note">• सबसे निकट राजधानी: राँची (झारखंड)</text>
+        <line x1="665" y1="230" x2="1055" y2="230" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="860" y="258" text-anchor="middle" class="svg-label">भारतीय मानक समय रेखा (IST) के 5 राज्य</text>
+        <text x="668" y="286" class="svg-sub">1. <tspan class="b">उत्तर प्रदेश</tspan>  2. <tspan class="b">मध्य प्रदेश</tspan>  3. <tspan class="b">छत्तीसगढ़</tspan></text>
+        <text x="668" y="310" class="svg-sub">4. <tspan class="b">ओडिशा</tspan>  5. <tspan class="b">आंध्र प्रदेश</tspan></text>
+        <rect x="668" y="334" width="384" height="94" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="860" y="362" text-anchor="middle" class="svg-label">IST = GMT + 5 घंटे 30 मिनट (82.5° × 4 मिनट)</text>
+        <text x="860" y="388" text-anchor="middle" class="svg-sub">अरुणाचल (97°25') व गुजरात (68°7') के स्थानीय समय में</text>
+        <text x="860" y="410" text-anchor="middle" class="svg-note">लगभग 2 घंटे (~30° देशांतर) का अंतर होता है!</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: 7 Neighbouring Countries & Border Lines on Map -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="1100" height="470" fill="#bae6fd"/>
+        <rect x="0" y="0" width="1100" height="62" fill="#f8fafc"/>
+        <text x="550" y="28" text-anchor="middle" class="svg-title">3. भारत के 7 स्थलीय पड़ोसी देश व अंतर्राष्ट्रीय सीमा रेखाएँ (कुल 15,200 किमी)</text>
+        <text x="550" y="48" text-anchor="middle" class="svg-sub">ट्रिक (घटते क्रम में): "बचपन में MBA किया" — 16 राज्य + 2 UT (जम्मू-कश्मीर व लद्दाख) अंतर्राष्ट्रीय सीमा से लगते हैं</text>
+
+        <path d="M250,74 L288,82 L310,104 L298,128 L322,148 L352,174 L392,192 L438,200 L458,186 L478,194 L506,184 L548,162 L578,174 L564,198 L542,208 L545,238 L528,258 L512,248 L508,225 L485,225 L475,205 L455,220 L446,248 L412,265 L376,304 L344,335 L332,374 L305,408 L286,412 L272,384 L252,338 L232,292 L222,262 L192,272 L162,258 L155,240 L178,228 L168,214 L194,196 L218,168 L226,136 L216,108 L234,86 Z"
+              fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+
+        <text x="85" y="86" class="svg-label" fill="#7c2d12">अफ़ग़ानिस्तान (106 km)</text>
+        <text x="50" y="168" class="svg-label" fill="#b91c1c">पाकिस्तान (3,323 km)</text>
+        <text x="415" y="115" class="svg-label" fill="#dc2626">चीन (3,488 km)</text>
+        <text x="395" y="176" class="svg-note">नेपाल (1,751)</text>
+        <text x="488" y="174" class="svg-note">भूटान (699)</text>
+        <text x="478" y="252" class="svg-label" fill="#15803d">बांग्लादेश</text>
+        <text x="478" y="268" class="svg-note">(4,096.7 km)</text>
+        <text x="576" y="242" class="svg-label" fill="#b45309">म्यांमार</text>
+        <text x="576" y="258" class="svg-note">(1,643 km)</text>
+
+        <path d="M168,214 L194,196 L218,168 L226,136 L216,108" fill="none" stroke="#dc2626" stroke-width="4"/>
+        <path d="M506,184 L548,162 L578,174" fill="none" stroke="#2563eb" stroke-width="4"/>
+
+        <rect x="645" y="78" width="430" height="372" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="860" y="108" text-anchor="middle" class="svg-label">प्रमुख अंतर्राष्ट्रीय सीमा रेखाएँ (Exam Direct)</text>
+        <text x="664" y="138" class="svg-sub">• <tspan class="b">रैडक्लिफ रेखा (17 अगस्त 1947):</tspan> भारत-पाक व भारत-बांग्लादेश</text>
+        <text x="664" y="168" class="svg-sub">• <tspan class="b">मैकमोहन रेखा (1914):</tspan> भारत (अरुणाचल) व चीन</text>
+        <text x="664" y="198" class="svg-sub">• <tspan class="b">डूरंड रेखा (1893):</tspan> पाक-अफ़ग़ानिस्तान (लद्दाख 106 km)</text>
+        <text x="664" y="228" class="svg-sub">• <tspan class="b">LOC (1972 शिमला समझौता):</tspan> भारत-पाक (J&amp;K व लद्दाख)</text>
+        <text x="664" y="258" class="svg-sub">• <tspan class="b">LAC (वास्तविक नियंत्रण रेखा):</tspan> भारत-चीन (अक्साई चिन)</text>
+        <text x="664" y="288" class="svg-sub">• <tspan class="b">शून्य रेखा (Zero Line):</tspan> त्रिपुरा व बांग्लादेश</text>
+        <rect x="668" y="312" width="384" height="118" rx="10" fill="#fef2f2" stroke="#f87171"/>
+        <text x="860" y="338" text-anchor="middle" class="svg-label">3 देशों से सीमा बनाने वाले भारतीय राज्य/UT (4):</text>
+        <text x="860" y="362" text-anchor="middle" class="svg-sub">1. लद्दाख (पाक, अफ़ग़ान, चीन) | 2. सिक्किम (नेपाल, चीन, भूटान)</text>
+        <text x="860" y="384" text-anchor="middle" class="svg-sub">3. पश्चिम बंगाल (नेपाल, भूटान, बांग्लादेश)</text>
+        <text x="860" y="406" text-anchor="middle" class="svg-sub">4. अरुणाचल प्रदेश (भूटान, चीन, म्यांमार)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Coastline & Marine Channels Map -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="1100" height="470" fill="#bae6fd"/>
+        <rect x="0" y="0" width="1100" height="62" fill="#f8fafc"/>
+        <text x="550" y="28" text-anchor="middle" class="svg-title">4. भारत की तटीय सीमा (9 राज्य + 4 UT) व प्रमुख समुद्री चैनल</text>
+        <text x="550" y="48" text-anchor="middle" class="svg-sub">मुख्य भूमि तट = 6,100 किमी | द्वीपों सहित कुल तटीय सीमा = 7,516.6 किमी | सर्वाधिक: गुजरात, न्यूनतम: गोवा</text>
+
+        <path d="M180,220 L460,220 L446,248 L412,265 L376,304 L344,335 L332,374 L305,408 L286,412 L272,384 L252,338 L232,292 L222,262 L192,272 L162,258 L155,240 Z"
+              fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+        <path d="M155,240 L162,258 L192,272 L222,262 L232,292 L252,338 L272,384 L286,412" fill="none" stroke="#dc2626" stroke-width="5"/>
+        <path d="M446,248 L412,265 L376,304 L344,335 L332,374 L305,408 L286,412" fill="none" stroke="#16a34a" stroke-width="5"/>
+
+        <text x="95" y="315" fill="#dc2626" font-weight="800" font-size="12.5">पश्चिमी तट (5 राज्य)</text>
+        <text x="95" y="335" class="svg-sub">GJ, MH, GA, KA, KL</text>
+
+        <text x="415" y="300" fill="#15803d" font-weight="800" font-size="12.5">पूर्वी तट (4 राज्य)</text>
+        <text x="415" y="320" class="svg-sub">WB, OD, AP, TN</text>
+
+        <path d="M322,408 Q338,416 336,436 Q322,444 314,426 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+        <text x="372" y="422" class="svg-note">पाक जलडमरूमध्य</text>
+
+        <rect x="610" y="80" width="460" height="368" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="840" y="110" text-anchor="middle" class="svg-label">प्रमुख समुद्री चैनल (100% Exam Favorites)</text>
+
+        <rect x="635" y="130" width="410" height="46" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="840" y="158" text-anchor="middle" class="svg-label">8° चैनल  →  मालदीव  ↔  मिनीकॉय द्वीप</text>
+
+        <rect x="635" y="186" width="410" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="840" y="214" text-anchor="middle" class="svg-label">9° चैनल  →  मिनीकॉय  ↔  लक्षद्वीप (कवरत्ती)</text>
+
+        <rect x="635" y="242" width="410" height="46" rx="8" fill="#2563eb"/>
+        <text x="840" y="270" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">10° चैनल  →  छोटा अंडमान  ↔  कार निकोबार</text>
+
+        <rect x="635" y="298" width="410" height="46" rx="8" fill="#dcfce7" stroke="#15803d"/>
+        <text x="840" y="326" text-anchor="middle" class="svg-label">डंकन पास  →  दक्षिणी अंडमान  ↔  छोटा अंडमान</text>
+
+        <rect x="635" y="354" width="410" height="72" rx="8" fill="#fef3c7" stroke="#d97706"/>
+        <text x="840" y="382" text-anchor="middle" class="svg-label">पाक जलडमरूमध्य व मन्नार की खाड़ी: भारत ↔ श्रीलंका</text>
+        <text x="840" y="408" text-anchor="middle" class="svg-sub">UT में सर्वाधिक तटरेखा: अंडमान-निकोबार (1,962 किमी)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: UNCLOS Maritime Zones -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="1100" height="470" fill="#f8fafc"/>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. UNCLOS के अनुसार भारत के समुद्री क्षेत्र (1 समुद्री मील = 1.852 किमी)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">आधार रेखा (Baseline) से समुद्र की ओर भारत के 3 प्रमुख कानूनी अधिकार क्षेत्र</text>
+
+        <rect x="45" y="84" width="1010" height="215" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <polygon points="45,84 185,84 215,299 45,299" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+        <text x="115" y="196" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">भारतीय तट</text>
+        <line x1="215" y1="84" x2="215" y2="299" stroke="#0f172a" stroke-width="3" stroke-dasharray="5 3"/>
+
+        <rect x="215" y="120" width="205" height="179" fill="#7dd3fc" opacity="0.85"/>
+        <text x="317" y="158" text-anchor="middle" class="svg-label">1. प्रादेशिक जल सीमा</text>
+        <text x="317" y="186" text-anchor="middle" fill="#b91c1c" font-weight="900" font-size="15">12 समुद्री मील</text>
+        <text x="317" y="220" text-anchor="middle" class="svg-sub">संपूर्ण संप्रभु अधिकार</text>
+
+        <rect x="420" y="120" width="225" height="179" fill="#38bdf8" opacity="0.75"/>
+        <text x="532" y="158" text-anchor="middle" class="svg-label">2. संलग्न क्षेत्र</text>
+        <text x="532" y="186" text-anchor="middle" fill="#1e3a8a" font-weight="900" font-size="15">24 समुद्री मील</text>
+        <text x="532" y="220" text-anchor="middle" class="svg-sub">सीमा शुल्क व वित्तीय अधिकार</text>
+
+        <rect x="645" y="120" width="265" height="179" fill="#0284c7" opacity="0.85"/>
+        <text x="777" y="158" text-anchor="middle" fill="#fff" font-weight="800" font-size="13.5">3. अनन्य आर्थिक क्षेत्र (EEZ)</text>
+        <text x="777" y="186" text-anchor="middle" fill="#fef08a" font-weight="900" font-size="15">200 समुद्री मील</text>
+        <text x="777" y="220" text-anchor="middle" fill="#e0f2fe" font-size="12">खनिज दोहन, शोध व नए द्वीप</text>
+
+        <rect x="910" y="120" width="145" height="179" fill="#0c4a6e"/>
+        <text x="982" y="196" text-anchor="middle" fill="#fff" font-weight="800" font-size="13.5">उच्च सागर</text>
+        <text x="982" y="220" text-anchor="middle" fill="#bae6fd" font-size="11.5">(सभी देशों का)</text>
+
+        <rect x="45" y="322" width="1010" height="118" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="550" y="354" text-anchor="middle" class="svg-label">भारत के प्रमुख तटीय मैदानों के क्षेत्रीय नाम (Direct Exam Question)</text>
+        <text x="550" y="384" text-anchor="middle" class="svg-sub"><tspan class="b">पश्चिमी तट:</tspan> कोंकण तट (गुजरात से गोवा)  |  कनारा तट (कर्नाटक)  |  <tspan class="b">मालाबार तट (केरल)</tspan></text>
+        <text x="550" y="414" text-anchor="middle" class="svg-sub"><tspan class="b">पूर्वी तट:</tspan> उत्कल तट (ओडिशा)  |  उत्तरी सरकार तट (ओडिशा-आंध्र)  |  <tspan class="b">कोरोमंडल तट (तमिलनाडु)</tspan></text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. भारत का सामान्य परिचय व क्षेत्रफल</h2>
+      <p>भारत उत्तरी-पूर्वी गोलार्ध में स्थित है। कुल क्षेत्रफल <strong>32,87,263 वर्ग किमी</strong> (विश्व का 2.42%, 7वाँ स्थान) और कुल सीमा <strong>22,716.6 किमी</strong> (15,200 स्थलीय + 7,516.6 तटीय) है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. कर्क रेखा (8 राज्य) व भारतीय मानक समय (5 राज्य)</h2>
+      <p>कर्क रेखा (23°30' N) और भारतीय मानक समय रेखा (82°30' E) एक-दूसरे को <strong>छत्तीसगढ़</strong> में काटती हैं। मध्य प्रदेश व छत्तीसगढ़ दोनों से ये दोनों रेखाएँ गुजरती हैं।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. स्थलीय सीमा और 7 पड़ोसी देश</h2>
+      <p>भारत की 15,200 किमी स्थलीय सीमा <strong>16 राज्यों और 2 केंद्र शासित प्रदेशों (जम्मू-कश्मीर व लद्दाख)</strong> से लगती है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. तटीय सीमा और प्रमुख समुद्री चैनल</h2>
+      <p>भारत के <strong>9 राज्य (5 पश्चिमी + 4 पूर्वी) और 4 केंद्र शासित प्रदेश</strong> समुद्र तट से लगे हैं। सबसे लंबी तटरेखा वाला राज्य <strong>गुजरात</strong> और दूसरा <strong>आंध्र प्रदेश</strong> है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. UNCLOS समुद्री क्षेत्र</h2>
+      <p>समुद्री दूरी को नॉटिकल मील (1 NM = 1.852 किमी) में मापा जाता है। भारत को 200 NM (EEZ) तक संसाधनों के दोहन का पूरा अधिकार है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- MEGA DEEP-DIVE NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: GENERAL INTRO & AREA -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>भारत का सामान्य परिचय और क्षेत्रफल</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">अवस्थिति व आकृति</span>
+      <h3>उत्तरी-पूर्वी गोलार्ध • चतुष्कोणीय</h3>
+      <ul>
+        <li><strong>कुल क्षेत्रफल:</strong> 32,87,263 वर्ग किमी (विश्व का <strong>2.42%</strong>)।</li>
+        <li><strong>विश्व में स्थान:</strong> 7वाँ सबसे बड़ा देश।</li>
+        <li><strong>बड़े 6 देश (रुक चीन अब आ भारत):</strong> रूस, कनाडा, चीन, अमेरिका, ब्राज़ील, ऑस्ट्रेलिया।</li>
+      </ul>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">प्रशासनिक संरचना</span>
+      <h3>28 राज्य और 8 केंद्र शासित प्रदेश</h3>
+      <ul>
+        <li><strong>सबसे बड़ा राज्य:</strong> राजस्थान (फिर मध्य प्रदेश, महाराष्ट्र, उत्तर प्रदेश)।</li>
+        <li><strong>सबसे छोटा राज्य:</strong> गोवा (3,702 वर्ग किमी)।</li>
+        <li><strong>सबसे बड़ा / छोटा UT:</strong> लद्दाख (बड़ा) / लक्षद्वीप (छोटा)।</li>
+      </ul>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">कुल सीमा योग</span>
+      <h3>22,716.6 किमी कुल सीमा</h3>
+      <ul>
+        <li><strong>स्थलीय सीमा:</strong> 15,200 किमी।</li>
+        <li><strong>मुख्य भूमि तटीय सीमा:</strong> 6,100 किमी।</li>
+        <li><strong>द्वीपों सहित कुल तटीय सीमा:</strong> 7,516.6 किमी।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 2: LATITUDES, LONGITUDES & EXTREME POINTS -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>अक्षांशीय और देशांतरीय विस्तार (उत्तर-दक्षिण: 3,214 किमी | पूर्व-पश्चिम: 2,933 किमी)</h2></div>
+  <table>
+    <thead>
+      <tr><th>विवरण</th><th>मान / स्थान (Exam Direct)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>मुख्य भूमि का अक्षांशीय विस्तार</strong></td><td>8°4' N (कन्याकुमारी) से 37°6' N (लद्दाख) तक</td></tr>
+      <tr><td><strong>संपूर्ण भारत का अक्षांशीय विस्तार (द्वीप सहित)</strong></td><td>6°45' N (इंदिरा पॉइंट) से 37°6' N तक</td></tr>
+      <tr><td><strong>देशांतरीय विस्तार</strong></td><td>68°7' E (गुजरात) से 97°25' E (अरुणाचल प्रदेश) तक</td></tr>
+      <tr><td><strong>उत्तरी अंतिम बिंदु</strong></td><td>इंदिरा कॉल (लद्दाख)</td></tr>
+      <tr><td><strong>दक्षिणी अंतिम बिंदु (मुख्य भूमि)</strong></td><td>केप कोमोरिन / कन्याकुमारी (तमिलनाडु)</td></tr>
+      <tr><td><strong>दक्षिणतम बिंदु (संपूर्ण भारत)</strong></td><td>इंदिरा पॉइंट / पिगमेलियन पॉइंट (ग्रेट निकोबार द्वीप)</td></tr>
+      <tr><td><strong>पूर्वी अंतिम बिंदु</strong></td><td>किबिथू (अरुणाचल प्रदेश)</td></tr>
+      <tr><td><strong>पश्चिमी अंतिम बिंदु</strong></td><td>गुहार मोती / गौर माता (कच्छ, गुजरात)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trick-banner">
+    <span class="b-title">महत्वपूर्ण रेखाएँ (Exam Favorites — कर्क रेखा व IST):</span>
+    <ul>
+      <li><strong>कर्क रेखा (23°30' उत्तरी अक्षांश):</strong> 8 राज्य (ट्रिक: <em>मित्र पर गमछा झार</em>) — गुजरात, राजस्थान, मध्य प्रदेश, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा, मिज़ोरम। <strong>माही नदी</strong> इसे दो बार काटती है; सबसे निकट राजधानी <strong>राँची (झारखंड)</strong> है।</li>
+      <li><strong>भारतीय मानक समय रेखा (IST — 82°30' पूर्वी देशांतर):</strong> प्रयागराज (नैनी/मिर्ज़ापुर, UP) से गुजरती है; GMT से <strong>+5 घंटे 30 मिनट</strong> आगे है। 5 राज्य — <strong>उत्तर प्रदेश, मध्य प्रदेश, छत्तीसगढ़, ओडिशा, आंध्र प्रदेश</strong>।</li>
+      <li><strong>कटान बिंदु व समय अंतर:</strong> कर्क रेखा और IST <strong>छत्तीसगढ़</strong> में एक-दूसरे को काटती हैं। अरुणाचल और गुजरात के स्थानीय समय में लगभग <strong>2 घंटे</strong> का अंतर होता है।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3: 7 NEIGHBOURS TABLE -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>स्थलीय सीमा (15,200 किमी) और 7 पड़ोसी देश — ट्रिक: "बचपन में MBA किया"</h2></div>
+  <table>
+    <thead>
+      <tr><th>क्रम</th><th>पड़ोसी देश</th><th>सीमा लंबाई</th><th>सीमा से लगे भारतीय राज्य / UT</th><th>प्रमुख तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1.</td><td><strong>बांग्लादेश</strong></td><td>4,096.7 किमी</td><td>5 राज्य (प. बंगाल, असम, मेघालय, त्रिपुरा, मिज़ोरम)</td><td>सबसे लंबी सीमा; त्रिपुरा तीन तरफ से बांग्लादेश से घिरा है।</td></tr>
+      <tr><td>2.</td><td><strong>चीन</strong></td><td>3,488 किमी</td><td>4 राज्य + 1 UT (लद्दाख, हिमाचल, उत्तराखंड, सिक्किम, अरुणाचल)</td><td>लद्दाख के साथ सबसे लंबी सीमा।</td></tr>
+      <tr><td>3.</td><td><strong>पाकिस्तान</strong></td><td>3,323 किमी</td><td>3 राज्य + 2 UT (गुजरात, राजस्थान, पंजाब, जम्मू-कश्मीर, लद्दाख)</td><td>राजस्थान के साथ सबसे लंबी सीमा।</td></tr>
+      <tr><td>4.</td><td><strong>नेपाल</strong></td><td>1,751 किमी</td><td>5 राज्य (उत्तराखंड, यूपी, बिहार, प. बंगाल, सिक्किम)</td><td>बिहार/यूपी के साथ प्रमुख खुला बॉर्डर।</td></tr>
+      <tr><td>5.</td><td><strong>म्यांमार</strong></td><td>1,643 किमी</td><td>4 राज्य (अरुणाचल, नागालैंड, मणिपुर, मिज़ोरम)</td><td>अराकान योमा पर्वत प्राकृतिक सीमा बनाता है।</td></tr>
+      <tr><td>6.</td><td><strong>भूटान</strong></td><td>699 किमी</td><td>4 राज्य (सिक्किम, प. बंगाल, असम, अरुणाचल)</td><td>असम के साथ सबसे लंबी सीमा।</td></tr>
+      <tr><td>7.</td><td><strong>अफ़ग़ानिस्तान</strong></td><td>106 किमी</td><td>1 UT (केवल लद्दाख — PoK क्षेत्र)</td><td>भारत की सबसे छोटी अंतर्राष्ट्रीय सीमा।</td></tr>
+    </tbody>
+  </table>
+  <div class="deep-box">
+    <ul>
+      <li><strong>जलीय पड़ोसी देश:</strong> श्रीलंका (पाक जलडमरूमध्य व मन्नार की खाड़ी द्वारा अलग) और मालदीव (8° चैनल द्वारा अलग)।</li>
+      <li><strong>तीन देशों से सीमा बनाने वाले 4 राज्य/UT:</strong> लद्दाख (पाक, अफ़ग़ान, चीन), सिक्किम (नेपाल, चीन, भूटान), पश्चिम बंगाल (नेपाल, भूटान, बांग्लादेश) और अरुणाचल प्रदेश (भूटान, चीन, म्यांमार)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4: INTERNATIONAL BORDER LINES -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>प्रमुख अंतर्राष्ट्रीय सीमा रेखाएँ</h2></div>
+  <div class="card-grid">
+    <div class="f-card c-rose">
+      <span class="tag">17 अगस्त 1947</span>
+      <h3>1. रैडक्लिफ रेखा (Radcliffe Line)</h3>
+      <p>भारत और पाकिस्तान (तथा भारत और बांग्लादेश, जो पहले पूर्वी पाकिस्तान था) के बीच। निर्धारण: <strong>सर सिरिल रैडक्लिफ</strong> की अध्यक्षता वाले सीमा आयोग द्वारा।</p>
+    </div>
+    <div class="f-card">
+      <span class="tag">1914 (शिमला समझौता)</span>
+      <h3>2. मैकमोहन रेखा (McMahon Line)</h3>
+      <p>भारत (अरुणाचल प्रदेश) और चीन के बीच। निर्धारण: <strong>सर हेनरी मैकमोहन</strong> द्वारा।</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">1893</span>
+      <h3>3. डूरंड रेखा (Durand Line)</h3>
+      <p>वर्तमान में पाकिस्तान व अफ़ग़ानिस्तान के बीच (तथा भारत के PoK/लद्दाख व अफ़ग़ानिस्तान के बीच 106 किमी)। निर्धारण: <strong>सर मार्टिमर डूरंड</strong> द्वारा।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">LOC • LAC • शून्य रेखा</span>
+      <h3>4. अन्य महत्वपूर्ण रेखाएँ</h3>
+      <ul>
+        <li><strong>LOC:</strong> भारत-पाक (J&amp;K व लद्दाख — 1972 शिमला समझौता)।</li>
+        <li><strong>LAC:</strong> भारत-चीन (लद्दाख / अक्साई चिन)।</li>
+        <li><strong>शून्य रेखा (Zero Line):</strong> भारत (त्रिपुरा) व बांग्लादेश।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 5: COASTLINE & CHANNELS -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>भारत की तटीय सीमा (9 राज्य + 4 UT) और प्रमुख समुद्री चैनल</h2></div>
+  <div class="deep-box">
+    <ul>
+      <li><strong>पश्चिमी तट (5 राज्य):</strong> गुजरात (सर्वाधिक), महाराष्ट्र, गोवा (न्यूनतम), कर्नाटक, केरल।</li>
+      <li><strong>पूर्वी तट (4 राज्य):</strong> तमिलनाडु, आंध्र प्रदेश (दूसरा स्थान), ओडिशा, पश्चिम बंगाल।</li>
+      <li><strong>तटीय केंद्र शासित प्रदेश (4):</strong> अंडमान-निकोबार (UT में सर्वाधिक), लक्षद्वीप, पुडुचेरी, दादरा-नगर हवेली एवं दमन-दीव।</li>
+      <li><strong>प्रमुख समुद्री चैनल:</strong> <strong>8° चैनल</strong> (मालदीव–मिनीकॉय) | <strong>9° चैनल</strong> (मिनीकॉय–लक्षद्वीप/कवरत्ती) | <strong>10° चैनल</strong> (छोटा अंडमान–कार निकोबार) | <strong>डंकन पास</strong> (दक्षिणी अंडमान–छोटा अंडमान) | <strong>पाक जलडमरूमध्य</strong> (भारत–श्रीलंका)।</li>
+    </ul>
+  </div>
+
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>दक्षिणतम बिंदु का अंतर:</strong> मुख्य भूमि का दक्षिणतम बिंदु = <strong>कन्याकुमारी (8°4' N)</strong>; संपूर्ण भारत का दक्षिणतम बिंदु = <strong>इंदिरा पॉइंट (6°45' N, ग्रेट निकोबार)</strong>।</li>
+      <li><strong>पाक जलडमरूमध्य (Palk Strait):</strong> यह पाकिस्तान से नहीं, बल्कि <strong>भारत (तमिलनाडु) और श्रीलंका</strong> से जुड़ा है!</li>
+      <li><strong>सर्वाधिक राज्यों को छूने वाला राज्य व जिला:</strong> राज्य = <strong>उत्तर प्रदेश (8 राज्य + 1 UT दिल्ली)</strong>; जिला = <strong>सोनभद्र (UP — 4 राज्य: MP, CG, JH, BR)</strong>।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: 20 INTERACTIVE QUIZ -->
+  <div class="sec-head"><span class="sec-num">06</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: भारत की कुल सीमा (स्थलीय + तटीय) की लंबाई कितनी है?</summary><div class="quiz-ans"><strong>22,716.6 किमी</strong> (15,200 किमी स्थलीय + 7,516.6 किमी तटीय)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: भारत का कुल क्षेत्रफल कितना है और विश्व में इसका कौन-सा स्थान है?</summary><div class="quiz-ans"><strong>32,87,263 वर्ग किमी</strong> (विश्व का 2.42% — <strong>7वाँ स्थान</strong>)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: कर्क रेखा और भारतीय मानक समय रेखा (IST) एक-दूसरे को किस राज्य में काटती हैं?</summary><div class="quiz-ans"><strong>छत्तीसगढ़</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: भारत की सबसे लंबी और सबसे छोटी अंतर्राष्ट्रीय स्थलीय सीमा किन देशों के साथ है?</summary><div class="quiz-ans">सबसे लंबी: <strong>बांग्लादेश (4,096.7 किमी)</strong> | सबसे छोटी: <strong>अफ़ग़ानिस्तान (106 किमी)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: 8° चैनल, 9° चैनल और 10° चैनल किन द्वीपों को अलग करते हैं?</summary><div class="quiz-ans">8°: <strong>मालदीव–मिनीकॉय</strong> | 9°: <strong>मिनीकॉय–लक्षद्वीप</strong> | 10°: <strong>छोटा अंडमान–कार निकोबार</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: डंकन पास (Duncan Pass) किन दो द्वीपों के बीच स्थित है?</summary><div class="quiz-ans"><strong>दक्षिणी अंडमान और छोटे अंडमान</strong> के बीच।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: रैडक्लिफ रेखा का निर्धारण कब और किसने किया था?</summary><div class="quiz-ans"><strong>17 अगस्त 1947</strong> को <strong>सर सिरिल रैडक्लिफ</strong> द्वारा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: मैकमोहन रेखा और डूरंड रेखा का निर्धारण किन वर्षों में हुआ था?</summary><div class="quiz-ans">मैकमोहन रेखा: <strong>1914</strong> | डूरंड रेखा: <strong>1893</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: भारत के किन राज्यों/UT की सीमा 3 देशों से लगती है?</summary><div class="quiz-ans">कुल 4 हैं: <strong>लद्दाख, सिक्किम, पश्चिम बंगाल और अरुणाचल प्रदेश</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: कौन-सी नदी कर्क रेखा को दो बार काटती है?</summary><div class="quiz-ans"><strong>माही नदी</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: भारत का पश्चिमी अंतिम बिंदु और पूर्वी अंतिम बिंदु कौन-से हैं?</summary><div class="quiz-ans">पश्चिमी: <strong>गुहार मोती (कच्छ, गुजरात)</strong> | पूर्वी: <strong>किबिथू (अरुणाचल प्रदेश)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: कौन-सा राज्य तीनों ओर से बांग्लादेश से घिरा है और उसकी सीमा रेखा क्या कहलाती है?</summary><div class="quiz-ans"><strong>त्रिपुरा</strong> — सीमा रेखा: <strong>शून्य रेखा (Zero Line)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: मुख्य भूमि की तटीय लंबाई और द्वीपों सहित कुल तटीय लंबाई कितनी है?</summary><div class="quiz-ans">मुख्य भूमि: <strong>6,100 किमी</strong> | द्वीपों सहित: <strong>7,516.6 किमी</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: राज्यों में दूसरी सबसे लंबी तटीय सीमा किस राज्य की है?</summary><div class="quiz-ans"><strong>आंध्र प्रदेश</strong> की (प्रथम: गुजरात, सबसे छोटी: गोवा)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: भारतीय मानक समय (IST) कितने राज्यों से गुजरती है?</summary><div class="quiz-ans"><strong>5 राज्यों</strong> से — उत्तर प्रदेश, मध्य प्रदेश, छत्तीसगढ़, ओडिशा और आंध्र प्रदेश।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: भारत और म्यांमार के बीच कौन-सा पर्वत प्राकृतिक सीमा बनाता है?</summary><div class="quiz-ans"><strong>अराकान योमा पर्वत</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: भारत की उत्तर-दक्षिण लंबाई और पूर्व-पश्चिम चौड़ाई कितनी है?</summary><div class="quiz-ans">उत्तर-दक्षिण: <strong>3,214 किमी</strong> | पूर्व-पश्चिम: <strong>2,933 किमी</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: पाक जलडमरूमध्य और मन्नार की खाड़ी किन दो देशों को अलग करती हैं?</summary><div class="quiz-ans"><strong>भारत (तमिलनाडु) और श्रीलंका</strong> को।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: कर्क रेखा के सबसे निकट स्थित भारतीय राजधानी कौन-सी है?</summary><div class="quiz-ans"><strong>राँची (झारखंड)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: LOC (Line of Control) किस समझौते के बाद अस्तित्व में आई थी?</summary><div class="quiz-ans"><strong>1972 के शिमला समझौते</strong> के बाद।</div></details>
+</div>
+
+</body>
+</html>
