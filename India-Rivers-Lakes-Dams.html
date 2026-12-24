@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 9: भारत का अपवाह तंत्र (नदियाँ, झीलें, जलप्रपात और बाँध) — भारत का भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 52%, #064e3b 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .orig-map-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  .table-wrap { width: 100%; overflow-x: auto; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 9 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
+  <h1>भारत का अपवाह तंत्र: नदियाँ, झीलें, जलप्रपात और प्रमुख बाँध</h1>
+  <p>सिंधु, गंगा (पंचप्रयाग), ब्रह्मपुत्र, प्रायद्वीपीय नदियाँ, भारत की 10 प्रमुख झीलें, 7 जलप्रपात, 10 बाँध व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="riv-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="riv-tab" id="t2" class="tab-radio">
+  <input type="radio" name="riv-tab" id="t3" class="tab-radio">
+  <input type="radio" name="riv-tab" id="t4" class="tab-radio">
+  <input type="radio" name="riv-tab" id="t5" class="tab-radio">
+  <input type="radio" name="riv-tab" id="t6" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. सिंधु नदी तंत्र व पंचनद</label>
+    <label for="t2" class="tab-label">2. गंगा नदी व पंचप्रयाग</label>
+    <label for="t3" class="tab-label">3. ब्रह्मपुत्र नदी तंत्र</label>
+    <label for="t4" class="tab-label">4. प्रायद्वीपीय नदियाँ</label>
+    <label for="t5" class="tab-label">5. प्रमुख झीलें व बाँध</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Indus River System -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 450" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">1. सिंधु नदी तंत्र (Indus River System) — पंचनद व 1960 जल समझौता</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">उद्गम: तिब्बत में मानसरोवर झील के पास बोखर चू हिमनद | कुल लंबाई: 2,880 किमी (भारत में 1,114 किमी)</text>
+
+        <path d="M900,115 Q680,95 450,145 Q260,185 120,315" fill="none" stroke="#0284c7" stroke-width="6"/>
+        <circle cx="900" cy="115" r="9" fill="#dc2626"/>
+        <text x="900" y="96" text-anchor="middle" class="svg-label">मानसरोवर झील (तिब्बत)</text>
+        <text x="120" y="340" text-anchor="middle" class="svg-label">अरब सागर</text>
+
+        <path d="M620,175 Q450,195 310,235" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <text x="635" y="178" class="svg-label">1. झेलम (वितस्ता — वुलर झील)</text>
+
+        <path d="M655,215 Q460,230 310,235" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+        <text x="670" y="218" class="svg-label">2. चिनाब (अस्किनी — सबसे बड़ी सहायक)</text>
+
+        <path d="M655,255 Q460,255 310,235" fill="none" stroke="#0284c7" stroke-width="3"/>
+        <text x="670" y="258" class="svg-label">3. रावी (परुषणी — लाहौर)</text>
+
+        <path d="M625,295 Q520,305 460,315" fill="none" stroke="#0891b2" stroke-width="3"/>
+        <text x="640" y="298" class="svg-label">4. व्यास (विपाशा — हरिके बैराज)</text>
+
+        <path d="M840,335 Q550,335 310,235" fill="none" stroke="#0369a1" stroke-width="4"/>
+        <text x="855" y="338" class="svg-label">5. सतलज (शतुद्रि — शिपकी ला)</text>
+
+        <circle cx="310" cy="235" r="7" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+        <text x="310" y="215" text-anchor="middle" class="svg-note">मिठानकोट (पाकिस्तान)</text>
+
+        <rect x="65" y="362" width="970" height="68" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="550" y="390" text-anchor="middle" class="svg-label">सिंधु जल समझौता (1960 — विश्व बैंक की मध्यस्थता):</text>
+        <text x="550" y="414" text-anchor="middle" class="svg-sub">पश्चिमी नदियाँ (<tspan class="b">सिंधु, झेलम, चिनाब</tspan>): भारत 20%, पाक 80% | पूर्वी नदियाँ (<tspan class="b">रावी, व्यास, सतलज</tspan>): भारत 80%, पाक 20%</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Ganga & Panch Prayag -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 450" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">2. गंगा नदी तंत्र व पंचप्रयाग (उत्तर से दक्षिण सही क्रम)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">भारत की सबसे लंबी नदी (2,525 किमी) | देवप्रयाग में भागीरथी + अलकनंदा मिलकर 'गंगा' बनती हैं</text>
+
+        <rect x="45" y="75" width="490" height="350" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="290" y="102" text-anchor="middle" class="svg-label">उत्तराखंड के पंच प्रयाग</text>
+
+        <line x1="210" y1="125" x2="210" y2="395" stroke="#0284c7" stroke-width="5"/>
+        <text x="210" y="118" text-anchor="middle" class="svg-note">अलकनंदा</text>
+
+        <circle cx="210" cy="155" r="7" fill="#dc2626"/><text x="228" y="160" class="svg-label">1. विष्णु प्रयाग  ←  धौलीगंगा</text>
+        <circle cx="210" cy="210" r="7" fill="#dc2626"/><text x="228" y="215" class="svg-label">2. नंद प्रयाग  ←  नंदाकिनी</text>
+        <circle cx="210" cy="265" r="7" fill="#dc2626"/><text x="228" y="270" class="svg-label">3. कर्ण प्रयाग  ←  पिंडर</text>
+        <circle cx="210" cy="320" r="7" fill="#dc2626"/><text x="228" y="325" class="svg-label">4. रुद्र प्रयाग  ←  मंदाकिनी</text>
+        <circle cx="210" cy="378" r="9" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text x="228" y="383" class="svg-label">5. देव प्रयाग  ←  भागीरथी (गंगोत्री)</text>
+        <text x="210" y="414" text-anchor="middle" class="svg-note">यहाँ से नाम 'गंगा' पड़ता है ★</text>
+
+        <rect x="565" y="75" width="490" height="350" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="810" y="102" text-anchor="middle" class="svg-label">गंगा की प्रमुख सहायक नदियाँ व डेल्टा</text>
+
+        <text x="590" y="140" class="svg-label">बाएँ तट से (उत्तर से):</text>
+        <text x="590" y="166" class="svg-sub">• रामगंगा, गोमती, घाघरा, गंडक, कोसी (बिहार का शोक), महानंदा</text>
+
+        <text x="590" y="210" class="svg-label">दाएँ तट से (दक्षिण से):</text>
+        <text x="590" y="236" class="svg-sub">• <tspan class="b">यमुना</tspan> (सबसे लंबी सहायक — चंबल, बेतवा, केन इसकी सहायक)</text>
+        <text x="590" y="262" class="svg-sub">• <tspan class="b">सोन</tspan> (अमरकंटक से उद्गम, सीधी गंगा में मिलती है)</text>
+
+        <rect x="588" y="290" width="444" height="114" rx="10" fill="#fef3c7" stroke="#d97706"/>
+        <text x="810" y="318" text-anchor="middle" class="svg-label">नाम परिवर्तन व सुंदरवन डेल्टा</text>
+        <text x="810" y="344" text-anchor="middle" class="svg-sub">• बांग्लादेश में गंगा का नाम: <tspan class="b">पद्मा</tspan></text>
+        <text x="810" y="368" text-anchor="middle" class="svg-sub">• पद्मा + जमुना = <tspan class="b">मेघना</tspan></text>
+        <text x="810" y="392" text-anchor="middle" class="svg-note">विश्व का सबसे बड़ा डेल्टा: सुंदरवन डेल्टा</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Brahmaputra River System -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 450" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">3. ब्रह्मपुत्र नदी तंत्र — नाम परिवर्तन व प्रमुख तथ्य</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">उद्गम: तिब्बत में चेमायुंगडुंग (आंग्सी) हिमनद | कुल लंबाई: 2,900 किमी (भारत में 916 किमी)</text>
+
+        <rect x="55" y="105" width="215" height="115" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="162" y="138" text-anchor="middle" class="svg-label">1. तिब्बत में नाम</text>
+        <text x="162" y="168" text-anchor="middle" fill="#b45309" font-weight="900" font-size="16">सांग्पो (Tsangpo)</text>
+        <text x="162" y="196" text-anchor="middle" class="svg-sub">मानसरोवर के पास से उद्गम</text>
+
+        <line x1="270" y1="162" x2="310" y2="162" stroke="#0284c7" stroke-width="5"/>
+
+        <rect x="310" y="105" width="225" height="115" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="422" y="138" text-anchor="middle" class="svg-label">2. अरुणाचल प्रदेश में नाम</text>
+        <text x="422" y="168" text-anchor="middle" fill="#15803d" font-weight="900" font-size="16">दिहांग (Dihang)</text>
+        <text x="422" y="196" text-anchor="middle" class="svg-sub">यांग्याप दर्रे से भारत प्रवेश</text>
+
+        <line x1="535" y1="162" x2="575" y2="162" stroke="#0284c7" stroke-width="5"/>
+
+        <rect x="575" y="105" width="225" height="115" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="687" y="138" text-anchor="middle" class="svg-label">3. असम में नाम</text>
+        <text x="687" y="168" text-anchor="middle" fill="#1d4ed8" font-weight="900" font-size="16">ब्रह्मपुत्र</text>
+        <text x="687" y="196" text-anchor="middle" class="svg-sub">माजुली (सबसे बड़ा नदी द्वीप)</text>
+
+        <line x1="800" y1="162" x2="840" y2="162" stroke="#0284c7" stroke-width="5"/>
+
+        <rect x="840" y="105" width="205" height="115" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="942" y="138" text-anchor="middle" class="svg-label">4. बांग्लादेश में नाम</text>
+        <text x="942" y="168" text-anchor="middle" fill="#7e22ce" font-weight="900" font-size="16">जमुना (Jamuna)</text>
+        <text x="942" y="196" text-anchor="middle" class="svg-sub">पद्मा + जमुना = मेघना</text>
+
+        <rect x="55" y="260" width="990" height="150" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <text x="550" y="294" text-anchor="middle" class="svg-label">ब्रह्मपुत्र की प्रमुख सहायक नदियाँ</text>
+        <text x="550" y="330" text-anchor="middle" class="svg-sub">तिस्ता • मानस • सुबनसिरी • <tspan class="b">लोहित (खूनी नदी)</tspan> • धनसिरी • बराक</text>
+        <text x="550" y="372" text-anchor="middle" class="svg-note">याद रखें: भारत में सबसे ज़्यादा जल आयतन वाली नदी ब्रह्मपुत्र है।</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Peninsular Rivers -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 450" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">4. प्रायद्वीपीय नदियाँ: अरब सागर (एश्चुअरी) बनाम बंगाल की खाड़ी (डेल्टा)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">मौसमी नदियाँ — मानसूनी वर्षा पर निर्भर (केवल कावेरी वर्ष भर जल से भरी रहती है)</text>
+
+        <rect x="45" y="80" width="485" height="335" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="287" y="110" text-anchor="middle" class="svg-label">अरब सागर में गिरने वाली (एश्चुअरी / ज्वारनदमुख)</text>
+        <text x="68" y="146" class="svg-sub">• <tspan class="b">नर्मदा (1,312 km):</tspan> अमरकंटक; भ्रंश घाटी; धुआँधार जलप्रपात</text>
+        <text x="68" y="182" class="svg-sub">• <tspan class="b">ताप्ती (तापी):</tspan> मुलताई (बैतूल, MP); भ्रंश घाटी; सूरत किनारे</text>
+        <text x="68" y="218" class="svg-sub">• <tspan class="b">माही:</tspan> विंध्याचल (धार, MP) — कर्क रेखा को दो बार काटती है!</text>
+        <text x="68" y="254" class="svg-sub">• <tspan class="b">लूनी:</tspan> नाग पहाड़ी (अजमेर) — कच्छ के रण में विलुप्त</text>
+        <text x="68" y="290" class="svg-sub">• <tspan class="b">साबरमती:</tspan> अरावली — अहमदाबाद किनारे</text>
+        <text x="68" y="326" class="svg-sub">• <tspan class="b">पेरियार:</tspan> पश्चिमी घाट — केरल की सबसे लंबी नदी</text>
+        <text x="287" y="382" text-anchor="middle" class="svg-note">पश्चिम की ओर बहने वाली सबसे लंबी नदी: नर्मदा</text>
+
+        <rect x="570" y="80" width="485" height="335" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="812" y="110" text-anchor="middle" class="svg-label">बंगाल की खाड़ी में गिरने वाली (डेल्टा बनाती हैं)</text>
+        <text x="593" y="146" class="svg-sub">• <tspan class="b">दामोदर:</tspan> छोटा नागपुर — बंगाल का शोक (1948 परियोजना)</text>
+        <text x="593" y="182" class="svg-sub">• <tspan class="b">महानदी:</tspan> सिहावा (CG) — ओडिशा का शोक; हीराकुंड बाँध</text>
+        <text x="593" y="218" class="svg-sub">• <tspan class="b">गोदावरी (1,465 km):</tspan> त्र्यंबकेश्वर — 'दक्षिण गंगा' / 'वृद्ध गंगा'</text>
+        <text x="593" y="254" class="svg-sub">• <tspan class="b">कृष्णा (1,400 km):</tspan> महाबलेश्वर — दूसरी सबसे लंबी प्रायद्वीपीय</text>
+        <text x="593" y="290" class="svg-sub">• <tspan class="b">कावेरी:</tspan> ब्रह्मगिरि (KA) — 'दक्षिण भारत की गंगा'</text>
+        <text x="812" y="382" text-anchor="middle" class="svg-note">प्रायद्वीपीय भारत की सबसे लंबी नदी: गोदावरी</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Lakes & Dams -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 450" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">5. भारत की प्रमुख झीलें, जलप्रपात व बहुउद्देशीय परियोजनाएँ (बाँध)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">SSC, रेलवे व राज्य परीक्षाओं के लिए सबसे महत्वपूर्ण रिकॉर्ड्स</text>
+
+        <rect x="45" y="78" width="495" height="335" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="292" y="108" text-anchor="middle" class="svg-label">झीलों के प्रमुख रिकॉर्ड</text>
+        <text x="68" y="144" class="svg-sub">• <tspan class="b">वुलर (J&amp;K):</tspan> सबसे बड़ी मीठे पानी की झील</text>
+        <text x="68" y="178" class="svg-sub">• <tspan class="b">सांभर (RJ):</tspan> सबसे बड़ी अंतःस्थलीय खारी झील</text>
+        <text x="68" y="212" class="svg-sub">• <tspan class="b">चिल्का (OD):</tspan> सबसे बड़ी खारे पानी की लैगून झील</text>
+        <text x="68" y="246" class="svg-sub">• <tspan class="b">लोकटक (MN):</tspan> केबुल लामजाओ (तैरता नेशनल पार्क)</text>
+        <text x="68" y="280" class="svg-sub">• <tspan class="b">वेम्बनाड (KL):</tspan> सबसे लंबी झील (96 किमी)</text>
+        <text x="68" y="314" class="svg-sub">• <tspan class="b">लोनार (MH):</tspan> क्रेटर झील (उल्कापिंड निर्मित)</text>
+        <text x="68" y="348" class="svg-sub">• <tspan class="b">चोलामू (SK):</tspan> सबसे ऊँची झील</text>
+        <text x="68" y="382" class="svg-sub">• <tspan class="b">गोविंद वल्लभ पंत सागर:</tspan> सबसे बड़ी कृत्रिम झील</text>
+
+        <rect x="565" y="78" width="490" height="335" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="810" y="108" text-anchor="middle" class="svg-label">जलप्रपात व बाँध के रिकॉर्ड</text>
+        <text x="588" y="144" class="svg-sub">• <tspan class="b">कुंचिकल (वराही, KA):</tspan> सबसे ऊँचा जलप्रपात (455 मी.)</text>
+        <text x="588" y="178" class="svg-sub">• <tspan class="b">चित्रकूट (इंद्रावती, CG):</tspan> 'भारत का नियाग्रा'</text>
+        <text x="588" y="212" class="svg-sub">• <tspan class="b">टिहरी बाँध (भागीरथी, UK):</tspan> सबसे ऊँचा बाँध (260.5 मी.)</text>
+        <text x="588" y="246" class="svg-sub">• <tspan class="b">हीराकुंड (महानदी, OD):</tspan> सबसे लंबा बाँध (कुल 25.8 किमी)</text>
+        <text x="588" y="280" class="svg-sub">• <tspan class="b">भाखड़ा-नांगल (सतलज):</tspan> सबसे ऊँचा गुरुत्वीय बाँध (226 मी.)</text>
+        <text x="588" y="314" class="svg-sub">• <tspan class="b">इडुक्की (पेरियार, KL):</tspan> प्रमुख आर्क (चाप) बाँध</text>
+        <text x="588" y="348" class="svg-sub">• <tspan class="b">सलाल, बगलिहार, दुलहस्ती:</tspan> चिनाब नदी (J&amp;K)</text>
+        <text x="588" y="382" class="svg-sub">• <tspan class="b">तुलबुल व उरी परियोजना:</tspan> झेलम नदी (J&amp;K)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 6: Original Atlas Map & PDF Tab -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">भारत की नदियाँ, झीलें और बाँध — Original Atlas Map &amp; PDF</h3>
+        <img src="maps/india-rivers-map.webp" alt="भारत की नदियों का असली एटलस मैप">
+        <div style="margin-top:14px;">
+          <a href="pdfs/india-rivers.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
+            📄 नदियाँ, झीलें और बाँध PDF खोलें / डाउनलोड करें
+          </a>
+        </div>
+        <div class="orig-map-hint">
+          <strong>निर्देश:</strong> ऊपर <code>maps/india-rivers-map.webp</code> और <code>pdfs/india-rivers.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. सिंधु नदी तंत्र व पंचनद</h2>
+      <p>सिंधु नदी की कुल लंबाई <strong>2,880 किमी (भारत में 1,114 किमी)</strong> है। 1960 के सिंधु जल समझौते के अनुसार भारत पूर्वी नदियों (रावी, व्यास, सतलज) के 80% जल का उपयोग करता है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. गंगा नदी तंत्र व पंचप्रयाग</h2>
+      <p>गंगा भारत की सबसे लंबी नदी (<strong>2,525 किमी</strong>) है। देवप्रयाग में भागीरथी और अलकनंदा के संगम के बाद इसका नाम गंगा पड़ता है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. ब्रह्मपुत्र नदी तंत्र</h2>
+      <p>कुल लंबाई <strong>2,900 किमी (भारत में 916 किमी)</strong>। असम में इसी नदी पर विश्व का सबसे बड़ा नदी द्वीप <strong>माजुली</strong> स्थित है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. प्रायद्वीपीय नदियाँ</h2>
+      <p>बंगाल की खाड़ी में गिरने वाली नदियाँ <strong>डेल्टा</strong> बनाती हैं, जबकि अरब सागर में गिरने वाली नदियाँ <strong>एश्चुअरी (ज्वारनदमुख)</strong> बनाती हैं।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. झीलें, जलप्रपात व बाँध</h2>
+      <p>भारत की सबसे बड़ी कृत्रिम झील <strong>गोविंद वल्लभ पंत सागर</strong> है (रिहंद बाँध से निर्मित)।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आप अपनी अपलोड की हुई नदियों वाली असली मैप फोटो और PDF को सीधे खोलकर पढ़ सकते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETE DETAILED NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1 -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>भारत के अपवाह तंत्र का विभाजन</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">सदाबहार / बारहमासी</span>
+      <h3>1. हिमालयी नदियाँ</h3>
+      <p>इन्हें बर्फ पिघलने और वर्षा दोनों से जल मिलता है। इसके अंतर्गत <strong>सिंधु, गंगा और ब्रह्मपुत्र</strong> तंत्र आते हैं।</p>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">मौसमी नदियाँ</span>
+      <h3>2. प्रायद्वीपीय नदियाँ</h3>
+      <p>ये केवल मानसूनी वर्षा पर निर्भर रहती हैं। इन्हें <strong>बंगाल की खाड़ी</strong> और <strong>अरब सागर</strong> में गिरने वाली नदियों में बाँटा जाता है।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>हिमालयी नदी तंत्र (सिंधु, गंगा और ब्रह्मपुत्र)</h2></div>
+  <div class="deep-box">
+    <h3>अ. सिंधु नदी तंत्र</h3>
+    <ul>
+      <li><strong>सिंधु नदी:</strong> तिब्बत में मानसरोवर झील के पास बोखर चू (सानोख्याबाब) हिमनद से निकलती है। कुल लंबाई <strong>2,880 किमी (भारत में 1,114 किमी)</strong>। अरब सागर में गिरती है।</li>
+      <li><strong>सिंधु जल समझौता (1960):</strong> विश्व बैंक की मध्यस्थता से भारत और पाकिस्तान के बीच हुआ। इसके अनुसार भारत पूर्वी नदियों (<strong>रावी, व्यास, सतलज</strong>) के <strong>80% जल</strong> और पश्चिमी नदियों (<strong>सिंधु, झेलम, चिनाब</strong>) के <strong>20% जल</strong> का उपयोग करेगा।</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>नदी (पंचनद)</th><th>उद्गम स्थल</th><th>प्राचीन नाम</th><th>प्रमुख तथ्य</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>झेलम</strong></td><td>बेरीनाग (शेषनाग झील, जम्मू-कश्मीर)</td><td>वितस्ता</td><td>श्रीनगर इसी के किनारे है; वुलर झील से गुजरती है।</td></tr>
+        <tr><td><strong>चिनाब</strong></td><td>बड़ा लाचा ला दर्रा (हिमाचल प्रदेश)</td><td>अस्किनी</td><td>सिंधु की सबसे बड़ी सहायक नदी (चंद्रा + भागा)।</td></tr>
+        <tr><td><strong>रावी</strong></td><td>रोहतांग दर्रा (हिमाचल प्रदेश)</td><td>परुषणी</td><td>लाहौर इसी नदी के किनारे है।</td></tr>
+        <tr><td><strong>व्यास</strong></td><td>व्यास कुंड (रोहतांग दर्रा)</td><td>विपाशा</td><td>एकमात्र नदी जिसका उद्गम और मिलन (हरिके बैराज, सतलज में) भारत में ही होता है।</td></tr>
+        <tr><td><strong>सतलज</strong></td><td>राक्षस ताल (तिब्बत)</td><td>शतुद्रि</td><td>शिपकी ला दर्रे से भारत में प्रवेश करती है; भाखड़ा-नांगल बाँध इसी पर है।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="deep-box">
+    <h3>ब. गंगा नदी तंत्र</h3>
+    <ul>
+      <li><strong>उद्गम व लंबाई:</strong> उत्तराखंड के गंगोत्री हिमनद (गोमुख) से भागीरथी के रूप में निकलती है। देवप्रयाग में अलकनंदा से मिलने के बाद इसका नाम गंगा पड़ता है। लंबाई <strong>2,525 किमी</strong> (भारत की सबसे लंबी नदी)। बांग्लादेश में इसे <strong>पद्मा</strong> कहते हैं।</li>
+      <li><strong>पंच प्रयाग (अलकनंदा की सहायक नदियों के संगम):</strong>
+        <br>• <strong>विष्णु प्रयाग:</strong> अलकनंदा + धौलीगंगा
+        <br>• <strong>नंद प्रयाग:</strong> अलकनंदा + नंदाकिनी
+        <br>• <strong>कर्ण प्रयाग:</strong> अलकनंदा + पिंडर
+        <br>• <strong>रुद्र प्रयाग:</strong> अलकनंदा + मंदाकिनी
+        <br>• <strong>देव प्रयाग:</strong> अलकनंदा + भागीरथी (यहाँ से गंगा)</li>
+      <li><strong>बाएँ तट से सहायक नदियाँ (उत्तर से):</strong> रामगंगा, गोमती, घाघरा, गंडक, कोसी (बिहार का शोक), महानंदा।</li>
+      <li><strong>दाएँ तट से सहायक नदियाँ (दक्षिण से):</strong> <strong>यमुना</strong> (गंगा की सबसे लंबी सहायक नदी — यमुनोत्री से उद्गम; चंबल, बेतवा, केन इसकी सहायक नदियाँ हैं) और <strong>सोन</strong> (अमरकंटक से उद्गम)।</li>
+      <li><strong>डेल्टा:</strong> गंगा और ब्रह्मपुत्र मिलकर विश्व का सबसे बड़ा डेल्टा <strong>'सुंदरवन डेल्टा'</strong> बनाती हैं।</li>
+    </ul>
+  </div>
+
+  <div class="deep-box">
+    <h3>स. ब्रह्मपुत्र नदी तंत्र</h3>
+    <ul>
+      <li><strong>उद्गम व लंबाई:</strong> तिब्बत में मानसरोवर झील के पास चेमायुंगडुंग (आंग्सी) हिमनद से। कुल लंबाई <strong>2,900 किमी (भारत में 916 किमी)</strong>।</li>
+      <li><strong>विभिन्न नाम:</strong> तिब्बत में <strong>सांग्पो (Tsangpo)</strong>, अरुणाचल प्रदेश में <strong>दिहांग</strong>, असम में <strong>ब्रह्मपुत्र</strong>, और बांग्लादेश में <strong>जमुना</strong>। (पद्मा + जमुना मिलकर <strong>मेघना</strong> कहलाती हैं)।</li>
+      <li><strong>प्रमुख तथ्य:</strong> यांग्याप दर्रे के पास से भारत में प्रवेश। असम में इसी नदी पर विश्व का सबसे बड़ा नदी द्वीप <strong>माजुली</strong> स्थित है।</li>
+      <li><strong>सहायक नदियाँ:</strong> तिस्ता, मानस, सुबनसिरी, लोहित (खूनी नदी), धनसिरी, बराक।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>प्रायद्वीपीय नदी तंत्र</h2></div>
+  <h3 style="color:#4ade80; margin:12px 0 8px;">अ. बंगाल की खाड़ी में गिरने वाली नदियाँ (डेल्टा बनाती हैं)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>नदी</th><th>उद्गम स्थल</th><th>प्रमुख तथ्य / सहायक नदियाँ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>दामोदर</strong></td><td>छोटा नागपुर पठार (झारखंड)</td><td>बंगाल का शोक; भारत की पहली बहुउद्देशीय परियोजना (1948) इसी पर बनी।</td></tr>
+        <tr><td><strong>महानदी</strong></td><td>सिहावा पहाड़ी (छत्तीसगढ़)</td><td>ओडिशा का शोक; भारत का सबसे लंबा बाँध हीराकुंड इसी पर है।</td></tr>
+        <tr><td><strong>गोदावरी</strong></td><td>त्र्यंबकेश्वर (नासिक, महाराष्ट्र)</td><td>प्रायद्वीपीय भारत की सबसे लंबी नदी (1,465 किमी); इसे 'दक्षिण गंगा' या 'वृद्ध गंगा' कहते हैं। (पेनगंगा, वैनगंगा, इंद्रावती)।</td></tr>
+        <tr><td><strong>कृष्णा</strong></td><td>महाबलेश्वर (महाराष्ट्र)</td><td>प्रायद्वीपीय भारत की दूसरी सबसे लंबी नदी (1,400 किमी)। (तुंगभद्रा, भीमा, मूसी)।</td></tr>
+        <tr><td><strong>कावेरी</strong></td><td>ब्रह्मगिरि पहाड़ी (कर्नाटक)</td><td>इसे 'दक्षिण भारत की गंगा' कहते हैं; यह एकमात्र प्रायद्वीपीय नदी है जिसमें वर्ष भर जल रहता है।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="color:#fca5a5; margin:18px 0 8px;">ब. अरब सागर में गिरने वाली नदियाँ (एश्चुअरी / ज्वारनदमुख बनाती हैं)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>नदी</th><th>उद्गम स्थल</th><th>प्रमुख तथ्य</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>नर्मदा</strong></td><td>अमरकंटक (मध्य प्रदेश)</td><td>पश्चिम की ओर बहने वाली सबसे लंबी नदी (1,312 किमी)। भ्रंश घाटी (Rift Valley) से बहती है; धुआँधार जलप्रपात (जबलपुर) इसी पर है।</td></tr>
+        <tr><td><strong>ताप्ती (तापी)</strong></td><td>मुलताई (बैतूल, मध्य प्रदेश)</td><td>भ्रंश घाटी से बहती है; सूरत इसी के किनारे है।</td></tr>
+        <tr><td><strong>माही</strong></td><td>विंध्याचल पर्वत (धार, मध्य प्रदेश)</td><td>कर्क रेखा को दो बार काटती है।</td></tr>
+        <tr><td><strong>लूनी</strong></td><td>अरावली (नाग पहाड़ी, अजमेर)</td><td>राजस्थान की मुख्य नदी; कच्छ के रण (दलदल) में विलुप्त हो जाती है (अंतःस्थलीय नदी)।</td></tr>
+        <tr><td><strong>साबरमती व पेरियार</strong></td><td>अरावली (साबरमती) / पश्चिमी घाट (पेरियार)</td><td>अहमदाबाद साबरमती के किनारे; पेरियार केरल की सबसे लंबी नदी।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>भारत की प्रमुख झीलें (Lakes)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>राज्य / UT</th><th>प्रमुख झील</th><th>विशेष तथ्य (Exam Point)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>जम्मू-कश्मीर</strong></td><td>वुलर झील</td><td>भारत की सबसे बड़ी मीठे पानी की झील (विवर्तनिक झील)।</td></tr>
+        <tr><td><strong>जम्मू-कश्मीर</strong></td><td>डल झील</td><td>श्रीनगर में; तैरते हुए बागीचों और शिकारों के लिए प्रसिद्ध।</td></tr>
+        <tr><td><strong>राजस्थान</strong></td><td>सांभर झील</td><td>भारत की सबसे बड़ी अंतःस्थलीय खारे पानी की झील।</td></tr>
+        <tr><td><strong>ओडिशा</strong></td><td>चिल्का झील</td><td>भारत की सबसे बड़ी खारे पानी की लैगून झील (रामसर साइट)।</td></tr>
+        <tr><td><strong>मणिपुर</strong></td><td>लोकटक झील</td><td>पूर्वोत्तर की सबसे बड़ी मीठे पानी की झील; विश्व का एकमात्र तैरता राष्ट्रीय उद्यान <strong>केबुल लामजाओ</strong> इसी में है।</td></tr>
+        <tr><td><strong>आंध्र प्रदेश / तमिलनाडु</strong></td><td>पुलिकट झील</td><td>श्रीहरिकोटा द्वीप (ISRO केंद्र) इसी झील में स्थित है।</td></tr>
+        <tr><td><strong>केरल</strong></td><td>वेम्बनाड झील</td><td>भारत की सबसे लंबी झील (96 किमी)।</td></tr>
+        <tr><td><strong>महाराष्ट्र</strong></td><td>लोनार झील</td><td>उल्कापिंड गिरने से बनी झील (क्रेटर झील)।</td></tr>
+        <tr><td><strong>सिक्किम</strong></td><td>चोलामू (त्सो ल्हामो)</td><td>भारत की सबसे ऊँची झील।</td></tr>
+        <tr><td><strong>उत्तर प्रदेश / एमपी</strong></td><td>गोविंद वल्लभ पंत सागर</td><td>भारत की सबसे बड़ी कृत्रिम झील (रिहंद बाँध से निर्मित)।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>भारत के प्रमुख जलप्रपात (Waterfalls)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>जलप्रपात</th><th>नदी</th><th>राज्य</th><th>विशेष तथ्य</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>कुंचिकल</strong></td><td>वाराही नदी</td><td>कर्नाटक</td><td>भारत का सबसे ऊँचा जलप्रपात (455 मी.)।</td></tr>
+        <tr><td><strong>जोग / गरसोप्पा (महात्मा गांधी)</strong></td><td>शरावती नदी</td><td>कर्नाटक</td><td>भारत का सबसे प्रसिद्ध और चौड़ा सीढ़ीनुमा प्रपात (253 मी.)।</td></tr>
+        <tr><td><strong>शिवसमुद्रम</strong></td><td>कावेरी नदी</td><td>कर्नाटक</td><td>भारत की पहली जलविद्युत परियोजनाओं में से एक।</td></tr>
+        <tr><td><strong>धुआँधार</strong></td><td>नर्मदा नदी</td><td>मध्य प्रदेश</td><td>जबलपुर (भेड़ाघाट) में संगमरमर की चट्टानों के बीच।</td></tr>
+        <tr><td><strong>हुंडरू</strong></td><td>स्वर्णरेखा नदी</td><td>झारखंड</td><td>राँची के पास स्थित।</td></tr>
+        <tr><td><strong>चित्रकूट</strong></td><td>इंद्रावती नदी</td><td>छत्तीसगढ़</td><td>इसे 'भारत का नियाग्रा' कहा जाता है।</td></tr>
+        <tr><td><strong>दूधसागर</strong></td><td>मांडवी नदी</td><td>गोवा–कर्नाटक सीमा</td><td>पश्चिमी घाट पर स्थित।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="sec-head"><span class="sec-num">06</span><h2>प्रमुख बहुउद्देशीय परियोजनाएँ (बाँध / Dams)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>परियोजना / बाँध</th><th>नदी</th><th>राज्य</th><th>विशेष तथ्य</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>टिहरी बाँध</strong></td><td>भागीरथी व भिलांगना</td><td>उत्तराखंड</td><td>भारत का सबसे ऊँचा बाँध (260.5 मी.)।</td></tr>
+        <tr><td><strong>हीराकुंड बाँध</strong></td><td>महानदी</td><td>ओडिशा</td><td>भारत का सबसे लंबा बाँध (मुख्य भाग 4.8 किमी, कुल 25.8 किमी)।</td></tr>
+        <tr><td><strong>भाखड़ा-नांगल</strong></td><td>सतलज नदी</td><td>हिमाचल / पंजाब</td><td>भारत का सबसे ऊँचा गुरुत्वीय बाँध (226 मी.)।</td></tr>
+        <tr><td><strong>सरदार सरोवर</strong></td><td>नर्मदा नदी</td><td>गुजरात</td><td>मध्य प्रदेश, महाराष्ट्र, गुजरात और राजस्थान की संयुक्त परियोजना।</td></tr>
+        <tr><td><strong>नागार्जुन सागर</strong></td><td>कृष्णा नदी</td><td>आंध्र प्रदेश / तेलंगाना</td><td>प्रमुख सिंचाई और बिजली परियोजना।</td></tr>
+        <tr><td><strong>इदुक्की बाँध</strong></td><td>पेरियार नदी</td><td>केरल</td><td>भारत का एकमात्र/प्रमुख आर्क (चाप) बाँध।</td></tr>
+        <tr><td><strong>सलाल, बगलिहार, दुलहस्ती</strong></td><td>चिनाब नदी</td><td>जम्मू-कश्मीर</td><td>SSC/Railway में सबसे अधिक बार पूछे जाने वाले नाम।</td></tr>
+        <tr><td><strong>तुलबुल व उरी परियोजना</strong></td><td>झेलम नदी</td><td>जम्मू-कश्मीर</td><td>सीमावर्ती जलविद्युत परियोजनाएँ।</td></tr>
+        <tr><td><strong>मेट्टूर बाँध</strong></td><td>कावेरी नदी</td><td>तमिलनाडु</td><td>दक्षिण भारत की प्राचीन और बड़ी परियोजना।</td></tr>
+        <tr><td><strong>रिहंद बाँध</strong></td><td>रिहंद (सोन की सहायक)</td><td>उत्तर प्रदेश</td><td>सोनभद्र जिले में स्थित।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EXAM TRAPS -->
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>दक्षिण गंगा vs दक्षिण भारत की गंगा:</strong> <strong>गोदावरी</strong> को <em>'दक्षिण गंगा'</em> या <em>'वृद्ध गंगा'</em> कहते हैं; जबकि <strong>कावेरी</strong> को <em>'दक्षिण भारत की गंगा'</em> कहते हैं।</li>
+      <li><strong>शोक नदियाँ:</strong> बिहार का शोक = <strong>कोसी</strong> | बंगाल का शोक = <strong>दामोदर</strong> | ओडिशा का शोक = <strong>महानदी</strong>।</li>
+      <li><strong>सबसे ऊँचा बाँध vs सबसे ऊँचा गुरुत्वीय बाँध:</strong> सबसे ऊँचा बाँध = <strong>टिहरी बाँध (260.5 मी.)</strong> | सबसे ऊँचा गुरुत्वीय (Gravity) बाँध = <strong>भाखड़ा-नांगल (226 मी.)</strong>।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7: QUIZ -->
+  <div class="sec-head"><span class="sec-num">07</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: सिंधु जल समझौता (1960) के अनुसार भारत किन नदियों के 80% जल का उपयोग करता है?</summary><div class="quiz-ans">पूर्वी नदियाँ: <strong>रावी, व्यास और सतलज</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: झेलम, चिनाब, रावी, व्यास और सतलज के प्राचीन नाम क्या हैं?</summary><div class="quiz-ans">झेलम: <strong>वितस्ता</strong> | चिनाब: <strong>अस्किनी</strong> | रावी: <strong>परुषणी</strong> | व्यास: <strong>विपाशा</strong> | सतलज: <strong>शतुद्रि</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: देवप्रयाग और रुद्रप्रयाग में अलकनंदा किन नदियों से मिलती है?</summary><div class="quiz-ans">देवप्रयाग: <strong>भागीरथी</strong> से | रुद्रप्रयाग: <strong>मंदाकिनी</strong> से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: भारत की सबसे लंबी नदी और प्रायद्वीपीय भारत की सबसे लंबी नदी कौन-सी हैं?</summary><div class="quiz-ans">भारत की सबसे लंबी: <strong>गंगा (2,525 किमी)</strong> | प्रायद्वीपीय भारत की: <strong>गोदावरी (1,465 किमी)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: कौन-सी नदी कर्क रेखा को दो बार काटती है?</summary><div class="quiz-ans"><strong>माही नदी</strong> (उद्गम: धार, मध्य प्रदेश)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: पश्चिम की ओर भ्रंश घाटी में बहने वाली सबसे लंबी नदी कौन-सी है?</summary><div class="quiz-ans"><strong>नर्मदा नदी (1,312 किमी)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: ब्रह्मपुत्र नदी को तिब्बत, अरुणाचल प्रदेश और बांग्लादेश में किन नामों से जाना जाता है?</summary><div class="quiz-ans">तिब्बत: <strong>सांग्पो</strong> | अरुणाचल: <strong>दिहांग</strong> | बांग्लादेश: <strong>जमुना</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: भारत की सबसे बड़ी कृत्रिम झील कौन-सी है और किस बाँध से बनी है?</summary><div class="quiz-ans"><strong>गोविंद वल्लभ पंत सागर</strong> — <strong>रिहंद बाँध</strong> से निर्मित।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: विश्व का एकमात्र तैरता राष्ट्रीय उद्यान 'केबुल लामजाओ' किस झील में स्थित है?</summary><div class="quiz-ans"><strong>लोकटक झील (मणिपुर)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: भारत का सबसे ऊँचा जलप्रपात कौन-सा है और किस नदी पर है?</summary><div class="quiz-ans"><strong>कुंचिकल जलप्रपात (455 मी.)</strong> — वराही नदी (कर्नाटक) पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: किस जलप्रपात को 'भारत का नियाग्रा' कहा जाता है?</summary><div class="quiz-ans"><strong>चित्रकूट जलप्रपात</strong> (इंद्रावती नदी, छत्तीसगढ़)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: भारत का सबसे ऊँचा बाँध और सबसे लंबा बाँध कौन-से हैं?</summary><div class="quiz-ans">सबसे ऊँचा: <strong>टिहरी बाँध (260.5 मी.)</strong> | सबसे लंबा: <strong>हीराकुंड बाँध (कुल 25.8 किमी)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: सलाल, बगलिहार और दुलहस्ती परियोजनाएँ किस नदी पर स्थित हैं?</summary><div class="quiz-ans"><strong>चिनाब नदी</strong> पर (जम्मू-कश्मीर)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: तुलबुल और उरी परियोजनाएँ किस नदी पर हैं?</summary><div class="quiz-ans"><strong>झेलम नदी</strong> पर (जम्मू-कश्मीर)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: भारत का प्रमुख आर्क (चाप) बाँध कौन-सा है?</summary><div class="quiz-ans"><strong>इदुक्की बाँध</strong> (पेरियार नदी, केरल)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: भारत की पहली बहुउद्देशीय परियोजना (1948) किस नदी पर बनी थी?</summary><div class="quiz-ans"><strong>दामोदर नदी</strong> पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: भारत की सबसे लंबी झील कौन-सी है और किस राज्य में स्थित है?</summary><div class="quiz-ans"><strong>वेम्बनाड झील (96 किमी)</strong> — <strong>केरल</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: श्रीहरिकोटा द्वीप (ISRO केंद्र) किस झील में स्थित है?</summary><div class="quiz-ans"><strong>पुलिकट झील</strong> में (आंध्र प्रदेश / तमिलनाडु सीमा)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: भारत की सबसे ऊँची झील कौन-सी है?</summary><div class="quiz-ans"><strong>चोलामू (त्सो ल्हामो) झील</strong> — सिक्किम में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: राजस्थान की कौन-सी मुख्य नदी कच्छ के रण में विलुप्त हो जाती है?</summary><div class="quiz-ans"><strong>लूनी नदी</strong> (अंतःस्थलीय नदी)।</div></details>
+</div>
+
+</body>
+</html>
