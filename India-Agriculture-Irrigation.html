@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 12: भारतीय कृषि, फसलें, क्रांतियाँ, MSP और सिंचाई — भारत का भूगोल</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 84px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #14532d 0%, #0f172a 52%, #713f12 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
+    background: linear-gradient(135deg, #0284c7, #059669);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 860px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 800; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+  .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .orig-map-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+
+  /* Pure HTML Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 12 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
+  <h1>भारतीय कृषि, फसलें, क्रांतियाँ, MSP और सिंचाई</h1>
+  <p>खेती के 4 प्रकार, खरीफ-रबी-जायद, 14 कृषि क्रांतियाँ, MSP (CACP/CCEA/FRP), सिंचाई के साधन, 8 अनुसंधान संस्थान व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="agr-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="agr-tab" id="t2" class="tab-radio">
+  <input type="radio" name="agr-tab" id="t3" class="tab-radio">
+  <input type="radio" name="agr-tab" id="t4" class="tab-radio">
+  <input type="radio" name="agr-tab" id="t5" class="tab-radio">
+  <input type="radio" name="agr-tab" id="t6" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. 3 फसल ऋतुएँ (खरीफ-रबी-जायद)</label>
+    <label for="t2" class="tab-label">2. प्रमुख फसलें व अग्रणी राज्य</label>
+    <label for="t3" class="tab-label">3. भारत की 14 कृषि क्रांतियाँ</label>
+    <label for="t4" class="tab-label">4. MSP, CACP व सिंचाई</label>
+    <label for="t5" class="tab-label">5. अनुसंधान संस्थान</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: 3 Crop Seasons -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">1. भारत की 3 प्रमुख फसल ऋतुएँ — खरीफ, रबी और जायद</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">देश की लगभग 42%–45% कार्यशील जनसंख्या कृषि पर निर्भर | भारतीय कृषि को 'मानसून का जुआ' कहते हैं</text>
+
+        <rect x="45" y="85" width="320" height="310" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="205" y="120" text-anchor="middle" class="svg-label">1. खरीफ (वर्षाकालीन)</text>
+        <text x="205" y="150" text-anchor="middle" class="svg-note">बुवाई: जून–जुलाई | कटाई: सितंबर–अक्टूबर</text>
+        <text x="205" y="192" text-anchor="middle" class="svg-sub">अधिक तापमान और अधिक वर्षा</text>
+        <text x="205" y="232" text-anchor="middle" class="svg-label">प्रमुख फसलें:</text>
+        <text x="205" y="262" text-anchor="middle" class="svg-sub">धान, मक्का, ज्वार, बाजरा, रागी,</text>
+        <text x="205" y="288" text-anchor="middle" class="svg-sub">अरहर, मूँग, उड़द, सोयाबीन,</text>
+        <text x="205" y="314" text-anchor="middle" class="svg-sub">मूँगफली, कपास, जूट, गन्ना</text>
+
+        <rect x="390" y="85" width="320" height="310" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="550" y="120" text-anchor="middle" class="svg-label">2. रबी (शीतकालीन)</text>
+        <text x="550" y="150" text-anchor="middle" class="svg-note">बुवाई: अक्टूबर–नवंबर | कटाई: मार्च–अप्रैल</text>
+        <text x="550" y="192" text-anchor="middle" class="svg-sub">कम तापमान व पकने पर धूप</text>
+        <text x="550" y="232" text-anchor="middle" class="svg-label">प्रमुख फसलें:</text>
+        <text x="550" y="262" text-anchor="middle" class="svg-sub">गेहूँ, जौ, चना, मटर,</text>
+        <text x="550" y="288" text-anchor="middle" class="svg-sub">मसूर, सरसों, अलसी,</text>
+        <text x="550" y="314" text-anchor="middle" class="svg-sub">आलू, तंबाकू</text>
+
+        <rect x="735" y="85" width="320" height="310" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="895" y="120" text-anchor="middle" class="svg-label">3. जायद (ग्रीष्मकालीन)</text>
+        <text x="895" y="150" text-anchor="middle" fill="#b45309" font-weight="700" font-size="11.5">बुवाई: मार्च–अप्रैल | कटाई: मई–जून</text>
+        <text x="895" y="192" text-anchor="middle" class="svg-sub">गर्म और शुष्क मौसम</text>
+        <text x="895" y="232" text-anchor="middle" class="svg-label">प्रमुख फसलें:</text>
+        <text x="895" y="262" text-anchor="middle" class="svg-sub">तरबूज, खरबूजा, ककड़ी,</text>
+        <text x="895" y="288" text-anchor="middle" class="svg-sub">खीरा, लौकी, करेला,</text>
+        <text x="895" y="314" text-anchor="middle" class="svg-sub">सब्जियाँ व चारा फसलें</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Major Crops & Leading States -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">2. प्रमुख फसलें, भौगोलिक दशाएँ व अग्रणी राज्य</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">सिक्किम भारत का पहला पूर्ण जैविक राज्य (2016) है</text>
+
+        <rect x="45" y="80" width="490" height="330" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">खाद्यान्न व तिलहन</text>
+        <text x="70" y="152" class="svg-sub">• <tspan class="b">चावल (25°C+, 100cm+):</tspan> प. बंगाल प्रमुख (सर्वाधिक क्षेत्रफल)</text>
+        <text x="70" y="192" class="svg-sub">• <tspan class="b">गेहूँ (10°–20°C, 50–75cm):</tspan> UP कुल उत्पादन, पंजाब उत्पादकता</text>
+        <text x="70" y="232" class="svg-sub">• <tspan class="b">सोयाबीन (20°–30°C, 60–90cm):</tspan> MP 'सोया प्रदेश' व MH</text>
+        <text x="70" y="272" class="svg-note">नकदी फसलें: गन्ना, कपास, जूट, तंबाकू, चाय, कॉफी, रबर</text>
+
+        <rect x="565" y="80" width="490" height="330" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">नकदी व बागानी फसलें</text>
+        <text x="590" y="152" class="svg-sub">• <tspan class="b">कपास (काली मिट्टी):</tspan> 'सफेद सोना' — गुजरात व महाराष्ट्र</text>
+        <text x="590" y="192" class="svg-sub">• <tspan class="b">जूट (150cm+):</tspan> 'स्वर्ण रेशा' — पश्चिम बंगाल अग्रणी</text>
+        <text x="590" y="232" class="svg-sub">• <tspan class="b">चाय (ढालू अम्लीय मिट्टी):</tspan> असम (ब्रह्मपुत्र घाटी)</text>
+        <text x="590" y="272" class="svg-sub">• <tspan class="b">कॉफी (15°–28°C):</tspan> कर्नाटक (बाबा बुदन की पहाड़ियाँ)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: 14 Agricultural Revolutions -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">3. भारत की प्रमुख कृषि क्रांतियाँ (14 Exam Favorites)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">इंद्रधनुषीय क्रांति: नई कृषि नीति (2000) के तहत कृषि के सभी क्षेत्रों का समग्र विकास</text>
+
+        <g font-size="11.5">
+          <rect x="35" y="75" width="245" height="72" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="157" y="102" text-anchor="middle" class="svg-label">हरित क्रांति</text>
+          <text x="157" y="128" text-anchor="middle" class="svg-note">खाद्यान्न (स्वामीनाथन, 1966-67)</text>
+
+          <rect x="296" y="75" width="245" height="72" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <text x="418" y="102" text-anchor="middle" class="svg-label">श्वेत क्रांति (1970)</text>
+          <text x="418" y="128" text-anchor="middle" class="svg-note">दुग्ध (वर्गीज कुरियन)</text>
+
+          <rect x="557" y="75" width="245" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="679" y="102" text-anchor="middle" class="svg-label">नीली क्रांति</text>
+          <text x="679" y="128" text-anchor="middle" class="svg-note">मत्स्य (हीरा लाल / अरुण कृष्णन)</text>
+
+          <rect x="818" y="75" width="245" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="940" y="102" text-anchor="middle" class="svg-label">पीली क्रांति</text>
+          <text x="940" y="128" text-anchor="middle" class="svg-note">तिलहन (सैम पित्रोदा)</text>
+
+          <rect x="35" y="164" width="245" height="72" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="157" y="191" text-anchor="middle" class="svg-label">लाल क्रांति</text>
+          <text x="157" y="217" text-anchor="middle" class="svg-note">टमाटर व मांस (विशाल तिवारी)</text>
+
+          <rect x="296" y="164" width="245" height="72" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+          <text x="418" y="191" text-anchor="middle" class="svg-label">गुलाबी क्रांति</text>
+          <text x="418" y="217" text-anchor="middle" class="svg-note">प्याज, झींगा (दुर्गेश पटेल)</text>
+
+          <rect x="557" y="164" width="245" height="72" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="679" y="191" text-anchor="middle" class="svg-label">सुनहरी क्रांति</text>
+          <text x="679" y="217" text-anchor="middle" class="svg-note">फल, शहद व बागवानी</text>
+
+          <rect x="818" y="164" width="245" height="72" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+          <text x="940" y="191" text-anchor="middle" class="svg-label">रजत क्रांति</text>
+          <text x="940" y="217" text-anchor="middle" class="svg-note">अंडा व मुर्गी पालन</text>
+
+          <rect x="35" y="253" width="245" height="72" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+          <text x="157" y="280" text-anchor="middle" class="svg-label">गोल क्रांति</text>
+          <text x="157" y="306" text-anchor="middle" class="svg-note">आलू उत्पादन</text>
+
+          <rect x="296" y="253" width="245" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="418" y="280" text-anchor="middle" class="svg-label">भूरी क्रांति</text>
+          <text x="418" y="306" text-anchor="middle" class="svg-note">उर्वरक / कोको उत्पादन</text>
+
+          <rect x="557" y="253" width="245" height="72" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="679" y="280" text-anchor="middle" class="svg-label">स्वर्ण रेशा क्रांति</text>
+          <text x="679" y="306" text-anchor="middle" class="svg-note">जूट (पटसन) उत्पादन</text>
+
+          <rect x="818" y="253" width="245" height="72" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+          <text x="940" y="280" text-anchor="middle" class="svg-label">रजत रेशा क्रांति</text>
+          <text x="940" y="306" text-anchor="middle" class="svg-note">कपास उत्पादन</text>
+
+          <rect x="200" y="344" width="320" height="72" rx="10" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <text x="360" y="371" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">काली क्रांति</text>
+          <text x="360" y="397" text-anchor="middle" fill="#fde047" font-weight="700" font-size="11.5">पेट्रोलियम / बायोडीजल (जेट्रोफा)</text>
+
+          <rect x="560" y="344" width="320" height="72" rx="10" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+          <text x="720" y="371" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">इंद्रधनुषीय क्रांति</text>
+          <text x="720" y="397" text-anchor="middle" fill="#ccfbf1" font-weight="700" font-size="11.5">कृषि के सभी क्षेत्रों का समग्र विकास</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: MSP & Irrigation -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">4. न्यूनतम समर्थन मूल्य (MSP) और भारत में सिंचाई के साधन</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">CACP की सिफारिश, CCEA की स्वीकृति व FCI द्वारा सरकारी खरीद</text>
+
+        <rect x="45" y="80" width="490" height="330" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">MSP (Minimum Support Price) तंत्र</text>
+        <text x="70" y="152" class="svg-sub">• <tspan class="b">सिफारिश:</tspan> कृषि लागत और मूल्य आयोग (CACP — 1965)</text>
+        <text x="70" y="192" class="svg-sub">• <tspan class="b">अंतिम स्वीकृति:</tspan> आर्थिक मामलों की मंत्रिमंडलीय समिति</text>
+        <text x="85" y="216" class="svg-sub">(CCEA — अध्यक्ष: प्रधानमंत्री)</text>
+        <text x="70" y="256" class="svg-sub">• <tspan class="b">कुल फसलें:</tspan> 22 अनिवार्य फसलें (14 खरीफ, 6 रबी, 2 वाणिज्यिक)</text>
+        <text x="70" y="296" class="svg-note">• गन्ने के लिए MSP की जगह FRP (उचित एवं लाभकारी मूल्य)</text>
+        <text x="70" y="336" class="svg-sub">• <tspan class="b">खरीद एजेंसी:</tspan> भारतीय खाद्य निगम (FCI — 1965)</text>
+
+        <rect x="565" y="80" width="490" height="330" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">सिंचाई के प्रमुख साधन (घटते क्रम में)</text>
+        <text x="590" y="152" class="svg-sub">• <tspan class="b">1. कुएँ व नलकूप (~60%+):</tspan> UP (सर्वाधिक नलकूप), पंजाब, हरियाणा</text>
+        <text x="590" y="192" class="svg-sub">• <tspan class="b">2. नहरें (~24%–26%):</tspan> इंदिरा गांधी नहर (हरिके बैराज)</text>
+        <text x="590" y="232" class="svg-sub">• <tspan class="b">3. तालाब (~3%–5%):</tspan> दक्षिण भारत (TN, AP, तेलंगाना)</text>
+        <text x="590" y="276" class="svg-label">आधुनिक सूक्ष्म सिंचाई (Micro Irrigation):</text>
+        <text x="590" y="310" class="svg-sub">• <tspan class="b">ड्रिप (टपक) सिंचाई:</tspan> सीधे जड़ों में बूँद-बूँद जल</text>
+        <text x="590" y="344" class="svg-sub">• <tspan class="b">स्प्रिंकलर (फव्वारा):</tspan> राजस्थान की बलुई भूमि हेतु श्रेष्ठ</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Research Institutes -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="30" text-anchor="middle" class="svg-title">5. परीक्षा के लिए प्रमुख कृषि अनुसंधान संस्थान (8 One-Liners)</text>
+        <text x="550" y="50" text-anchor="middle" class="svg-sub">SSC, रेलवे व राज्य परीक्षाओं में सीधे पूछे जाने वाले मुख्यालय</text>
+
+        <rect x="45" y="80" width="1010" height="330" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="80" y="124" class="svg-sub">1. <tspan class="b">भारतीय कृषि अनुसंधान संस्थान (IARI):</tspan> नई दिल्ली (पूसा)</text>
+        <text x="80" y="164" class="svg-sub">2. <tspan class="b">केंद्रीय चावल अनुसंधान संस्थान:</tspan> कटक (ओडिशा)</text>
+        <text x="80" y="204" class="svg-sub">3. <tspan class="b">केंद्रीय गेहूँ और जौ अनुसंधान संस्थान:</tspan> करनाल (हरियाणा)</text>
+        <text x="80" y="244" class="svg-sub">4. <tspan class="b">केंद्रीय आलू अनुसंधान संस्थान:</tspan> शिमला (हिमाचल प्रदेश)</text>
+        <text x="80" y="284" class="svg-sub">5. <tspan class="b">केंद्रीय गन्ना अनुसंधान संस्थान:</tspan> लखनऊ (UP) | प्रजनन संस्थान: कोयंबटूर (TN)</text>
+        <text x="80" y="324" class="svg-sub">6. <tspan class="b">केंद्रीय कपास अनुसंधान संस्थान:</tspan> नागपुर (महाराष्ट्र)</text>
+        <text x="80" y="364" class="svg-sub">7. <tspan class="b">राष्ट्रीय डेयरी अनुसंधान संस्थान (NDRI):</tspan> करनाल (हरियाणा)</text>
+        <text x="560" y="364" class="svg-sub">8. <tspan class="b">केंद्रीय तंबाकू अनुसंधान संस्थान:</tspan> राजमुंदरी (आंध्र प्रदेश)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 6: Original Atlas Map & PDF Tab -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">भारत में कृषि और सिंचाई — Original Atlas Map &amp; PDF</h3>
+        <img src="maps/india-agriculture-map.webp" alt="भारत में कृषि और फसलों का असली एटलस मैप">
+        <div style="margin-top:14px;">
+          <a href="pdfs/india-agriculture.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
+            📄 कृषि और सिंचाई PDF खोलें / डाउनलोड करें
+          </a>
+        </div>
+        <div class="orig-map-hint">
+          <strong>निर्देश:</strong> ऊपर <code>maps/india-agriculture-map.webp</code> और <code>pdfs/india-agriculture.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. भारत में फसल ऋतुएँ</h2>
+      <p>भारतीय कृषि को <strong>'मानसून का जुआ'</strong> कहा जाता है। यह अर्थव्यवस्था का <strong>प्राथमिक क्षेत्र</strong> है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. प्रमुख फसलें व अग्रणी राज्य</h2>
+      <p><strong>कपास</strong> को 'सफेद सोना', <strong>जूट</strong> को 'स्वर्ण रेशा' और <strong>मध्य प्रदेश</strong> को 'सोया प्रदेश' कहते हैं।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. भारत की 14 कृषि क्रांतियाँ</h2>
+      <p>हरित क्रांति (1966–67) के जनक भारत में <strong>एम.एस. स्वामीनाथन</strong> और विश्व में <strong>नॉर्मन बोरलॉग</strong> थे।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. MSP, CACP व सिंचाई</h2>
+      <p>22 फसलों पर MSP दिया जाता है; गन्ने के लिए <strong>उचित एवं लाभकारी मूल्य (FRP)</strong> लागू होता है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. कृषि अनुसंधान संस्थान</h2>
+      <p>केंद्रीय गन्ना अनुसंधान संस्थान <strong>लखनऊ</strong> में है, जबकि गन्ना प्रजनन संस्थान <strong>कोयंबटूर (तमिलनाडु)</strong> में है।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आप अपनी अपलोड की हुई कृषि/सिंचाई वाली मैप फोटो और PDF को सीधे खोलकर देख सकते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETE DETAILED NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1 -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>भारतीय कृषि: सामान्य परिचय व खेती के प्रकार</h2></div>
+  <div class="deep-box">
+    <ul>
+      <li>भारत एक कृषि प्रधान देश है; देश की लगभग <strong>42% से 45%</strong> कार्यशील जनसंख्या प्रत्यक्ष रूप से कृषि और संबद्ध क्षेत्रों पर निर्भर है।</li>
+      <li>अधिकांश कृषि मानसून पर आधारित होने के कारण इसे <strong>'मानसून का जुआ' (Gamble of Monsoon)</strong> कहा जाता है।</li>
+      <li>कृषि भारतीय अर्थव्यवस्था का <strong>प्राथमिक क्षेत्र (Primary Sector)</strong> है।</li>
+    </ul>
+  </div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">परंपरागत खेती</span>
+      <h3>1. निर्वाह कृषि (Subsistence)</h3>
+      <p>किसान अपने परिवार के भरण-पोषण के लिए छोटे खेतों पर परंपरागत तरीके से खेती करता है।</p>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">स्थानांतरी कृषि</span>
+      <h3>2. झूम कृषि (Shifting)</h3>
+      <p>जंगलों को काटकर व जलाकर की जाने वाली खेती:<br>• <strong>झूम:</strong> असम, मेघालय, मिजोरम, नागालैंड<br>• <strong>पोडू:</strong> आंध्र प्रदेश व ओडिशा<br>• <strong>बेवर / दहिया:</strong> मध्य प्रदेश<br>• <strong>कुमारी:</strong> पश्चिमी घाट (केरल)</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">बड़े पैमाने पर नकदी फसल</span>
+      <h3>3. रोपण कृषि (Plantation)</h3>
+      <p>बड़े पैमाने पर व्यापारिक फसलों का उत्पादन — चाय, कॉफी, रबर, गन्ना, केला।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">रसायन मुक्त खेती</span>
+      <h3>4. जैविक खेती (Organic)</h3>
+      <p>रासायनिक उर्वरकों और कीटनाशकों के बिना खेती। <strong>सिक्किम</strong> भारत का पहला पूर्ण जैविक राज्य (2016) है।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>भारत में फसल ऋतुएँ (रबी, खरीफ और जायद)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>फसल ऋतु</th><th>बुवाई का समय</th><th>कटाई का समय</th><th>प्रमुख जलवायु आवश्यकता</th><th>मुख्य फसलें</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>खरीफ (वर्षाकालीन)</strong></td><td>जून – जुलाई</td><td>सितंबर – अक्टूबर</td><td>अधिक तापमान और अधिक वर्षा</td><td>धान (चावल), मक्का, ज्वार, बाजरा, रागी, अरहर (तूर), मूँग, उड़द, सोयाबीन, मूँगफली, कपास, जूट, गन्ना</td></tr>
+        <tr><td><strong>रबी (शीतकालीन)</strong></td><td>अक्टूबर – नवंबर</td><td>मार्च – अप्रैल</td><td>कम तापमान (बुवाई के समय) व पकने पर धूप</td><td>गेहूँ, जौ, चना, मटर, मसूर, सरसों, अलसी, आलू, तंबाकू</td></tr>
+        <tr><td><strong>जायद (ग्रीष्मकालीन)</strong></td><td>मार्च – अप्रैल</td><td>मई – जून</td><td>गर्म और शुष्क मौसम</td><td>तरबूज, खरबूजा, ककड़ी, खीरा, लौकी, करेला, सब्जियाँ व चारा फसलें</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deep-box">
+    <strong>नकदी / व्यापारिक फसलें (Cash Crops):</strong> वे फसलें जिन्हें सीधे बाजार में बेचकर नकद आय प्राप्त की जाती है — <strong>गन्ना, कपास, जूट, तंबाकू, चाय, कॉफी, रबर</strong>।
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>प्रमुख फसलों के लिए भौगोलिक दशाएँ व अग्रणी राज्य</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>फसल</th><th>तापमान / वर्षा</th><th>उपयुक्त मिट्टी</th><th>विशेष तथ्य (Exam Point)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>चावल (धान)</strong></td><td>25°C+ / 100 सेमी+</td><td>जलोढ़ / चिकनी मिट्टी</td><td>भारत में सर्वाधिक क्षेत्रफल पर बोई जाने वाली फसल; पश्चिम बंगाल प्रमुख उत्पादक।</td></tr>
+        <tr><td><strong>गेहूँ</strong></td><td>10°–20°C / 50–75 सेमी</td><td>दोमट मिट्टी</td><td>उत्तर प्रदेश कुल उत्पादन में प्रथम; पंजाब प्रति हेक्टेयर उत्पादकता में अग्रणी।</td></tr>
+        <tr><td><strong>कपास</strong></td><td>21°–30°C / 50–100 सेमी</td><td>काली मिट्टी (रेगुर)</td><td>इसे 'सफेद सोना' कहा जाता है; गुजरात व महाराष्ट्र प्रमुख उत्पादक।</td></tr>
+        <tr><td><strong>जूट (पटसन)</strong></td><td>25°–35°C / 150 सेमी+</td><td>नवीन जलोढ़ मिट्टी</td><td>इसे 'स्वर्ण रेशा' (Golden Fibre) कहते हैं; पश्चिम बंगाल अग्रणी।</td></tr>
+        <tr><td><strong>चाय</strong></td><td>20°–30°C / 150–200 सेमी</td><td>ढालू व अम्लीय मिट्टी</td><td>असम (ब्रह्मपुत्र घाटी) भारत का सबसे बड़ा चाय उत्पादक राज्य।</td></tr>
+        <tr><td><strong>कॉफी (कहवा)</strong></td><td>15°–28°C / 150–200 सेमी</td><td>दोमट / लाल मिट्टी</td><td>कर्नाटक (बाबा बुदन की पहाड़ियाँ) देश की सर्वाधिक कॉफी उत्पादित करता है।</td></tr>
+        <tr><td><strong>सोयाबीन</strong></td><td>20°–30°C / 60–90 सेमी</td><td>काली / दोमट मिट्टी</td><td>मध्य प्रदेश को 'सोया प्रदेश' कहा जाता है (महाराष्ट्र के साथ प्रमुख उत्पादक)।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>भारत की प्रमुख कृषि क्रांतियाँ (14 Exam Favorites)</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>क्रांति का नाम</th><th>संबंधित क्षेत्र</th><th>प्रमुख जनक / विशेष तथ्य</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>हरित क्रांति (Green Revolution)</strong></td><td>खाद्यान्न उत्पादन (गेहूँ व चावल)</td><td>विश्व में: नॉर्मन बोरलॉग; भारत में: एम.एस. स्वामीनाथन (1966–67)।</td></tr>
+        <tr><td><strong>श्वेत क्रांति (White Revolution)</strong></td><td>दुग्ध उत्पादन</td><td>जनक: वर्गीज कुरियन (ऑपरेशन फ्लड — 1970)।</td></tr>
+        <tr><td><strong>नीली क्रांति (Blue Revolution)</strong></td><td>मत्स्य (मछली) उत्पादन</td><td>जनक: हीरा लाल चौधरी / अरुण कृष्णन।</td></tr>
+        <tr><td><strong>पीली क्रांति (Yellow Revolution)</strong></td><td>तिलहन (सरसों, सोयाबीन, सूरजमुखी)</td><td>जनक: सैम पित्रोदा।</td></tr>
+        <tr><td><strong>गोल क्रांति (Round Revolution)</strong></td><td>आलू उत्पादन</td><td>केंद्रीय आलू अनुसंधान संस्थान: शिमला।</td></tr>
+        <tr><td><strong>रजत क्रांति (Silver Revolution)</strong></td><td>अंडा एवं मुर्गी पालन</td><td>इंदिरा गांधी के समय प्रोत्साहित।</td></tr>
+        <tr><td><strong>लाल क्रांति (Red Revolution)</strong></td><td>टमाटर एवं मांस उत्पादन</td><td>जनक: विशाल तिवारी।</td></tr>
+        <tr><td><strong>सुनहरी क्रांति (Golden Revolution)</strong></td><td>फल उत्पादन (शहद व बागवानी)</td><td>जनक: निरपख तुतेज।</td></tr>
+        <tr><td><strong>स्वर्ण रेशा क्रांति (Golden Fibre)</strong></td><td>जूट (पटसन) उत्पादन</td><td>पश्चिम बंगाल प्रमुख केंद्र।</td></tr>
+        <tr><td><strong>रजत रेशा क्रांति (Silver Fibre)</strong></td><td>कपास उत्पादन</td><td>गुजरात व महाराष्ट्र प्रमुख केंद्र।</td></tr>
+        <tr><td><strong>भूरी क्रांति (Brown Revolution)</strong></td><td>उर्वरक (Fertilizer) / कोको</td><td>मिट्टी की उर्वरता बढ़ाने हेतु।</td></tr>
+        <tr><td><strong>काली क्रांति (Black Revolution)</strong></td><td>पेट्रोलियम / बायोडीजल (जेट्रोफा)</td><td>ऊर्जा आत्मनिर्भरता।</td></tr>
+        <tr><td><strong>गुलाबी क्रांति (Pink Revolution)</strong></td><td>प्याज, झींगा मछली व औषधि</td><td>जनक: दुर्गेश पटेल।</td></tr>
+        <tr><td><strong>इंद्रधनुषीय क्रांति (Rainbow)</strong></td><td>कृषि के सभी क्षेत्रों का समग्र विकास</td><td>नई कृषि नीति (2000) के तहत।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>न्यूनतम समर्थन मूल्य (MSP) और सिंचाई के साधन</h2></div>
+  <div class="deep-box">
+    <h3>न्यूनतम समर्थन मूल्य (MSP — Minimum Support Price):</h3>
+    <ul>
+      <li><strong>क्या है:</strong> किसानों को फसल की कीमत गिरने से बचाने के लिए सरकार द्वारा दिया जाने वाला गारंटीकृत न्यूनतम मूल्य।</li>
+      <li><strong>सिफारिश (कौन तय करता है):</strong> कृषि लागत और मूल्य आयोग (<strong>CACP</strong> — स्थापना: <strong>1965</strong>)।</li>
+      <li><strong>अंतिम स्वीकृति:</strong> आर्थिक मामलों की मंत्रिमंडलीय समिति (<strong>CCEA</strong>), जिसकी अध्यक्षता प्रधानमंत्री करते हैं।</li>
+      <li><strong>कितनी फसलों पर:</strong> कुल <strong>22 अनिवार्य फसलें</strong> (14 खरीफ, 6 रबी और 2 वाणिज्यिक फसलें) तथा गन्ने के लिए MSP की जगह <strong>उचित एवं लाभकारी मूल्य (FRP)</strong> जारी किया जाता है।</li>
+      <li><strong>सरकारी खरीद एजेंसी:</strong> भारतीय खाद्य निगम (<strong>FCI</strong> — स्थापना: <strong>1965</strong>)।</li>
+    </ul>
+  </div>
+
+  <div class="deep-box">
+    <h3>भारत में सिंचाई के प्रमुख साधन (घटते क्रम में):</h3>
+    <ul>
+      <li><strong>1. कुएँ और नलकूप (Wells &amp; Tube-wells):</strong> सबसे बड़ा साधन (लगभग <strong>60%+</strong>)। प्रमुख राज्य: उत्तर प्रदेश (सर्वाधिक नलकूप सिंचाई), पंजाब, हरियाणा, बिहार, गुजरात।</li>
+      <li><strong>2. नहरें (Canals):</strong> दूसरा सबसे बड़ा साधन (लगभग <strong>24%–26%</strong>)। प्रमुख राज्य: UP, पंजाब, हरियाणा, राजस्थान (<strong>इंदिरा गांधी नहर</strong> सबसे लंबी नहर — सतलज-व्यास के हरिके बैराज से निकलती है)।</li>
+      <li><strong>3. तालाब (Tanks):</strong> लगभग <strong>3%–5%</strong> हिस्सेदारी। मुख्यतः दक्षिण भारत (तमिलनाडु, आंध्र प्रदेश, तेलंगाना, कर्नाटक) में पथरीली भूमि के कारण प्रचलित।</li>
+      <li><strong>4. आधुनिक सूक्ष्म सिंचाई:</strong> <strong>ड्रिप (टपक) सिंचाई</strong> (पानी सीधे जड़ों में बूँद-बूँद) और <strong>स्प्रिंकलर (फव्वारा) सिंचाई</strong> (ऊँची-नीची व बलुई भूमि जैसे राजस्थान में सर्वश्रेष्ठ)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: INSTITUTES -->
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा के लिए प्रमुख कृषि अनुसंधान संस्थान (One-Liners):</span>
+    <ul>
+      <li><strong>भारतीय कृषि अनुसंधान संस्थान (IARI):</strong> नई दिल्ली (पूसा)।</li>
+      <li><strong>केंद्रीय चावल अनुसंधान संस्थान:</strong> कटक (ओडिशा)।</li>
+      <li><strong>केंद्रीय गेहूँ और जौ अनुसंधान संस्थान:</strong> करनाल (हरियाणा)।</li>
+      <li><strong>केंद्रीय आलू अनुसंधान संस्थान:</strong> शिमला (हिमाचल प्रदेश)।</li>
+      <li><strong>केंद्रीय गन्ना अनुसंधान संस्थान:</strong> लखनऊ (UP); (<strong>गन्ना प्रजनन संस्थान:</strong> कोयंबटूर, तमिलनाडु)।</li>
+      <li><strong>केंद्रीय कपास अनुसंधान संस्थान:</strong> नागपुर (महाराष्ट्र)।</li>
+      <li><strong>राष्ट्रीय डेयरी अनुसंधान संस्थान (NDRI):</strong> करनाल (हरियाणा)।</li>
+      <li><strong>केंद्रीय तंबाकू अनुसंधान संस्थान:</strong> राजमुंदरी (आंध्र प्रदेश)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7: QUIZ -->
+  <div class="sec-head"><span class="sec-num">06</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: भारत का पहला पूर्ण जैविक राज्य (2016) कौन-सा है?</summary><div class="quiz-ans"><strong>सिक्किम</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: झूम खेती को मध्य प्रदेश और आंध्र प्रदेश में किन नामों से जाना जाता है?</summary><div class="quiz-ans">मध्य प्रदेश: <strong>बेवर / दहिया</strong> | आंध्र प्रदेश: <strong>पोडू</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: MSP की सिफारिश कौन-सा आयोग करता है और इसकी स्थापना कब हुई थी?</summary><div class="quiz-ans"><strong>कृषि लागत और मूल्य आयोग (CACP)</strong> — स्थापना: <strong>1965</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: कितनी फसलों पर MSP जारी किया जाता है और गन्ने के लिए कौन-सा मूल्य तय होता है?</summary><div class="quiz-ans"><strong>22 अनिवार्य फसलें</strong> (14 खरीफ, 6 रबी, 2 वाणिज्यिक) | गन्ने के लिए <strong>FRP (उचित एवं लाभकारी मूल्य)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: MSP को अंतिम स्वीकृति कौन देता है?</summary><div class="quiz-ans"><strong>आर्थिक मामलों की मंत्रिमंडलीय समिति (CCEA)</strong>, जिसकी अध्यक्षता प्रधानमंत्री करते हैं।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: भारतीय खाद्य निगम (FCI) की स्थापना किस वर्ष हुई थी?</summary><div class="quiz-ans"><strong>1965</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: किस फसल को 'सफेद सोना' और किसे 'स्वर्ण रेशा' कहा जाता है?</summary><div class="quiz-ans">सफेद सोना: <strong>कपास</strong> | स्वर्ण रेशा: <strong>जूट (पटसन)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: गेहूँ के कुल उत्पादन और प्रति हेक्टेयर उत्पादकता में कौन-से राज्य प्रथम हैं?</summary><div class="quiz-ans">कुल उत्पादन में: <strong>उत्तर प्रदेश</strong> | प्रति हेक्टेयर उत्पादकता में: <strong>पंजाब</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: पीली क्रांति और गुलाबी क्रांति के जनक कौन हैं?</summary><div class="quiz-ans">पीली क्रांति (तिलहन): <strong>सैम पित्रोदा</strong> | गुलाबी क्रांति (प्याज/झींगा): <strong>दुर्गेश पटेल</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: लाल क्रांति (टमाटर व मांस) के जनक कौन हैं?</summary><div class="quiz-ans"><strong>विशाल तिवारी</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: नीली क्रांति (मत्स्य उत्पादन) के जनक कौन माने जाते हैं?</summary><div class="quiz-ans"><strong>हीरा लाल चौधरी / अरुण कृष्णन</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: काली क्रांति (Black Revolution) का संबंध किस क्षेत्र से है?</summary><div class="quiz-ans"><strong>पेट्रोलियम / बायोडीजल (जेट्रोफा)</strong> उत्पादन से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: इंद्रधनुषीय क्रांति किस नीति के तहत शुरू की गई थी?</summary><div class="quiz-ans"><strong>नई कृषि नीति (2000)</strong> के तहत — कृषि के सभी क्षेत्रों का समग्र विकास।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: केंद्रीय गन्ना अनुसंधान संस्थान और गन्ना प्रजनन संस्थान कहाँ स्थित हैं?</summary><div class="quiz-ans">गन्ना अनुसंधान संस्थान: <strong>लखनऊ (UP)</strong> | गन्ना प्रजनन संस्थान: <strong>कोयंबटूर (तमिलनाडु)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: केंद्रीय गेहूँ और जौ अनुसंधान संस्थान कहाँ स्थित है?</summary><div class="quiz-ans"><strong>करनाल (हरियाणा)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: केंद्रीय कपास अनुसंधान संस्थान कहाँ है?</summary><div class="quiz-ans"><strong>नागपुर (महाराष्ट्र)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: कॉफी उत्पादन में प्रथम स्थान पर कौन-सा राज्य और कौन-सी पहाड़ियाँ प्रसिद्ध हैं?</summary><div class="quiz-ans"><strong>कर्नाटक</strong> — <strong>बाबा बुदन की पहाड़ियाँ</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: श्वेत क्रांति (ऑपरेशन फ्लड) की शुरुआत कब हुई थी?</summary><div class="quiz-ans"><strong>1970</strong> में (जनक: डॉ. वर्गीज कुरियन)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: राजस्थान की ऊँची-नीची व बलुई भूमि के लिए कौन-सी सूक्ष्म सिंचाई विधि सर्वश्रेष्ठ है?</summary><div class="quiz-ans"><strong>स्प्रिंकलर (फव्वारा) सिंचाई</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: भारत में सिंचाई के सबसे बड़े साधन (कुएँ एवं नलकूप) का योगदान लगभग कितना है?</summary><div class="quiz-ans">लगभग <strong>60% से अधिक</strong> (सबसे अधिक नलकूप सिंचाई उत्तर प्रदेश में)।</div></details>
+</div>
+
+</body>
+</html>
