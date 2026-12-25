@@ -639,7 +639,14 @@
   (async function autoLoadFiles() {
     const GITHUB_USER = "bgmi39310-bot";
     const GITHUB_REPO = "bhoogol-hub";
-    const KEYWORDS = ["mineral", "khanij", "energy", "urja", "industry", "udyog", "coal", "koyla", "nuclear", "steel", "iron", "oil", "petroleum"];
+    const KEYWORDS = [
+      "mineral", "khanij", "energy", "urja", "industry", "udyog",
+      "coal", "koyla", "nuclear", "steel", "iron", "oil", "petroleum",
+      "diamond", "nickel", "mica", "limestone", "manganese", "graphite",
+      "gold", "silver", "copper", "chromite", "bauxite", "uranium",
+      "thorium", "zinc", "lead", "gypsum", "solar", "wind", "power",
+      "jute", "cotton", "sugar", "cement", "fertilizer"
+    ];
 
     const statusEl = document.getElementById("auto-status");
     const mapsBox = document.getElementById("auto-maps-container");
