@@ -42,7 +42,7 @@
   header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
   header p { font-size: 13.8px; color: #bae6fd; }
 
-  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  /* Pure CSS 6 Tabs */
   .tabs-wrapper { width: 100%; max-width: 1180px; }
   .tab-radio { display: none; }
   .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -318,7 +318,6 @@
           <text x="422" y="110" text-anchor="middle" class="svg-label">2. काली / रेगुर मिट्टी (~15%)</text>
           <text x="422" y="138" text-anchor="middle" class="svg-sub">बेसाल्ट लावा से निर्मित</text>
           <text x="422" y="168" text-anchor="middle" class="svg-note">दक्कन पठार (MH, MP, GJ)</text>
-          <text x="165" y="198" text-anchor="middle" class="svg-sub"></text>
           <text x="422" y="198" text-anchor="middle" class="svg-sub">फसल: कपास (कपासी मिट्टी)</text>
 
           <rect x="558" y="80" width="240" height="150" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
@@ -511,19 +510,17 @@
       </svg>
     </div>
 
-    <!-- VIEW 6: Original Atlas Map & PDF Tab -->
+    <!-- VIEW 6: Auto-Loaded Maps & PDFs from GitHub -->
     <div id="view-p6" class="diagram-view">
       <div class="orig-map-box">
-        <h3 style="margin-bottom:10px; color:#0f172a;">भारत की मिट्टियाँ और वनस्पति — Original Atlas Map &amp; PDF</h3>
-        <img src="maps/india-soils-map.webp" alt="भारत की मिट्टियों और वनों का असली एटलस मैप">
-        <div style="margin-top:14px;">
-          <a href="pdfs/india-soils.pdf" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
-            📄 मिट्टियाँ और प्राकृतिक वनस्पति PDF खोलें / डाउनलोड करें
-          </a>
-        </div>
-        <div class="orig-map-hint">
-          <strong>निर्देश:</strong> ऊपर <code>maps/india-soils-map.webp</code> और <code>pdfs/india-soils.pdf</code> की जगह अपनी GitHub repo वाली exact फाइल का नाम डाल दें।
-        </div>
+        <h3 style="margin-bottom:10px; color:#0f172a;">इस अध्याय के सभी Maps और PDFs (Auto-Loaded)</h3>
+        <div id="auto-status" style="font-size:13px; color:#475569; margin-bottom:14px;">GitHub से फ़ाइलें लोड हो रही हैं...</div>
+
+        <!-- सभी मैच होने वाले Maps यहाँ अपने-आप दिखेंगे -->
+        <div id="auto-maps-container"></div>
+
+        <!-- सभी मैच होने वाले PDF बटन यहाँ अपने-आप बनेंगे -->
+        <div id="auto-pdfs-container" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;"></div>
       </div>
     </div>
   </div>
@@ -552,7 +549,7 @@
     </div>
     <div id="info-p6" class="info-view">
       <h2>6. Original Atlas Map &amp; PDF</h2>
-      <p>यहाँ आप अपनी अपलोड की हुई मिट्टी/वन वाली असली मैप फोटो और PDF को सीधे देख सकते हैं।</p>
+      <p>यहाँ आपके <code>maps/</code> और <code>pdfs/</code> फ़ोल्डर में मौजूद मिट्टियों और प्राकृतिक वनस्पति से संबंधित सभी फ़ाइलें (SVG सहित) अपने-आप लोड होती हैं।</p>
     </div>
   </div>
 </div>
@@ -643,6 +640,72 @@
   <details class="quiz-item"><summary>प्रश्न 19: केंद्रीय मृदा लवणता अनुसंधान संस्थान कहाँ स्थित है?</summary><div class="quiz-ans"><strong>करनाल (हरियाणा)</strong> में।</div></details>
   <details class="quiz-item"><summary>प्रश्न 20: विश्व वानिकी दिवस और विश्व पर्यावरण दिवस कब मनाए जाते हैं?</summary><div class="quiz-ans">वानिकी दिवस: <strong>21 मार्च</strong> | पर्यावरण दिवस: <strong>5 जून</strong>।</div></details>
 </div>
+
+<script>
+  (async function autoLoadFiles() {
+    const GITHUB_USER = "bgmi39310-bot";
+    const GITHUB_REPO = "bhoogol-hub";
+    const KEYWORDS = [
+      "soil", "mitti", "mrida", "vegetation", "vanaspati",
+      "forest", "van", "mangrove", "alluvial", "black",
+      "laterite", "desert"
+    ];
+
+    const statusEl = document.getElementById("auto-status");
+    const mapsBox = document.getElementById("auto-maps-container");
+    const pdfsBox = document.getElementById("auto-pdfs-container");
+
+    function isMatch(fileName) {
+      const lower = fileName.toLowerCase();
+      return KEYWORDS.some(k => lower.includes(k.toLowerCase()));
+    }
+
+    async function fetchFolder(folder) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${folder}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const [mapsList, pdfsList] = await Promise.all([
+      fetchFolder("maps"),
+      fetchFolder("pdfs")
+    ]);
+
+    const matchedMaps = mapsList.filter(f => f.type === "file" && isMatch(f.name) && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
+    const matchedPdfs = pdfsList.filter(f => f.type === "file" && isMatch(f.name) && /\.pdf$/i.test(f.name));
+
+    if (matchedMaps.length === 0 && matchedPdfs.length === 0) {
+      statusEl.innerHTML = "इस विषय से मिलती-जुलती कोई फ़ाइल <code>maps/</code> या <code>pdfs/</code> फ़ोल्डर में नहीं मिली।";
+      return;
+    }
+
+    statusEl.innerHTML = `कुल <strong>${matchedMaps.length} Maps/Images</strong> और <strong>${matchedPdfs.length} PDFs</strong> अपने-आप लोड हो गए!`;
+
+    matchedMaps.forEach(file => {
+      const wrap = document.createElement("div");
+      wrap.style.marginBottom = "20px";
+      wrap.innerHTML = `
+        <p style="font-weight:700; margin:12px 0 6px; color:#0369a1; font-size:14px;">🗺️ ${file.name}</p>
+        <img src="maps/${encodeURIComponent(file.name)}" alt="${file.name}" loading="lazy">
+      `;
+      mapsBox.appendChild(wrap);
+    });
+
+    matchedPdfs.forEach(file => {
+      const a = document.createElement("a");
+      a.href = `pdfs/${encodeURIComponent(file.name)}`;
+      a.target = "_blank";
+      a.style.cssText = "background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13.5px;";
+      a.textContent = `📄 ${file.name}`;
+      pdfsBox.appendChild(a);
+    });
+  })();
+</script>
 
 </body>
 </html>
