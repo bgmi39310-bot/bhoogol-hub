@@ -42,7 +42,7 @@
   header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
   header p { font-size: 13.8px; color: #bae6fd; }
 
-  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  /* Pure CSS 6 Tabs */
   .tabs-wrapper { width: 100%; max-width: 1180px; }
   .tab-radio { display: none; }
   .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -277,7 +277,7 @@
 <body>
 
 <header>
-  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 8 • 5 SVG + ORIGINAL MAP TAB</span>
+  <span class="badge">भाग 2: भारत का भूगोल • अध्याय 8 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
   <h1>भारत के पर्वत, दर्रे, प्रायद्वीपीय पठार, घाट और द्वीप समूह</h1>
   <p>हिमालय का विभाजन, सभी प्रमुख दर्रे, अरावली-सतपुड़ा-दक्कन पठार, पश्चिमी-पूर्वी घाट, अंडमान-लक्षद्वीप व 20 प्रश्न</p>
 </header>
@@ -296,7 +296,7 @@
     <label for="t3" class="tab-label">3. प्रायद्वीपीय पठार व पहाड़ियाँ</label>
     <label for="t4" class="tab-label">4. पश्चिमी बनाम पूर्वी घाट</label>
     <label for="t5" class="tab-label">5. अंडमान-निकोबार व लक्षद्वीप</label>
-    <label for="t6" class="tab-label orig-tab">6. ★ Original Atlas Map</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
   </div>
 
   <div class="diagram-card">
@@ -518,42 +518,20 @@
       </svg>
     </div>
 
-        <!-- VIEW 6: Multiple Maps, Images & PDFs -->
+    <!-- VIEW 6: Auto-Loaded Maps & PDFs from GitHub -->
     <div id="view-p6" class="diagram-view">
       <div class="orig-map-box">
-        <h3 style="margin-bottom:14px; color:#0f172a;">Original Atlas Maps, Images &amp; PDFs</h3>
+        <h3 style="margin-bottom:10px; color:#0f172a;">इस अध्याय के सभी Maps और PDFs (Auto-Loaded)</h3>
+        <div id="auto-status" style="font-size:13px; color:#475569; margin-bottom:14px;">GitHub से फ़ाइलें लोड हो रही हैं...</div>
 
-        <!-- MAP 1 -->
-        <p style="font-weight:700; margin:14px 0 6px; color:#0369a1;">1. भारत का भौतिक मानचित्र (Physical Map)</p>
-        <img src="maps/map1.webp" alt="Map 1">
+        <!-- सभी मैच होने वाले Maps यहाँ अपने-आप दिखेंगे -->
+        <div id="auto-maps-container"></div>
 
-        <!-- MAP 2 (जितने मैप चाहें ऐसे ही कॉपी करके नीचे जोड़ दें) -->
-        <p style="font-weight:700; margin:22px 0 6px; color:#0369a1;">2. भारत के दर्रे व पठार मैप</p>
-        <img src="maps/map2.webp" alt="Map 2">
-
-        <!-- MAP 3 / कोई अन्य इमेज -->
-        <p style="font-weight:700; margin:22px 0 6px; color:#0369a1;">3. अंडमान-निकोबार व द्वीप समूह</p>
-        <img src="maps/map3.jpg" alt="Map 3">
-
-        <!-- MULTIPLE PDF BUTTONS -->
-        <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-          <a href="pdfs/Important-Mountain-Passes-in-India-Map_copy.pdf" target="_blank" style="background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
-            📄 PDF 1 खोलें (मुख्य नोट्स)
-          </a>
-          <a href="maps/1667988299_Mountain Ranges in India-01.png" target="_blank" style="background:#059669; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
-            📄 PDF 2 खोलें (मैप बुकलेट)
-          </a>
-          <a href="pdfs/file3.pdf" target="_blank" style="background:#d97706; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
-            📄 PDF 3 खोलें (प्रैक्टिस सेट)
-          </a>
-        </div>
-
-        <div class="orig-map-hint">
-          <strong>निर्देश:</strong> ऊपर <code>maps/map1.webp</code>, <code>pdfs/file1.pdf</code> आदि की जगह अपनी GitHub repo वाली exact फाइलों के नाम डाल दें।
-        </div>
+        <!-- सभी मैच होने वाले PDF बटन यहाँ अपने-आप बनेंगे -->
+        <div id="auto-pdfs-container" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;"></div>
       </div>
     </div>
-
+  </div>
 
   <!-- Info Panel -->
   <div class="info-panel">
@@ -578,8 +556,8 @@
       <p><strong>बैरन द्वीप</strong> भारत का एकमात्र सक्रिय ज्वालामुखी है और <strong>माजुली (असम)</strong> विश्व का सबसे बड़ा नदी द्वीप है।</p>
     </div>
     <div id="info-p6" class="info-view">
-      <h2>6. Original Atlas Map (पर्वत, दर्रे व पठार)</h2>
-      <p>यहाँ आप अपनी असली एटलस मैप इमेज (<code>india-mountains-map.jpg</code>) को सीधे ज़ूम करके देख सकते हैं।</p>
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आपके <code>maps/</code> और <code>pdfs/</code> फ़ोल्डर में मौजूद पर्वत, दर्रे, पठार व द्वीप से संबंधित सभी फ़ाइलें (SVG सहित) अपने-आप लोड होती हैं।</p>
     </div>
   </div>
 </div>
@@ -709,6 +687,73 @@
   <details class="quiz-item"><summary>प्रश्न 19: श्रीहरिकोटा (ISRO केंद्र) और व्हीलर/कलाम द्वीप किन राज्यों में स्थित हैं?</summary><div class="quiz-ans">श्रीहरिकोटा: <strong>आंध्र प्रदेश</strong> | व्हीलर/कलाम द्वीप: <strong>ओडिशा</strong>।</div></details>
   <details class="quiz-item"><summary>प्रश्न 20: भारत, चीन और म्यांमार का ट्राई-जंक्शन किस दर्रे पर स्थित है?</summary><div class="quiz-ans"><strong>दिफू दर्रा (अरुणाचल प्रदेश)</strong>।</div></details>
 </div>
+
+<script>
+  (async function autoLoadFiles() {
+    const GITHUB_USER = "bgmi39310-bot";
+    const GITHUB_REPO = "bhoogol-hub";
+    const KEYWORDS = [
+      "mountain", "parvat", "pass", "darra", "plateau", "pathar",
+      "ghat", "island", "dweep", "andaman", "nicobar", "lakshadweep",
+      "himalaya", "aravalli", "satpura", "deccan", "nilgiri", "peak",
+      "ranges", "physical"
+    ];
+
+    const statusEl = document.getElementById("auto-status");
+    const mapsBox = document.getElementById("auto-maps-container");
+    const pdfsBox = document.getElementById("auto-pdfs-container");
+
+    function isMatch(fileName) {
+      const lower = fileName.toLowerCase();
+      return KEYWORDS.some(k => lower.includes(k.toLowerCase()));
+    }
+
+    async function fetchFolder(folder) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${folder}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const [mapsList, pdfsList] = await Promise.all([
+      fetchFolder("maps"),
+      fetchFolder("pdfs")
+    ]);
+
+    const matchedMaps = mapsList.filter(f => f.type === "file" && isMatch(f.name) && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
+    const matchedPdfs = pdfsList.filter(f => f.type === "file" && isMatch(f.name) && /\.pdf$/i.test(f.name));
+
+    if (matchedMaps.length === 0 && matchedPdfs.length === 0) {
+      statusEl.innerHTML = "इस विषय से मिलती-जुलती कोई फ़ाइल <code>maps/</code> या <code>pdfs/</code> फ़ोल्डर में नहीं मिली।";
+      return;
+    }
+
+    statusEl.innerHTML = `कुल <strong>${matchedMaps.length} Maps/Images</strong> और <strong>${matchedPdfs.length} PDFs</strong> अपने-आप लोड हो गए!`;
+
+    matchedMaps.forEach(file => {
+      const wrap = document.createElement("div");
+      wrap.style.marginBottom = "20px";
+      wrap.innerHTML = `
+        <p style="font-weight:700; margin:12px 0 6px; color:#0369a1; font-size:14px;">🗺️ ${file.name}</p>
+        <img src="maps/${encodeURIComponent(file.name)}" alt="${file.name}" loading="lazy">
+      `;
+      mapsBox.appendChild(wrap);
+    });
+
+    matchedPdfs.forEach(file => {
+      const a = document.createElement("a");
+      a.href = `pdfs/${encodeURIComponent(file.name)}`;
+      a.target = "_blank";
+      a.style.cssText = "background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13.5px;";
+      a.textContent = `📄 ${file.name}`;
+      pdfsBox.appendChild(a);
+    });
+  })();
+</script>
 
 </body>
 </html>
