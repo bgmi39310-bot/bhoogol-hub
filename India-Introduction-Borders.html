@@ -42,7 +42,7 @@
   header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
   header p { font-size: 13.8px; color: #bae6fd; }
 
-  /* Pure CSS Tabs (Zero JavaScript) */
+  /* Pure CSS 6 Tabs */
   .tabs-wrapper { width: 100%; max-width: 1180px; }
   .tab-radio { display: none; }
   .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -58,11 +58,16 @@
     transition: all 0.2s;
     user-select: none;
   }
+  .tab-label.orig-tab {
+    border-color: #f59e0b;
+    color: #fde047;
+  }
   #t1:checked ~ .point-tabs label[for="t1"],
   #t2:checked ~ .point-tabs label[for="t2"],
   #t3:checked ~ .point-tabs label[for="t3"],
   #t4:checked ~ .point-tabs label[for="t4"],
-  #t5:checked ~ .point-tabs label[for="t5"] {
+  #t5:checked ~ .point-tabs label[for="t5"],
+  #t6:checked ~ .point-tabs label[for="t6"] {
     background: linear-gradient(135deg, #0284c7, #059669);
     border-color: #7dd3fc;
     color: #ffffff;
@@ -83,12 +88,14 @@
   #t2:checked ~ .diagram-card #view-p2,
   #t3:checked ~ .diagram-card #view-p3,
   #t4:checked ~ .diagram-card #view-p4,
-  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t5:checked ~ .diagram-card #view-p5,
+  #t6:checked ~ .diagram-card #view-p6 { display: block; }
   #t1:checked ~ .info-panel #info-p1,
   #t2:checked ~ .info-panel #info-p2,
   #t3:checked ~ .info-panel #info-p3,
   #t4:checked ~ .info-panel #info-p4,
-  #t5:checked ~ .info-panel #info-p5 { display: block; }
+  #t5:checked ~ .info-panel #info-p5,
+  #t6:checked ~ .info-panel #info-p6 { display: block; }
 
   svg {
     width: 100%;
@@ -105,6 +112,24 @@
   .sea-txt { font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 800; fill: #0369a1; letter-spacing: 1.5px; opacity: 0.75; }
   .nbr-txt { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12px; font-weight: 800; fill: #475569; }
   .b { font-weight: 800; fill: #0f172a; }
+
+  /* Original Map Tab Box */
+  .orig-map-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+  }
+  .orig-map-box img {
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
 
   .info-panel {
     width: 100%;
@@ -255,7 +280,7 @@
 <body>
 
 <header>
-  <span class="badge">ATLAS MAP EDITION • भाग 2: भारत का भूगोल • अध्याय 7</span>
+  <span class="badge">ATLAS MAP EDITION • भाग 2: भारत का भूगोल • अध्याय 7 • 5 SVG + ORIGINAL MAP &amp; PDF TAB</span>
   <h1>भारत का सामान्य परिचय, अक्षांशीय विस्तार और अंतर्राष्ट्रीय सीमाएँ</h1>
   <p>असली भारत के एटलस मैप (SVG) + संपूर्ण 360° परीक्षा नोट्स (क्षेत्रफल, कर्क-IST, 7 पड़ोसी देश, सीमा रेखाएँ, चैनल व 20 प्रश्न)</p>
 </header>
@@ -266,6 +291,7 @@
   <input type="radio" name="geo-tab" id="t3" class="tab-radio">
   <input type="radio" name="geo-tab" id="t4" class="tab-radio">
   <input type="radio" name="geo-tab" id="t5" class="tab-radio">
+  <input type="radio" name="geo-tab" id="t6" class="tab-radio">
 
   <div class="point-tabs">
     <label for="t1" class="tab-label">1. भारत का एटलस मैप व 4 अंतिम बिंदु</label>
@@ -273,6 +299,7 @@
     <label for="t3" class="tab-label">3. मैप पर 7 पड़ोसी देश व सीमाएँ</label>
     <label for="t4" class="tab-label">4. तटीय सीमा व समुद्री चैनल मैप</label>
     <label for="t5" class="tab-label">5. UNCLOS समुद्री क्षेत्र</label>
+    <label for="t6" class="tab-label orig-tab">6. ★ Original Map &amp; PDF</label>
   </div>
 
   <div class="diagram-card">
@@ -336,7 +363,7 @@
         <circle cx="528" cy="418" r="6" fill="#16a34a" stroke="#fff" stroke-width="2"/>
         <text x="505" y="448" text-anchor="middle" fill="#15803d" font-weight="800" font-size="12">इंदिरा पॉइंट (ग्रेट निकोबार) 6°45' N ★</text>
 
-        <!-- दायाँ इन्फो कार्ड (Fixed: tspan instead of strong) -->
+        <!-- दायाँ इन्फो कार्ड -->
         <rect x="650" y="78" width="428" height="372" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
         <text x="864" y="108" text-anchor="middle" class="svg-label">विश्व के 7 सबसे बड़े देश (ट्रिक: रुक चीन अब आ भारत)</text>
         <text x="672" y="138" class="svg-sub">1. <tspan class="b">रूस</tspan>  →  2. <tspan class="b">कनाडा</tspan>  →  3. <tspan class="b">चीन</tspan>  →  4. <tspan class="b">अमेरिका (USA)</tspan></text>
@@ -514,6 +541,20 @@
         <text x="550" y="414" text-anchor="middle" class="svg-sub"><tspan class="b">पूर्वी तट:</tspan> उत्कल तट (ओडिशा)  |  उत्तरी सरकार तट (ओडिशा-आंध्र)  |  <tspan class="b">कोरोमंडल तट (तमिलनाडु)</tspan></text>
       </svg>
     </div>
+
+    <!-- VIEW 6: Auto-Loaded Maps & PDFs from GitHub -->
+    <div id="view-p6" class="diagram-view">
+      <div class="orig-map-box">
+        <h3 style="margin-bottom:10px; color:#0f172a;">इस अध्याय के सभी Maps और PDFs (Auto-Loaded)</h3>
+        <div id="auto-status" style="font-size:13px; color:#475569; margin-bottom:14px;">GitHub से फ़ाइलें लोड हो रही हैं...</div>
+
+        <!-- सभी मैच होने वाले Maps यहाँ अपने-आप दिखेंगे -->
+        <div id="auto-maps-container"></div>
+
+        <!-- सभी मैच होने वाले PDF बटन यहाँ अपने-आप बनेंगे -->
+        <div id="auto-pdfs-container" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Info Panel -->
@@ -537,6 +578,10 @@
     <div id="info-p5" class="info-view">
       <h2>5. UNCLOS समुद्री क्षेत्र</h2>
       <p>समुद्री दूरी को नॉटिकल मील (1 NM = 1.852 किमी) में मापा जाता है। भारत को 200 NM (EEZ) तक संसाधनों के दोहन का पूरा अधिकार है।</p>
+    </div>
+    <div id="info-p6" class="info-view">
+      <h2>6. Original Atlas Map &amp; PDF</h2>
+      <p>यहाँ आपके <code>maps/</code> और <code>pdfs/</code> फ़ोल्डर में मौजूद भारत के परिचय व सीमाओं से संबंधित सभी फ़ाइलें (SVG सहित) अपने-आप लोड होती हैं।</p>
     </div>
   </div>
 </div>
@@ -698,6 +743,68 @@
   <details class="quiz-item"><summary>प्रश्न 19: कर्क रेखा के सबसे निकट स्थित भारतीय राजधानी कौन-सी है?</summary><div class="quiz-ans"><strong>राँची (झारखंड)</strong>।</div></details>
   <details class="quiz-item"><summary>प्रश्न 20: LOC (Line of Control) किस समझौते के बाद अस्तित्व में आई थी?</summary><div class="quiz-ans"><strong>1972 के शिमला समझौते</strong> के बाद।</div></details>
 </div>
+
+<script>
+  (async function autoLoadFiles() {
+    const GITHUB_USER = "bgmi39310-bot";
+    const GITHUB_REPO = "bhoogol-hub";
+    const KEYWORDS = ["intro", "border", "seema", "india-map", "bharat", "political", "states", "rajya", "tropic", "kark", "ist", "channel", "coast"];
+
+    const statusEl = document.getElementById("auto-status");
+    const mapsBox = document.getElementById("auto-maps-container");
+    const pdfsBox = document.getElementById("auto-pdfs-container");
+
+    function isMatch(fileName) {
+      const lower = fileName.toLowerCase();
+      return KEYWORDS.some(k => lower.includes(k.toLowerCase()));
+    }
+
+    async function fetchFolder(folder) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${folder}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const [mapsList, pdfsList] = await Promise.all([
+      fetchFolder("maps"),
+      fetchFolder("pdfs")
+    ]);
+
+    const matchedMaps = mapsList.filter(f => f.type === "file" && isMatch(f.name) && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
+    const matchedPdfs = pdfsList.filter(f => f.type === "file" && isMatch(f.name) && /\.pdf$/i.test(f.name));
+
+    if (matchedMaps.length === 0 && matchedPdfs.length === 0) {
+      statusEl.innerHTML = "इस विषय से मिलती-जुलती कोई फ़ाइल <code>maps/</code> या <code>pdfs/</code> फ़ोल्डर में नहीं मिली।";
+      return;
+    }
+
+    statusEl.innerHTML = `कुल <strong>${matchedMaps.length} Maps/Images</strong> और <strong>${matchedPdfs.length} PDFs</strong> अपने-आप लोड हो गए!`;
+
+    matchedMaps.forEach(file => {
+      const wrap = document.createElement("div");
+      wrap.style.marginBottom = "20px";
+      wrap.innerHTML = `
+        <p style="font-weight:700; margin:12px 0 6px; color:#0369a1; font-size:14px;">🗺️ ${file.name}</p>
+        <img src="maps/${encodeURIComponent(file.name)}" alt="${file.name}" loading="lazy">
+      `;
+      mapsBox.appendChild(wrap);
+    });
+
+    matchedPdfs.forEach(file => {
+      const a = document.createElement("a");
+      a.href = `pdfs/${encodeURIComponent(file.name)}`;
+      a.target = "_blank";
+      a.style.cssText = "background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13.5px;";
+      a.textContent = `📄 ${file.name}`;
+      pdfsBox.appendChild(a);
+    });
+  })();
+</script>
 
 </body>
 </html>
