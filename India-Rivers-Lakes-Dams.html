@@ -42,7 +42,7 @@
   header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
   header p { font-size: 13.8px; color: #bae6fd; }
 
-  /* Pure CSS 6 Tabs (Zero JavaScript) */
+  /* Pure CSS 6 Tabs */
   .tabs-wrapper { width: 100%; max-width: 1180px; }
   .tab-radio { display: none; }
   .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -469,43 +469,21 @@
         <text x="588" y="382" class="svg-sub">• <tspan class="b">तुलबुल व उरी परियोजना:</tspan> झेलम नदी (J&amp;K)</text>
       </svg>
     </div>
-   
-        <!-- VIEW 6: Multiple Maps, Images & PDFs -->
+
+    <!-- VIEW 6: Auto-Loaded Maps & PDFs from GitHub -->
     <div id="view-p6" class="diagram-view">
       <div class="orig-map-box">
-        <h3 style="margin-bottom:14px; color:#0f172a;">Original Atlas Maps, Images &amp; PDFs</h3>
+        <h3 style="margin-bottom:10px; color:#0f172a;">इस अध्याय के सभी Maps और PDFs (Auto-Loaded)</h3>
+        <div id="auto-status" style="font-size:13px; color:#475569; margin-bottom:14px;">GitHub से फ़ाइलें लोड हो रही हैं...</div>
 
-        <!-- MAP 1 -->
-        <p style="font-weight:700; margin:14px 0 6px; color:#0369a1;">1. भारत का भौतिक मानचित्र (Physical Map)</p>
-        <img src="maps/map1.webp" alt="Map 1">
+        <!-- सभी मैच होने वाले Maps यहाँ अपने-आप दिखेंगे -->
+        <div id="auto-maps-container"></div>
 
-        <!-- MAP 2 (जितने मैप चाहें ऐसे ही कॉपी करके नीचे जोड़ दें) -->
-        <p style="font-weight:700; margin:22px 0 6px; color:#0369a1;">2. भारत के दर्रे व पठार मैप</p>
-        <img src="maps/map2.webp" alt="Map 2">
-
-        <!-- MAP 3 / कोई अन्य इमेज -->
-        <p style="font-weight:700; margin:22px 0 6px; color:#0369a1;">3. अंडमान-निकोबार व द्वीप समूह</p>
-        <img src="maps/map3.jpg" alt="Map 3">
-
-        <!-- MULTIPLE PDF BUTTONS -->
-        <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-          <a href="maps/India-River-Map-1324x1536.webp" target="_blank" style="background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
-            📄 PDF 1 खोलें (मुख्य नोट्स)
-          </a>
-          <a href="pdfs/file2.pdf" target="_blank" style="background:#059669; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
-            📄 PDF 2 खोलें (मैप बुकलेट)
-          </a>
-          <a href="pdfs/file3.pdf" target="_blank" style="background:#d97706; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700;">
-            📄 PDF 3 खोलें (प्रैक्टिस सेट)
-          </a>
-        </div>
-
-        <div class="orig-map-hint">
-          <strong>निर्देश:</strong> ऊपर <code>maps/map1.webp</code>, <code>pdfs/file1.pdf</code> आदि की जगह अपनी GitHub repo वाली exact फाइलों के नाम डाल दें।
-        </div>
+        <!-- सभी मैच होने वाले PDF बटन यहाँ अपने-आप बनेंगे -->
+        <div id="auto-pdfs-container" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;"></div>
       </div>
     </div>
-
+  </div>
 
   <!-- Info Panel -->
   <div class="info-panel">
@@ -531,7 +509,7 @@
     </div>
     <div id="info-p6" class="info-view">
       <h2>6. Original Atlas Map &amp; PDF</h2>
-      <p>यहाँ आप अपनी अपलोड की हुई नदियों वाली असली मैप फोटो और PDF को सीधे खोलकर पढ़ सकते हैं।</p>
+      <p>यहाँ आपके <code>maps/</code> और <code>pdfs/</code> फ़ोल्डर में मौजूद नदियों, झीलों, जलप्रपातों व बाँधों से संबंधित सभी फ़ाइलें (SVG सहित) अपने-आप लोड होती हैं।</p>
     </div>
   </div>
 </div>
@@ -735,6 +713,73 @@
   <details class="quiz-item"><summary>प्रश्न 19: भारत की सबसे ऊँची झील कौन-सी है?</summary><div class="quiz-ans"><strong>चोलामू (त्सो ल्हामो) झील</strong> — सिक्किम में।</div></details>
   <details class="quiz-item"><summary>प्रश्न 20: राजस्थान की कौन-सी मुख्य नदी कच्छ के रण में विलुप्त हो जाती है?</summary><div class="quiz-ans"><strong>लूनी नदी</strong> (अंतःस्थलीय नदी)।</div></details>
 </div>
+
+<script>
+  (async function autoLoadFiles() {
+    const GITHUB_USER = "bgmi39310-bot";
+    const GITHUB_REPO = "bhoogol-hub";
+    const KEYWORDS = [
+      "river", "nadi", "lake", "jheel", "dam", "bandh", "waterfall",
+      "jalprapat", "apwah", "drainage", "ganga", "indus", "sindhu",
+      "brahmaputra", "narmada", "godavari", "krishna", "kaveri",
+      "mahanadi", "project"
+    ];
+
+    const statusEl = document.getElementById("auto-status");
+    const mapsBox = document.getElementById("auto-maps-container");
+    const pdfsBox = document.getElementById("auto-pdfs-container");
+
+    function isMatch(fileName) {
+      const lower = fileName.toLowerCase();
+      return KEYWORDS.some(k => lower.includes(k.toLowerCase()));
+    }
+
+    async function fetchFolder(folder) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${folder}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const [mapsList, pdfsList] = await Promise.all([
+      fetchFolder("maps"),
+      fetchFolder("pdfs")
+    ]);
+
+    const matchedMaps = mapsList.filter(f => f.type === "file" && isMatch(f.name) && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
+    const matchedPdfs = pdfsList.filter(f => f.type === "file" && isMatch(f.name) && /\.pdf$/i.test(f.name));
+
+    if (matchedMaps.length === 0 && matchedPdfs.length === 0) {
+      statusEl.innerHTML = "इस विषय से मिलती-जुलती कोई फ़ाइल <code>maps/</code> या <code>pdfs/</code> फ़ोल्डर में नहीं मिली।";
+      return;
+    }
+
+    statusEl.innerHTML = `कुल <strong>${matchedMaps.length} Maps/Images</strong> और <strong>${matchedPdfs.length} PDFs</strong> अपने-आप लोड हो गए!`;
+
+    matchedMaps.forEach(file => {
+      const wrap = document.createElement("div");
+      wrap.style.marginBottom = "20px";
+      wrap.innerHTML = `
+        <p style="font-weight:700; margin:12px 0 6px; color:#0369a1; font-size:14px;">🗺️ ${file.name}</p>
+        <img src="maps/${encodeURIComponent(file.name)}" alt="${file.name}" loading="lazy">
+      `;
+      mapsBox.appendChild(wrap);
+    });
+
+    matchedPdfs.forEach(file => {
+      const a = document.createElement("a");
+      a.href = `pdfs/${encodeURIComponent(file.name)}`;
+      a.target = "_blank";
+      a.style.cssText = "background:#0284c7; color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13.5px;";
+      a.textContent = `📄 ${file.name}`;
+      pdfsBox.appendChild(a);
+    });
+  })();
+</script>
 
 </body>
 </html>
