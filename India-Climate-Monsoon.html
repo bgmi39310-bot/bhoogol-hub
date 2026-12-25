@@ -534,7 +534,7 @@
     </div>
     <div id="info-p6" class="info-view">
       <h2>6. Original Atlas Map &amp; PDF</h2>
-      <p>यहाँ आपके <code>maps/</code> और <code>pdfs/</code> फ़ोल्डर में मौजूद जलवायु व मानसून से संबंधित सभी फ़ाइलें अपने-आप लोड होती हैं।</p>
+      <p>यहाँ आपके <code>maps/</code> और <code>pdfs/</code> फ़ोल्डर में मौजूद जलवायु व मानसून से संबंधित सभी फ़ाइलें (SVG सहित) अपने-आप लोड होती हैं।</p>
     </div>
   </div>
 </div>
@@ -698,7 +698,7 @@
       fetchFolder("pdfs")
     ]);
 
-    const matchedMaps = mapsList.filter(f => f.type === "file" && isMatch(f.name) && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
+    const matchedMaps = mapsList.filter(f => f.type === "file" && isMatch(f.name) && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
     const matchedPdfs = pdfsList.filter(f => f.type === "file" && isMatch(f.name) && /\.pdf$/i.test(f.name));
 
     if (matchedMaps.length === 0 && matchedPdfs.length === 0) {
